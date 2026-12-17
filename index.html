@@ -1,5 +1,40 @@
-<!DOCTYPE html>
-<html lang="en">
-<head><meta charset="utf-8"><title>nemxyumm.qqc.me</title></head>
-<body><h1>nemxyumm.qqc.me</h1></body>
-</html>
+<!doctype html>
+<html lang="my"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>nemxyumm temp mail</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#111827;color:#f9fafb;margin:0;padding:20px}
+.card{max-width:560px;margin:auto;background:#1f2937;border-radius:16px;padding:20px}
+.mail{font-size:18px;word-break:break-all;background:#111827;padding:14px;border-radius:10px}
+button{background:#facc15;border:0;border-radius:10px;padding:12px 16px;font-weight:700;margin:8px 6px 0 0}
+.small{color:#d1d5db;font-size:14px;line-height:1.6}
+li{word-break:break-all;margin:6px 0}
+</style></head><body><div class="card">
+<h2>📬 Temp Mail Generator</h2>
+<div class="mail" id="mail"></div>
+<button onclick="gen()">အသစ်ထုတ်</button>
+<button onclick="copyMail()">Copy ကူး</button>
+<p class="small" id="msg">ဒီ mail ကို signup မှာ သုံးပါ။</p>
+<h3>ထုတ်ထားတဲ့ mail တွေ</h3><ul id="hist"></ul>
+<h3>Inbox</h3>
+<div id="inbox" class="small">Mail စောင့်နေတယ်…</div><div id="msgview" class="small"></div>
+</div><script>
+const domain='inbox.nemxyumm.qqc.me';
+let hist=JSON.parse(localStorage.getItem('hist')||'[]');
+function name(){const a=['blue','swift','quiet','happy','bright','calm','lucky','smart'];const b=['tiger','river','star','moon','fox','bird','wave','stone'];return a[Math.floor(Math.random()*a.length)]+b[Math.floor(Math.random()*b.length)]+Math.floor(1000+Math.random()*9000)}
+function render(){document.getElementById('hist').innerHTML=hist.map(x=>'<li>'+x+'</li>').join('')}
+function gen(){const m=name()+'@'+domain;document.getElementById('mail').textContent=m;hist.unshift(m);hist=hist.slice(0,20);localStorage.setItem('hist',JSON.stringify(hist));render()}
+async function copyMail(){await navigator.clipboard.writeText(document.getElementById('mail').textContent);document.getElementById('msg').textContent='Copy ကူးပြီးပြီ ✅'}
+const API_BASE='https://temp-mail.yumm-nemx.workers.dev'; // set after Worker deploy
+const APP_TOKEN='f160283cb799c9b5846c093d';
+async function poll(){const addr=document.getElementById('mail').textContent;try{
+ const r=await fetch(API_BASE+'/api/inbox?address='+encodeURIComponent(addr),{headers:{'x-app-token':APP_TOKEN}});
+ const d=await r.json();const box=document.getElementById('inbox');
+ if(!d.items||!d.items.length){box.textContent='Mail မရောက်သေးဘူး…';return}
+ box.innerHTML=d.items.map(e=>'<div><button onclick="openMsg(\''+e.id+'\')">ဖတ်</button> <b>'+escapeHtml(e.subject||'(no subject)')+'</b><br>'+escapeHtml(e.from||'')+'</div>').join('<hr>');
+}catch(e){document.getElementById('inbox').textContent='Inbox backend မချိတ်ရသေးဘူး။'}}
+function escapeHtml(x){return String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function openMsg(id){const r=await fetch(API_BASE+'/api/message/'+id,{headers:{'x-app-token':APP_TOKEN}});const d=await r.json();
+ document.getElementById('msgview').innerHTML='<hr><b>'+escapeHtml(d.subject||'')+'</b><pre style="white-space:pre-wrap">'+escapeHtml(d.text||'(text မရှိပါ)')+'</pre>'}
+gen();render();poll();setInterval(poll,10000);
+</script></body></html>

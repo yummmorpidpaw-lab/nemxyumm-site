@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VIP ဘောလုံးခန့်မှန်းချက် မှတ်တမ်းချုပ်</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Pyidaungsu:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #050b08;
+      --bg-surface: rgba(13, 27, 20, 0.65);
+      --bg-card: rgba(18, 38, 28, 0.55);
+      --border-card: rgba(212, 175, 55, 0.22);
+      --border-card-subtle: rgba(255, 255, 255, 0.08);
+      --gold-primary: #f5d061;
+      --gold-glow: #e5b93b;
+      --gold-deep: #b8860b;
+      --green-neon: #00ff87;
+      --green-glow: rgba(0, 255, 135, 0.35);
+      --green-dark: #0d3822;
+      --red-accent: #ff4d6d;
+      --red-glow: rgba(255, 77, 109, 0.35);
+      --text-white: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-gold: #f8e392;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+    body { background-color: var(--bg-dark); font-family: 'Pyidaungsu', 'Plus Jakarta Sans', sans-serif; color: var(--text-white); line-height: 1.5; padding-bottom: 50px; overflow-x: hidden; position: relative; min-height: 100vh; }
+    .pitch-bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .pitch-lines { position: absolute; width: 100%; height: 100%; background: radial-gradient(circle at 50% 0%, rgba(0, 255, 135, 0.12) 0%, transparent 60%), radial-gradient(circle at 10% 40%, rgba(212, 175, 55, 0.08) 0%, transparent 40%), radial-gradient(circle at 90% 80%, rgba(0, 255, 135, 0.09) 0%, transparent 50%), linear-gradient(to bottom, #050b08 0%, #030805 100%); }
+    .pitch-lines::after { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-15deg); width: 600px; height: 600px; border: 1px solid rgba(255, 255, 255, 0.025); border-radius: 50%; box-shadow: 0 0 120px rgba(0, 255, 135, 0.03); }
+    .container { width: 100%; max-width: 480px; margin: 0 auto; padding: 24px 18px; position: relative; z-index: 1; }
+    .glass-card { background: var(--bg-card); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--border-card-subtle); border-radius: 20px; box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+    .header { text-align: center; margin-bottom: 24px; animation: fadeInDown 0.8s ease-out; }
+    .vip-tag { display: inline-flex; align-items: center; gap: 6px; padding: 6px 16px; background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(0, 255, 135, 0.15)); border: 1px solid var(--gold-primary); border-radius: 30px; font-size: 11px; letter-spacing: 1.5px; font-weight: 700; color: var(--gold-primary); text-transform: uppercase; box-shadow: 0 0 18px rgba(245, 208, 97, 0.25); margin-bottom: 12px; }
+    .vip-tag-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green-neon); box-shadow: 0 0 8px var(--green-neon); animation: pulse 1.8s infinite; }
+    .title-main { font-size: 24px; font-weight: 700; color: #fff; letter-spacing: -0.3px; margin-bottom: 4px; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6); }
+    .title-sub { font-size: 13px; color: var(--text-muted); font-weight: 400; }
+    .hero-card { background: radial-gradient(circle at top right, rgba(245, 208, 97, 0.12), transparent 70%), radial-gradient(circle at bottom left, rgba(0, 255, 135, 0.12), transparent 70%), linear-gradient(145deg, rgba(20, 42, 31, 0.85) 0%, rgba(9, 20, 15, 0.95) 100%); border: 1.5px solid var(--gold-primary); border-radius: 26px; padding: 26px 20px; text-align: center; position: relative; overflow: hidden; box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7), 0 0 35px rgba(212, 175, 55, 0.18); margin-bottom: 22px; animation: scaleUp 0.8s ease-out; }
+    .hero-label { font-size: 13px; font-weight: 600; color: var(--text-gold); letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 8px; }
+    .hero-number-wrap { display: flex; align-items: center; justify-content: center; gap: 2px; margin-bottom: 16px; }
+    .hero-plus { font-family: 'Cinzel', serif; font-size: 40px; font-weight: 800; color: var(--green-neon); text-shadow: 0 0 22px var(--green-glow); }
+    .hero-number { font-family: 'Cinzel', serif; font-size: 48px; font-weight: 900; color: #ffffff; letter-spacing: -1px; text-shadow: 0 0 25px rgba(255, 255, 255, 0.4); background: linear-gradient(180deg, #ffffff 30%, #e2e8f0 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-unit { font-family: 'Cinzel', serif; font-size: 32px; font-weight: 800; color: var(--gold-primary); margin-left: 2px; text-shadow: 0 0 18px rgba(245, 208, 97, 0.4); }
+    .hero-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.09); }
+    .hero-stat-item { padding: 10px 4px; border-radius: 14px; background: rgba(255, 255, 255, 0.03); }
+    .hero-stat-label { font-size: 11px; color: var(--text-muted); margin-bottom: 4px; }
+    .hero-stat-val { font-size: 15px; font-weight: 700; font-family: 'Plus Jakarta Sans', sans-serif; color: #fff; }
+    .val-winrate { color: var(--green-neon); text-shadow: 0 0 10px var(--green-glow); }
+    .val-record { color: var(--gold-primary); }
+    .section-title { display: flex; align-items: center; justify-content: space-between; margin: 28px 0 14px 4px; }
+    .section-title h2 { font-size: 17px; font-weight: 700; color: #fff; display: flex; align-items: center; gap: 8px; }
+    .section-title h2::before { content: ''; display: inline-block; width: 4px; height: 18px; background: linear-gradient(180deg, var(--gold-primary), var(--green-neon)); border-radius: 4px; box-shadow: 0 0 8px var(--green-neon); }
+    .section-tag { font-size: 11px; color: var(--text-muted); background: rgba(255, 255, 255, 0.05); padding: 3px 10px; border-radius: 20px; }
+    .category-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .category-card { background: linear-gradient(145deg, rgba(16, 36, 26, 0.6) 0%, rgba(10, 22, 17, 0.7) 100%); border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 18px; padding: 14px 14px 16px; position: relative; overflow: hidden; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35); transition: transform 0.25s ease, border-color 0.25s ease; }
+    .category-card:hover { transform: translateY(-2px); border-color: rgba(212, 175, 55, 0.4); }
+    .category-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .category-name { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 13.5px; color: #fff; letter-spacing: -0.2px; }
+    .category-record { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 11.5px; font-weight: 600; color: var(--gold-primary); background: rgba(245, 208, 97, 0.12); padding: 2px 7px; border-radius: 6px; border: 1px solid rgba(245, 208, 97, 0.25); }
+    .category-profit { font-family: 'Cinzel', serif; font-size: 19px; font-weight: 700; color: var(--green-neon); text-shadow: 0 0 12px var(--green-glow); margin-bottom: 10px; display: flex; align-items: baseline; gap: 2px; }
+    .category-bar-wrap { width: 100%; height: 5px; background: rgba(255, 255, 255, 0.08); border-radius: 10px; overflow: hidden; position: relative; }
+    .category-bar-fill { height: 100%; border-radius: 10px; background: linear-gradient(90deg, #00c853, var(--green-neon)); box-shadow: 0 0 8px var(--green-neon); width: 0%; transition: width 1.2s cubic-bezier(0.25, 1, 0.5, 1); }
+    .chart-container { padding: 20px 16px 14px; margin-bottom: 14px; }
+    .chart-bars { display: flex; align-items: flex-end; justify-content: space-between; height: 150px; padding: 10px 4px 0; position: relative; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+    .chart-col { flex: 1; display: flex; flex-direction: column; align-items: center; position: relative; height: 100%; justify-content: flex-end; cursor: pointer; }
+    .chart-val-bubble { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 10px; font-weight: 700; margin-bottom: 6px; transition: transform 0.2s; }
+    .chart-val-bubble.pos { color: var(--green-neon); }
+    .chart-val-bubble.neg { color: var(--red-accent); }
+    .chart-bar { width: 22px; border-radius: 6px 6px 2px 2px; transition: height 1.2s cubic-bezier(0.34, 1.56, 0.64, 1); position: relative; height: 0; }
+    .chart-bar.pos { background: linear-gradient(180deg, var(--green-neon) 0%, rgba(0, 200, 83, 0.6) 100%); box-shadow: 0 0 14px var(--green-glow); }
+    .chart-bar.neg { background: linear-gradient(180deg, var(--red-accent) 0%, rgba(200, 30, 60, 0.7) 100%); box-shadow: 0 0 14px var(--red-glow); }
+    .chart-col:hover .chart-bar { filter: brightness(1.25); }
+    .chart-label { margin-top: 10px; font-size: 11px; font-weight: 600; color: var(--text-muted); font-family: 'Plus Jakarta Sans', sans-serif; }
+    .daily-list { display: flex; flex-direction: column; gap: 9px; }
+    .daily-row { display: flex; align-items: center; justify-content: space-between; padding: 13px 16px; background: rgba(18, 36, 27, 0.45); border: 1px solid rgba(255, 255, 255, 0.05); border-radius: 14px; transition: transform 0.2s ease; }
+    .daily-row:hover { background: rgba(22, 44, 33, 0.65); border-color: rgba(255, 255, 255, 0.12); }
+    .daily-row.negative-row { border-left: 3px solid var(--red-accent); background: rgba(45, 15, 22, 0.35); }
+    .daily-left { display: flex; align-items: center; gap: 12px; }
+    .daily-status-icon { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; }
+    .status-pos { background: rgba(0, 255, 135, 0.15); color: var(--green-neon); border: 1px solid rgba(0, 255, 135, 0.3); }
+    .status-neg { background: rgba(255, 77, 109, 0.15); color: var(--red-accent); border: 1px solid rgba(255, 77, 109, 0.3); }
+    .daily-date { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 14px; color: #fff; }
+    .daily-subtext { font-size: 11px; color: var(--text-muted); }
+    .daily-units { font-family: 'Cinzel', serif; font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 2px; }
+    .daily-units.pos { color: var(--green-neon); text-shadow: 0 0 10px var(--green-glow); }
+    .daily-units.neg { color: var(--red-accent); text-shadow: 0 0 10px var(--red-glow); }
+    .vip-footer { text-align: center; margin-top: 36px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.07); }
+    .footer-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--gold-primary); font-weight: 600; letter-spacing: 0.5px; }
+    .footer-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold-primary); }
+    @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.85); } }
+    @keyframes scaleUp { from { opacity: 0; transform: scale(0.95) translateY(10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+    @keyframes fadeInDown { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: translateY(0); } }
+    ::-webkit-scrollbar { width: 5px; } ::-webkit-scrollbar-track { background: var(--bg-dark); } ::-webkit-scrollbar-thumb { background: #183324; border-radius: 3px; }
+  </style>
+</head>
+<body>
+  <div class="pitch-bg"><div class="pitch-lines"></div></div>
+  <main class="container">
+    <header class="header">
+      <div class="vip-tag"><span class="vip-tag-dot"></span><span>VIP ပရီမီယံ ရလဒ်စာရင်း</span></div>
+      <h1 class="title-main">ဘောလုံးခန့်မှန်းချက် မှတ်တမ်း</h1>
+      <p class="title-sub">စစ်မှန်သော နေ့စဉ် ပွဲစဉ်ခန့်မှန်းချက် အချက်အလက်များ</p>
+    </header>
+    <section class="hero-card">
+      <div class="hero-label">စုစုပေါင်း အသားတင်အမြတ်</div>
+      <div class="hero-number-wrap"><span class="hero-plus">+</span><span class="hero-number" id="totalCount">0.00</span><span class="hero-unit">u</span></div>
+      <div class="hero-grid">
+        <div class="hero-stat-item"><div class="hero-stat-label">ကာလသတ်မှတ်ချက်</div><div class="hero-stat-val">၆ ရက်တာ</div></div>
+        <div class="hero-stat-item"><div class="hero-stat-label">နိုင်/ရှုံး မှတ်တမ်း</div><div class="hero-stat-val val-record">24W - 8L</div></div>
+        <div class="hero-stat-item"><div class="hero-stat-label">နိုင်ပွဲရာခိုင်နှုန်း</div><div class="hero-stat-val val-winrate"><span id="winrateCount">0</span>%</div></div>
+      </div>
+    </section>
+    <div class="section-title"><h2>ကဏ္ဍအလိုက် စွမ်းဆောင်ရည်</h2><span class="section-tag">၆ မျိုး</span></div>
+    <div class="category-grid">
+      <div class="category-card glass-card"><div class="category-head"><span class="category-name">Banker</span><span class="category-record">6-0</span></div><div class="category-profit">+3.56u</div><div class="category-bar-wrap"><div class="category-bar-fill" data-progress="100"></div></div></div>
+      <div class="category-card glass-card"><div class="category-head"><span class="category-name">Corners</span><span class="category-record">6-0</span></div><div class="category-profit">+3.47u</div><div class="category-bar-wrap"><div class="category-bar-fill" data-progress="100"></div></div></div>
+      <div class="category-card glass-card"><div class="category-head"><span class="category-name">Corners Slip</span><span class="category-record">4-2</span></div><div class="category-profit">+3.69u</div><div class="category-bar-wrap"><div class="category-bar-fill" data-progress="66.6"></div></div></div>
+      <div class="category-card glass-card"><div class="category-head"><span class="category-name">Acca</span><span class="category-record">3-3</span></div><div class="category-profit">+2.35u</div><div class="category-bar-wrap"><div class="category-bar-fill" data-progress="50"></div></div></div>
+      <div class="category-card glass-card"><div class="category-head"><span class="category-name">Value</span><span class="category-record">4-2</span></div><div class="category-profit">+0.32u</div><div class="category-bar-wrap"><div class="category-bar-fill" data-progress="66.6"></div></div></div>
+      <div class="category-card glass-card"><div class="category-head"><span class="category-name">Longshot</span><span class="category-record">1-1</span></div><div class="category-profit">+0.05u</div><div class="category-bar-wrap"><div class="category-bar-fill" data-progress="50"></div></div></div>
+    </div>
+    <div class="section-title"><h2>နေ့စဉ် ရလဒ်များ</h2><span class="section-tag">Dec 11 - Dec 16</span></div>
+    <div class="glass-card chart-container"><div class="chart-bars">
+      <div class="chart-col"><span class="chart-val-bubble pos">+2.60</span><div class="chart-bar pos" data-height="70%"></div><span class="chart-label">11 ရက်</span></div>
+      <div class="chart-col"><span class="chart-val-bubble pos">+1.17</span><div class="chart-bar pos" data-height="31%"></div><span class="chart-label">12 ရက်</span></div>
+      <div class="chart-col"><span class="chart-val-bubble pos">+3.70</span><div class="chart-bar pos" data-height="100%"></div><span class="chart-label">13 ရက်</span></div>
+      <div class="chart-col"><span class="chart-val-bubble pos">+2.84</span><div class="chart-bar pos" data-height="76%"></div><span class="chart-label">14 ရက်</span></div>
+      <div class="chart-col"><span class="chart-val-bubble neg">-0.12</span><div class="chart-bar neg" data-height="12%"></div><span class="chart-label">15 ရက်</span></div>
+      <div class="chart-col"><span class="chart-val-bubble pos">+3.25</span><div class="chart-bar pos" data-height="88%"></div><span class="chart-label">16 ရက်</span></div>
+    </div></div>
+    <div class="daily-list">
+      <div class="daily-row"><div class="daily-left"><div class="daily-status-icon status-pos">✓</div><div><div class="daily-date">Dec 16</div><div class="daily-subtext">စွမ်းဆောင်ရည်ကောင်းမွန်ခဲ့သောနေ့</div></div></div><div class="daily-units pos">+3.25u</div></div>
+      <div class="daily-row negative-row"><div class="daily-left"><div class="daily-status-icon status-neg">✕</div><div><div class="daily-date">Dec 15</div><div class="daily-subtext">အနည်းငယ် အရှုံးပေါ်ခဲ့သောနေ့</div></div></div><div class="daily-units neg">-0.12u</div></div>
+      <div class="daily-row"><div class="daily-left"><div class="daily-status-icon status-pos">✓</div><div><div class="daily-date">Dec 14</div><div class="daily-subtext">တည်ငြိမ်သော အမြတ်ငွေ</div></div></div><div class="daily-units pos">+2.84u</div></div>
+      <div class="daily-row"><div class="daily-left"><div class="daily-status-icon status-pos">✓</div><div><div class="daily-date">Dec 13</div><div class="daily-subtext">အများဆုံး အမြတ်ထွက်ခဲ့သောနေ့</div></div></div><div class="daily-units pos">+3.70u</div></div>
+      <div class="daily-row"><div class="daily-left"><div class="daily-status-icon status-pos">✓</div><div><div class="daily-date">Dec 12</div><div class="daily-subtext">ပုံမှန် အနိုင်ရလဒ်</div></div></div><div class="daily-units pos">+1.17u</div></div>
+      <div class="daily-row"><div class="daily-left"><div class="daily-status-icon status-pos">✓</div><div><div class="daily-date">Dec 11</div><div class="daily-subtext">စတင်ပွဲ အောင်မြင်မှု</div></div></div><div class="daily-units pos">+2.60u</div></div>
+    </div>
+    <footer class="vip-footer"><div class="footer-badge"><span>VIP တရားဝင် မှတ်တမ်း</span><span class="footer-dot"></span><span>၁၀၀% စစ်မှန်သော ရလဒ်များ</span></div></footer>
+  </main>
+  <script>
+    function animateValue(id, start, end, duration, decimals = 2) {
+      const obj = document.getElementById(id);
+      if (!obj) return;
+      let startTimestamp = null;
+      const step = (timestamp) => {
+        if (!startTimestamp) startTimestamp = timestamp;
+        const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+        const current = (progress * (end - start) + start).toFixed(decimals);
+        obj.innerHTML = current;
+        if (progress < 1) { window.requestAnimationFrame(step); } else { obj.innerHTML = end.toFixed(decimals); }
+      };
+      window.requestAnimationFrame(step);
+    }
+    window.addEventListener('DOMContentLoaded', () => {
+      animateValue("totalCount", 0, 13.44, 1800, 2);
+      animateValue("winrateCount", 0, 75.0, 1500, 1);
+      setTimeout(() => {
+        document.querySelectorAll('.category-bar-fill').forEach(bar => { bar.style.width = bar.getAttribute('data-progress') + '%'; });
+      }, 300);
+      setTimeout(() => {
+        document.querySelectorAll('.chart-bar').forEach(bar => { bar.style.height = bar.getAttribute('data-height'); });
+      }, 400);
+    });
+  </script>
+</body>
+</html>

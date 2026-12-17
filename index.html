@@ -16,14 +16,16 @@ li{word-break:break-all;margin:6px 0}
 <button onclick="copyMail()">Copy ကူး</button>
 <p class="small" id="msg">ဒီ mail ကို signup မှာ သုံးပါ။</p>
 <h3>ထုတ်ထားတဲ့ mail တွေ</h3><ul id="hist"></ul>
-<h3>Inbox</h3>
+<h3 id="inboxtitle">Inbox</h3>
 <div id="inbox" class="small">Mail စောင့်နေတယ်…</div><div id="msgview" class="small"></div>
 </div><script>
 const domain='inbox.nemxyumm.qqc.me';
 let hist=JSON.parse(localStorage.getItem('hist')||'[]');
 function name(){const a=['blue','swift','quiet','happy','bright','calm','lucky','smart'];const b=['tiger','river','star','moon','fox','bird','wave','stone'];return a[Math.floor(Math.random()*a.length)]+b[Math.floor(Math.random()*b.length)]+Math.floor(1000+Math.random()*9000)}
-function render(){document.getElementById('hist').innerHTML=hist.map(x=>'<li>'+x+'</li>').join('')}
-function gen(){const m=name()+'@'+domain;document.getElementById('mail').textContent=m;hist.unshift(m);hist=hist.slice(0,20);localStorage.setItem('hist',JSON.stringify(hist));render()}
+let cur=localStorage.getItem('cur')||'';
+function render(){document.getElementById('hist').innerHTML=hist.map(x=>'<li><button onclick="selectMail(\''+x+'\')">'+(x===cur?'✅ ':'')+x+'</button></li>').join('')}
+function selectMail(m){cur=m;localStorage.setItem('cur',m);document.getElementById('mail').textContent=m;document.getElementById('inboxtitle').textContent='Inbox — '+m;document.getElementById('msgview').innerHTML='';render();poll()}
+function gen(){const m=name()+'@'+domain;hist.unshift(m);hist=hist.slice(0,20);localStorage.setItem('hist',JSON.stringify(hist));selectMail(m)}
 async function copyMail(){await navigator.clipboard.writeText(document.getElementById('mail').textContent);document.getElementById('msg').textContent='Copy ကူးပြီးပြီ ✅'}
 const API_BASE='https://temp-mail.yumm-nemx.workers.dev'; // set after Worker deploy
 const APP_TOKEN='f160283cb799c9b5846c093d';
@@ -36,5 +38,5 @@ async function poll(){const addr=document.getElementById('mail').textContent;try
 function escapeHtml(x){return String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 async function openMsg(id){const r=await fetch(API_BASE+'/api/message/'+id,{headers:{'x-app-token':APP_TOKEN}});const d=await r.json();
  document.getElementById('msgview').innerHTML='<hr><b>'+escapeHtml(d.subject||'')+'</b><pre style="white-space:pre-wrap">'+escapeHtml(d.text||'(text မရှိပါ)')+'</pre>'}
-gen();render();poll();setInterval(poll,10000);
+if(cur&&hist.includes(cur)){selectMail(cur)}else{gen()}setInterval(poll,10000);
 </script></body></html>

@@ -36,7 +36,11 @@ async function poll(){const addr=document.getElementById('mail').textContent;try
  box.innerHTML=d.items.map(e=>'<div><button onclick="openMsg(\''+e.id+'\')">ဖတ်</button> <b>'+escapeHtml(e.subject||'(no subject)')+'</b><br>'+escapeHtml(e.from||'')+'</div>').join('<hr>');
 }catch(e){document.getElementById('inbox').textContent='Inbox backend မချိတ်ရသေးဘူး။'}}
 function escapeHtml(x){return String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function linkify(t){return escapeHtml(t).replace(/(https?:\/\/[^\s<>"']+)/g,'<a href="$1" target="_blank" rel="noopener" style="color:#facc15;word-break:break-all">$1</a>')}
 async function openMsg(id){const r=await fetch(API_BASE+'/api/message/'+id,{headers:{'x-app-token':APP_TOKEN}});const d=await r.json();
- document.getElementById('msgview').innerHTML='<hr><b>'+escapeHtml(d.subject||'')+'</b><pre style="white-space:pre-wrap">'+escapeHtml(d.text||'(text မရှိပါ)')+'</pre>'}
+ let links=[];if(d.html){const doc=new DOMParser().parseFromString(d.html,'text/html');links=[...doc.querySelectorAll('a[href]')].map(a=>({href:a.href,label:(a.textContent||'').trim()})).filter(x=>/^https?:/.test(x.href))}
+ const seen=new Set();links=links.filter(x=>!seen.has(x.href)&&seen.add(x.href));
+ const btns=links.length?'<div>'+links.map(x=>'<a href="'+escapeHtml(x.href)+'" target="_blank" rel="noopener"><button>'+escapeHtml(x.label||'Link ဖွင့်')+'</button></a>').join('')+'</div>':'';
+ document.getElementById('msgview').innerHTML='<hr><b>'+escapeHtml(d.subject||'')+'</b>'+btns+'<pre style="white-space:pre-wrap">'+linkify(d.text||'(text မရှိပါ)')+'</pre>'}
 if(cur&&hist.includes(cur)){selectMail(cur)}else{gen()}setInterval(poll,10000);
 </script></body></html>

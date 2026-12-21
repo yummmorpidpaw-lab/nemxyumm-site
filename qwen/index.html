@@ -4,37 +4,40 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>Qwen — Nemx</title>
+<title>Qwen · ကြယ်စင်ဆက်သွယ်ရေး Stellar Link</title>
 <link rel="icon" data-avatar-icon>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#050807;--panel:#0a120e;--line:#1d3a2a;--green:#39ff8e;--cyan:#22d3ee;--text:#e8fff2;--muted:#8fb8a2}
-body{background:radial-gradient(600px 400px at 85% -5%,rgba(34,211,238,.14),transparent 60%),radial-gradient(700px 500px at -10% 90%,rgba(57,255,142,.12),transparent 60%),radial-gradient(1.5px 1.5px at 12% 22%,#bfffe0 50%,transparent 51%),radial-gradient(1px 1px at 32% 68%,#9be8ff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 58% 14%,#e8fff2 50%,transparent 51%),radial-gradient(1px 1px at 76% 44%,#bfffe0 50%,transparent 51%),radial-gradient(1.5px 1.5px at 90% 78%,#9be8ff 50%,transparent 51%),radial-gradient(1px 1px at 44% 88%,#e8fff2 50%,transparent 51%),radial-gradient(1px 1px at 6% 54%,#9be8ff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 68% 92%,#bfffe0 50%,transparent 51%),#030806;color:var(--text);font-family:system-ui,-apple-system,"Noto Sans Myanmar",sans-serif;min-height:100dvh;display:flex;flex-direction:column}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(57,255,142,.03) 0 1px,transparent 1px 3px)}
-header{padding:14px 16px;border-bottom:1px solid rgba(57,255,142,.35);display:flex;align-items:center;gap:10px;background:rgba(5,14,10,.92);position:sticky;top:0;z-index:2;box-shadow:0 4px 24px rgba(57,255,142,.10)}
-.logo{width:42px;height:42px;border:1px solid var(--green);border-radius:50%;object-fit:cover;box-shadow:0 0 14px rgba(57,255,142,.35);flex:none;background:#04120a}
-header h1{font-size:18px;letter-spacing:.5px;text-shadow:0 0 12px rgba(57,255,142,.45)}header h1 span{color:var(--green)}
-header small{display:block;color:var(--muted);font-size:12px}
-#clear{margin-left:auto;background:none;border:1px solid var(--line);color:var(--muted);border-radius:10px;padding:8px 12px;font-size:13px;cursor:pointer}
-#chat{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;max-width:760px;width:100%;margin:0 auto}
-.msg{max-width:86%;padding:11px 14px;border-radius:16px;line-height:1.65;font-size:15.5px;white-space:pre-wrap;word-break:break-word}
-.me{align-self:flex-end;background:linear-gradient(135deg,#12b76a,#0891b2);border:1px solid rgba(155,232,255,.45);border-bottom-right-radius:4px;color:#f2fff8;box-shadow:0 4px 18px rgba(34,211,238,.22)}
-.row{display:flex;gap:8px;align-items:flex-end;align-self:flex-start;max-width:92%}.row .avatar{width:34px;height:34px;border-radius:50%;object-fit:cover;border:1px solid rgba(57,255,142,.55);flex:none;background:#04120a;box-shadow:0 0 12px rgba(57,255,142,.35)}.qwen{background:linear-gradient(160deg,rgba(57,255,142,.13),rgba(10,24,18,.88));border:1px solid rgba(57,255,142,.38);border-bottom-left-radius:4px;box-shadow:0 4px 18px rgba(57,255,142,.12),inset 0 1px 0 rgba(191,255,224,.18)}
-.qwen b{color:var(--green);font-size:12px;display:block;margin-bottom:4px;letter-spacing:.5px}
-.typing{align-self:flex-start;color:var(--muted);font-size:14px;padding:8px 4px;display:flex;align-items:center;gap:8px}.typing img{width:28px;height:28px;border-radius:50%;object-fit:cover;border:1px solid rgba(57,255,142,.55);box-shadow:0 0 10px rgba(57,255,142,.4)}
-.typing i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:4px;animation:blink 1s infinite}
+:root{--teal:#2dd4bf;--indigo:#818cf8;--sky:#0ea5e9;--text:#e0f2fe;--muted:#9fd8e8;--line:rgba(45,212,191,.35)}
+body{background:radial-gradient(1.5px 1.5px at 25% 18%,#a5f3fc,transparent),radial-gradient(1px 1px at 80% 30%,#fff,transparent),radial-gradient(1px 1px at 55% 55%,#fff,transparent),radial-gradient(2px 2px at 15% 78%,#2dd4bf,transparent),radial-gradient(1px 1px at 90% 85%,#fff,transparent),linear-gradient(170deg,#04101f,#0a1e3f 55%,#160b33);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans Myanmar",sans-serif;min-height:100dvh;display:flex;flex-direction:column}
+header{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:11px;background:rgba(255,255,255,.05);position:sticky;top:0;z-index:2}
+.logo{width:46px;height:46px;border:1px solid var(--teal);border-radius:50%;object-fit:cover;box-shadow:0 0 18px rgba(45,212,191,.55);flex:none;background:#04101f}
+header h1{font-size:16.5px}header h1 span{color:var(--teal)}
+header small{display:block;color:var(--teal);font-size:12px}
+#clear{margin-left:auto;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:8px 12px;font-size:13px;cursor:pointer}
+#chat{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:11px;max-width:760px;width:100%;margin:0 auto}
+.msg{max-width:82%;padding:11px 13px;border-radius:17px;line-height:1.6;font-size:14.5px;white-space:pre-wrap;word-break:break-word}
+.me{align-self:flex-end;background:linear-gradient(135deg,#2dd4bf,#0ea5e9);color:#02141a;border-bottom-right-radius:5px;font-weight:650}
+.row{display:flex;gap:8px;align-items:flex-end;align-self:flex-start;max-width:92%}.row .avatar{width:34px;height:34px;border-radius:50%;object-fit:cover;border:1px solid var(--teal);flex:none;background:#04101f;box-shadow:0 0 12px rgba(45,212,191,.5)}
+.qwen{background:rgba(129,140,248,.16);border:1px solid rgba(45,212,191,.4);border-bottom-left-radius:5px}
+.qwen b{color:var(--teal);font-size:12px;display:block;margin-bottom:4px}
+.typing{align-self:flex-start;color:var(--teal);font-size:13px;padding:8px 4px;display:flex;align-items:center;gap:8px}.typing img{width:28px;height:28px;border-radius:50%;object-fit:cover;border:1px solid var(--teal)}
+.typing i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--teal);margin-right:4px;animation:blink 1s infinite}
 .typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
 @keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
-form{display:flex;gap:8px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid rgba(57,255,142,.30);background:rgba(5,14,10,.94);max-width:760px;width:100%;margin:0 auto}
-#input{flex:1;background:#07100b;border:1px solid var(--line);border-radius:14px;color:var(--text);padding:12px 14px;font-size:16px;resize:none;max-height:120px;font-family:inherit}
-#input:focus{outline:1px solid var(--green);box-shadow:0 0 14px rgba(57,255,142,.25)}
-#send{background:linear-gradient(135deg,var(--green),var(--cyan));border:0;border-radius:14px;padding:0 20px;font-weight:900;font-size:15px;color:#04120a;cursor:pointer}
+.chips{display:flex;gap:7px;flex-wrap:wrap;padding:0 16px 4px;max-width:760px;width:100%;margin:0 auto}
+.chip{border:1px solid rgba(45,212,191,.47);color:var(--text);background:rgba(255,255,255,.06);padding:6px 11px;border-radius:999px;font-size:12.5px;cursor:pointer;font-family:inherit}
+form{display:flex;gap:8px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:rgba(0,0,0,.28);max-width:760px;width:100%;margin:0 auto}
+#input{flex:1;background:rgba(0,0,0,.35);border:1px solid rgba(45,212,191,.47);border-radius:999px;color:var(--text);padding:12px 15px;font-size:16px;resize:none;max-height:120px;font-family:inherit}
+#input:focus{outline:1px solid var(--teal)}
+#send{background:linear-gradient(135deg,#2dd4bf,#818cf8);border:0;border-radius:999px;padding:0 18px;font-weight:900;font-size:15px;color:#0b0620;cursor:pointer}
 #send:disabled{opacity:.45}
-#gate{position:fixed;inset:0;background:radial-gradient(500px 360px at 50% 20%,rgba(34,211,238,.16),transparent 65%),rgba(3,8,6,.97);display:flex;align-items:center;justify-content:center;z-index:5;padding:20px}
-#gate .box{width:100%;max-width:340px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px;text-align:center;box-shadow:0 0 34px rgba(57,255,142,.18)}
+.foot{text-align:center;font-size:11.5px;opacity:.6;padding:0 12px 10px}
+#gate{position:fixed;inset:0;background:radial-gradient(1.5px 1.5px at 25% 18%,#a5f3fc,transparent),radial-gradient(1px 1px at 80% 30%,#fff,transparent),linear-gradient(170deg,rgba(4,16,31,.97),rgba(10,30,63,.97) 55%,rgba(22,11,51,.97));display:flex;align-items:center;justify-content:center;z-index:5;padding:20px}
+#gate .box{width:100%;max-width:340px;background:rgba(129,140,248,.12);border:1px solid var(--line);border-radius:20px;padding:26px;text-align:center;box-shadow:0 0 34px rgba(45,212,191,.27)}
 #gate h2{font-size:20px;margin-bottom:6px}#gate p{color:var(--muted);font-size:13.5px;margin-bottom:16px}
-#pw{width:100%;background:#07100b;border:1px solid var(--line);border-radius:12px;color:var(--text);padding:13px;font-size:16px;text-align:center;margin-bottom:12px}
-#unlock{width:100%;background:linear-gradient(135deg,var(--green),var(--cyan));border:0;border-radius:12px;padding:13px;font-weight:900;font-size:15px;color:#04120a;cursor:pointer}
+#pw{width:100%;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:999px;color:var(--text);padding:13px;font-size:16px;text-align:center;margin-bottom:12px}
+#unlock{width:100%;background:linear-gradient(135deg,#2dd4bf,#818cf8);border:0;border-radius:999px;padding:13px;font-weight:900;font-size:15px;color:#0b0620;cursor:pointer}
 #gateErr{color:#ff7b7b;font-size:13px;min-height:18px;margin-top:10px}
 .hidden{display:none!important}
 </style>
@@ -42,17 +45,19 @@ form{display:flex;gap:8px;padding:12px 16px calc(12px + env(safe-area-inset-bott
 <body>
 <header>
   <img class="logo" data-avatar alt="Qwen alien avatar">
-  <div><h1>Qwen <span>Chat</span></h1><small>Yumm အတွက် သီးသန့်</small></div>
+  <div><h1>Qwen · ကြယ်စင်ဆက်သွယ်ရေး <span>Stellar Link</span></h1><small>● ကြယ်စင်နဲ့ ချိတ်ထားတယ်</small></div>
   <button id="clear" type="button">ရှင်းမယ်</button>
 </header>
 <main id="chat"></main>
+<div class="chips"><button class="chip" type="button">✦ သီချင်း</button><button class="chip" type="button">✦ ဘာသာပြန်</button><button class="chip" type="button">✦ ပုံပြင်</button></div>
 <form id="form">
-  <textarea id="input" rows="1" placeholder="အာကာသကို စာပို့ပါ…" autocomplete="off"></textarea>
-  <button id="send" type="submit">ပို့မယ်</button>
+  <textarea id="input" rows="1" placeholder="ကြယ်များဆီ မေးခွန်းပို့ပါ…" autocomplete="off"></textarea>
+  <button id="send" type="submit">✦ ပို့</button>
 </form>
+<div class="foot">ကြယ်စင်ဆက်သွယ်ရေး Stellar Link · Yumm အတွက် သီးသန့်</div>
 <div id="gate">
   <div class="box">
-    <img data-avatar alt="Qwen alien avatar" style="width:84px;height:84px;border-radius:50%;object-fit:cover;border:1px solid var(--green);box-shadow:0 0 22px rgba(57,255,142,.35);margin-bottom:12px"><h2>🔒 Qwen Chat</h2>
+    <img data-avatar alt="Qwen alien avatar" style="width:84px;height:84px;border-radius:50%;object-fit:cover;border:1px solid var(--teal);box-shadow:0 0 22px rgba(45,212,191,.55);margin-bottom:12px"><h2>🔒 Qwen Chat</h2>
     <p>Password ထည့်ပါ</p>
     <input id="pw" type="password" autocomplete="current-password" placeholder="Password">
     <button id="unlock" type="button">ဝင်မယ်</button>
@@ -97,7 +102,7 @@ async function ask(text) {
   addMsg('user', text);
   const typing = document.createElement('div');
   typing.className = 'typing';
-  typing.innerHTML = '<img alt=""> <span><i></i><i></i><i></i> Qwen စဉ်းစားနေတယ်…</span>'; typing.querySelector('img').src = AVATAR;
+  typing.innerHTML = '<img alt=""> <span><i></i><i></i><i></i> 🪐 Qwen ရိုက်နေတယ်…</span>'; typing.querySelector('img').src = AVATAR;
   chatEl.appendChild(typing);
   chatEl.scrollTop = chatEl.scrollHeight;
   sendBtn.disabled = true;
@@ -157,8 +162,9 @@ document.getElementById('pw').addEventListener('keydown', (e) => {
   if (e.key === 'Enter') document.getElementById('unlock').click();
 });
 
+document.querySelectorAll('.chip').forEach((c)=>{c.addEventListener('click',()=>{inputEl.value=c.textContent.replace('✦ ','')+' အကြောင်း ပြောပြပါ';document.getElementById('form').requestSubmit();});});
 if (password) hideGate(); else showGate();
-addMsg('assistant', 'မင်္ဂလာပါ Yumm 👋 ဘာမေးချင်လဲ?');
+addMsg('assistant', 'မင်္ဂလာပါ Yumm။ အာကာသကနေ ဖြေပေးမယ်နော် 🛸');
 </script>
 </body>
 </html>

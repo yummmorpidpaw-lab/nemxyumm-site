@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="my">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Ball Split Game</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; }
+  body {
+    margin: 0; background: #110e09; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    min-height: 100vh; min-height: 100dvh;
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  main {
+    position: relative; flex: none;
+    width: min(100vw, calc(100vh * 0.5625));
+    width: min(100vw, calc(100dvh * 0.5625));
+    height: min(100vh, calc(100vw * 1.7778));
+    height: min(100dvh, calc(100vw * 1.7778));
+  }
+  canvas {
+    display: block; width: 100%; height: 100%;
+    touch-action: none; cursor: grab;
+  }
+  canvas:active { cursor: grabbing; }
+  #autoBtn {
+    position: absolute; top: max(10px, env(safe-area-inset-top, 0px));
+    left: 50%; transform: translateX(-50%);
+    height: 38px; border-radius: 19px; border: 0; padding: 0 16px;
+    background: rgba(255, 244, 224, .07); color: rgba(238, 220, 192, .8);
+    font-size: 14px; line-height: 38px; text-align: center; cursor: pointer;
+    transition: background .12s ease, opacity .12s ease; white-space: nowrap;
+  }
+  #autoBtn:active { background: rgba(255, 244, 224, .16); }
+  #autoBtn.manual { color: #ffd740; }
+  #hint {
+    position: absolute; left: 0; right: 0; text-align: center;
+    bottom: calc(18px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    color: rgba(238, 220, 192, .85); font-size: 16px; pointer-events: none;
+    text-shadow: 0 1px 6px rgba(0,0,0,.8);
+    transition: opacity .5s ease;
+  }
+  #hint.hide { opacity: 0; }
+  .icon {
+    position: absolute; top: max(10px, env(safe-area-inset-top, 0px));
+    width: 38px; height: 38px; border-radius: 50%; border: 0; padding: 0;
+    background: rgba(255, 244, 224, .07); color: rgba(238, 220, 192, .75);
+    font-size: 19px; line-height: 38px; text-align: center; cursor: pointer;
+    transition: transform .12s ease, background .12s ease;
+  }
+  .icon:active { transform: scale(.92); background: rgba(255, 244, 224, .16); }
+  #restartBtn { left: 12px; }
+  #soundBtn { right: 12px; }
+  #soundBtn.off { opacity: .38; text-decoration: line-through; }
+</style>
+</head>
+<body>
+<main>
+  <canvas id="game" aria-label="ဘောလုံး ပွားတဲ့ ဂိမ်း"></canvas>
+  <button class="icon" id="restartBtn" type="button" aria-label="ပြန်စမယ်">↺</button>
+  <button id="autoBtn" type="button" aria-label="အတံ အလိုအလျောက် လွှဲ/ကိုယ်တိုင် ရွှေ့">သူ့အလိုလို ⟳</button>
+  <button class="icon" id="soundBtn" type="button" aria-label="အသံ ဖွင့်/ပိတ်" aria-pressed="true">♪</button>
+  <div id="hint">အတံကို လက်နဲ့ ဆွဲရွှေ့ပါ</div>
+</main>
+
+<script>
+"use strict";
+(function () {
+  /* Faithful rebuild of the reference video:
+     dark-brown arena, tan funnel + dome, a tan paddle pendulum sweeping
+     ±45° from the bottom pivot, tiny balls that split on paddle hits,
+     colour waves by birth time, rim bursting when packed.
+     Balls bounce on EVERY contact — rim, funnel, dome, paddle and
+     ball-ball: high restitution, near-zero damping/friction, a
+     minimum outgoing/separation speed enforced on every touch (even
+     gentle sliding/resting contact), plus an anti-sleep kick for any
+     ball that still slows down. Floors ease only when packed, so the
+     pile keeps jiggling instead of exploding; nothing ever rests.
+     The paddle auto-swings until the player drags it, then follows the
+     finger (spring + real angular velocity transferred to balls) and
+     keeps swinging as a pendulum on release. The top pill toggles
+     back to auto-swing. 1/120 substeps, spatial-hash collisions. */
+
+  var CAP = 3000;                 // packed -> overflow
+  var STEP = 1 / 120;             // fixed physics step
+  var PADDLE_AMP = Math.PI / 4;   // auto-swing ±45°
+  var PADDLE_MAX = 75 * Math.PI / 180;    // manual drag reach ±75°
+  var PADDLE_PERIOD = 3;          // seconds per full auto sweep
+  var PADDLE_HALF = 11 * Math.PI / 180;   // 22° wedge
+  var SPLIT_COOLDOWN = 0.18;      // s per ball
+  // Bounce-everywhere tuning: no surface lets a ball rest or slide dead.
+  var REST_WALL = 0.88;           // rim / funnel / dome restitution
+  var REST_PADDLE = 0.9;         // paddle restitution/transfer
+  var FRICTION = 0.005;           // tangential friction on impacts
+  var DAMPING = 0.06;             // faint damping bleeds excess energy only
+  var MAX_SPEED_W = 2.4;          // speed cap, stage-widths/s
+  var TAN_HALF = Math.tan(PADDLE_HALF);
+  var RIM_SEGMENTS = 24;
+
+  // Colour waves: index into this table is stored per ball.
+  var COLORS = [
+    "#ff5252", "#ff9800", "#ffd740", "#69f0ae", "#40c4ff", "#7c4dff", "#ff4081", "#f5f2ea",
+    "#ffb300", "#ffca28", "#ffe082",
+    "#1e88e5", "#42a5f5", "#29b6f6",
+    "#fafafa", "#e8e4da", "#cfd8dc"
+  ];
+  var MULTI = [0, 1, 2, 3, 4, 5, 6, 7];
+  var YELLOW = [8, 9, 9, 10, 2];
+  var BLUE = [11, 12, 12, 13, 4];
+  var WHITE = [14, 14, 15, 16, 7];
+
+  var canvas = document.getElementById("game");
+  var mainEl = document.querySelector("main");
+  var autoBtn = document.getElementById("autoBtn");
+  var hintEl = document.getElementById("hint");
+  var ctx = canvas.getContext("2d");
+
+  var W = 0, H = 0, cx = 0, cy = 0, R = 0, ballR = 2, rimW = 6;
+  var pivotX = 0, pivotY = 0, domeR = 0, paddleL = 0, gravity = 800;
+  var funnelL = null, funnelR = null;
+
+  var state = "playing";          // playing | overflow
+  var tPlay = 0, tOverflow = 0;
+  var theta = 0, omega = 0, phase = 0;
+  var manual = false;             // false = auto-swing, true = player controls
+  var dragging = false, dragId = null, targetTheta = 0;
+  var padUx = 0, padUy = -1, padVx = 1, padVy = 0;   // paddle basis, set per step
+
+  // Balls in typed arrays (structure of arrays).
+  var bx = new Float32Array(CAP), by = new Float32Array(CAP);
+  var bvx = new Float32Array(CAP), bvy = new Float32Array(CAP);
+  var bcol = new Uint8Array(CAP);
+  var bcool = new Float32Array(CAP);
+  var count = 0;
+  var pending = [];
+
+  var rimSegs = [];
+
+  var soundOn = true, audio = null, lastPop = 0;
+
+  function rand(a, b) { return a + Math.random() * (b - a); }
+  function pick(arr) { return arr[(Math.random() * arr.length) | 0]; }
+
+  function birthColor(t) {
+    if (t < 16) return pick(MULTI);
+    if (t < 22) return Math.random() < 0.75 ? pick(YELLOW) : pick(MULTI);
+    if (t < 27) return Math.random() < 0.9 ? pick(YELLOW) : pick(MULTI);
+    if (t < 32) return Math.random() < 0.9 ? pick(BLUE) : pick(MULTI);
+    if (t < 37) return Math.random() < 0.9 ? pick(WHITE) : pick(MULTI);
+    return pick(MULTI);
+  }
+
+  /* Growth pacing: slow then explosive — one doubling every 2.9s, so
+     CAP (3000) lands at ~34s of auto play. Paddle hits supply the
+     births; this gate only paces them, and a fast manual swing
+     bypasses it so dragging hard is rewarded with splits. */
+  function targetCount(t) {
+    return Math.pow(2, (t - 0.5) / 2.9);
+  }
+
+  function makeSeg(ax, ay, bx, by) {
+    var ex = bx - ax, ey = by - ay, len = Math.hypot(ex, ey);
+    var nx = ey / len, ny = -ex / len;
+    if (ny > 0) { nx = -nx; ny = -ny; }
+    return { ax: ax, ay: ay, bx: bx, by: by, ex: ex, ey: ey,
+             len2: len * len, nx: nx, ny: ny };
+  }
+
+  /* ---------- layout ---------- */
+  function resize() {
+    // Size the 9:16 stage explicitly; do not rely on CSS height alone.
+    var padB = parseFloat(getComputedStyle(document.body).paddingBottom) || 0;
+    var stageW = Math.min(window.innerWidth, (window.innerHeight - padB) * 0.5625);
+    mainEl.style.width = stageW + "px";
+    mainEl.style.height = (stageW * 1.7778) + "px";
+    canvas.style.setProperty("width", stageW + "px", "important");
+    canvas.style.setProperty("height", (stageW * 1.7778) + "px", "important");
+    var rect = canvas.getBoundingClientRect();
+    var oldW = W;
+    W = rect.width; H = rect.height;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    cx = W / 2;
+    cy = H * 0.48;
+    R = W * 0.445;                        // diameter = 89% of width
+    ballR = W * 0.006;                    // diameter = 1.2% of width
+    rimW = Math.max(3, W * 0.016);
+    pivotX = cx; pivotY = cy + R;         // bottom centre of arena
+    domeR = W * 0.11;
+    paddleL = R * 1.28;                   // 64% of arena diameter
+    gravity = W * 2.3;                    // snappy falls, lively bounces
+    // Slopes meet the dome high on its sides, so no dead pocket forms
+    // where the paddle can never reach a resting ball.
+    funnelL = makeSeg(cx - R, cy, cx - domeR * 0.72, pivotY - domeR * 0.72);
+    funnelR = makeSeg(cx + R, cy, cx + domeR * 0.72, pivotY - domeR * 0.72);
+
+    if (oldW > 0 && count > 0) {
+      var k = W / oldW;
+      for (var i = 0; i < count; i++) {
+        bx[i] = cx + (bx[i] - cx) * k;
+        by[i] = cy + (by[i] - cy) * k;
+        bvx[i] *= k; bvy[i] *= k;
+      }
+    }
+  }
+  window.addEventListener("resize", resize);
+
+  /* ---------- audio ---------- */
+  function ensureAudio() {
+    if (!audio) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audio = new AC();
+    }
+    if (audio && audio.state === "suspended") audio.resume();
+  }
+  function tone(freq, dur, gain, slideTo) {
+    if (!soundOn || !audio) return;
+    var t = audio.currentTime;
+    var osc = audio.createOscillator(), g = audio.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(freq, t);
+    if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+    g.gain.setValueAtTime(gain, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    osc.connect(g).connect(audio.destination);
+    osc.start(t); osc.stop(t + dur + 0.02);
+  }
+  function popSound() {
+    var t = performance.now();
+    if (t - lastPop < 45) return;
+    lastPop = t;
+    var steps = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24];
+    var s = steps[Math.min(steps.length - 1, Math.floor(Math.log2(Math.max(1, count)) * 1.4))];
+    var f = 460 * Math.pow(2, s / 12);
+    tone(f * 1.6, 0.08, 0.055, f);
+  }
+
+  /* ---------- game flow ---------- */
+  function addBall(x, y, vx, vy, colorIdx) {
+    if (count >= CAP) return -1;
+    // Keep newborns inside the rim even when born against it.
+    var dx = x - cx, dy = y - cy, d = Math.hypot(dx, dy), limit = R - ballR;
+    if (d > limit && d > 0) { x = cx + dx / d * limit; y = cy + dy / d * limit; }
+    var i = count++;
+    bx[i] = x; by[i] = y; bvx[i] = vx; bvy[i] = vy;
+    bcol[i] = colorIdx; bcool[i] = tPlay + SPLIT_COOLDOWN;
+    return i;
+  }
+  function setAuto(on) {
+    manual = !on;
+    autoBtn.textContent = on ? "သူ့အလိုလို ⟳" : "ကိုယ်တိုင်";
+    autoBtn.classList.toggle("manual", !on);
+    if (on) {
+      // Sync auto phase to the current angle/direction: no jump.
+      var s = Math.max(-1, Math.min(1, theta / PADDLE_AMP));
+      phase = Math.asin(s);
+      if (omega < 0) phase = Math.PI - phase;
+    }
+  }
+  function restart() {
+    count = 0; pending.length = 0; rimSegs.length = 0;
+    tPlay = 0; tOverflow = 0; state = "playing";
+    theta = 0; omega = 0; phase = 0; dragging = false; dragId = null;
+    setAuto(true);
+    hintEl.classList.remove("hide");
+    addBall(cx - R * 0.35, cy - R * 0.55, R * 1.1, -R * 0.2, 0);
+    bcool[0] = 0;
+  }
+  function overflow() {
+    state = "overflow";
+    tOverflow = 0;
+    tone(125, 0.65, 0.28, 38);
+    if (navigator.vibrate) navigator.vibrate([40, 50, 90]);
+    rimSegs.length = 0;
+    for (var s = 0; s < RIM_SEGMENTS; s++) {
+      var a = (s / RIM_SEGMENTS) * Math.PI * 2;
+      rimSegs.push({
+        a: a, x: 0, y: 0,
+        vx: Math.cos(a) * rand(0.35, 0.7) * R,
+        vy: Math.sin(a) * rand(0.35, 0.7) * R - R * 0.55,
+        rot: 0, vr: rand(-2.4, 2.4), alpha: 1
+      });
+    }
+    for (var i = 0; i < count; i++) {
+      var dx = bx[i] - cx, dy = by[i] - cy;
+      var d = Math.hypot(dx, dy) || 1;
+      bvx[i] += dx / d * R * rand(0.5, 1.1);
+      bvy[i] += dy / d * R * rand(0.5, 1.1) - R * rand(0.7, 1.5);
+    }
+  }
+
+  /* ---------- splitting on paddle hits ---------- */
+  function trySplit(i, nx, ny) {
+    if (state !== "playing") return;
+    if (count + pending.length >= CAP) return;
+    if (tPlay < bcool[i]) return;
+    var gate = Math.abs(omega) > 3.4
+      ? targetCount(tPlay) * 2.5 + 30
+      : targetCount(tPlay) + 4;
+    if (count + pending.length >= gate) return;
+    bcool[i] = tPlay + SPLIT_COOLDOWN;
+    // Newborn leaves at ±15-40° off the paddle normal, inheriting
+    // ~1x the parent's velocity plus a strong kick so it flies off
+    // bouncing; the parent gets a small kick too.
+    var ang = (15 + Math.random() * 25) * Math.PI / 180;
+    if (Math.random() < 0.5) ang = -ang;
+    var ca = Math.cos(ang), sa = Math.sin(ang);
+    var dx = nx * ca - ny * sa, dy = nx * sa + ny * ca;
+    var inherit = rand(0.95, 1.2);
+    bvx[i] += nx * R * 0.15;
+    bvy[i] += ny * R * 0.15;
+    pending.push({
+      x: bx[i] + dx * ballR * 2.3,
+      y: by[i] + dy * ballR * 2.3,
+      vx: bvx[i] * inherit + dx * R * 0.9,
+      vy: bvy[i] * inherit + dy * R * 0.9,
+      col: birthColor(tPlay)
+    });
+    popSound();
+  }
+
+  /* ---------- static collisions ---------- */
+  // Minimum outgoing speed on ANY static contact (rim / funnel / dome),
+  // however gentle: touching a surface always bounces the ball away.
+  // The floor eases when packed so thousands of balls jiggle in place
+  // instead of boiling out of the arena.
+  function wallFloor() {
+    return R * (count < 300 ? 0.75 : (count < 1000 ? 0.55 : 0.32));
+  }
+  // (ox, oy) is the outgoing direction, away from the surface.
+  function bounceOut(i, ox, oy) {
+    var vn = bvx[i] * ox + bvy[i] * oy;
+    if (vn < 0) {                                 // moving into the surface
+      bvx[i] -= (1 + REST_WALL) * vn * ox;
+      bvy[i] -= (1 + REST_WALL) * vn * oy;
+      vn = -vn * REST_WALL;
+      var tx = -oy, ty = ox;
+      var vt = bvx[i] * tx + bvy[i] * ty;
+      bvx[i] -= vt * FRICTION * tx;
+      bvy[i] -= vt * FRICTION * ty;
+    }
+    var floor = wallFloor();
+    if (vn < floor) {                             // gentle/resting touch: still bounce
+      bvx[i] += ox * (floor - vn);
+      bvy[i] += oy * (floor - vn);
+    }
+  }
+
+  function hitSegment(i, seg) {
+    // Half-plane collision: the funnel is solid, so a ball must never
+    // slip around the slope's end into the tan region below it.
+    var nx = seg.nx, ny = seg.ny;
+    var px = bx[i] - seg.ax, py = by[i] - seg.ay;
+    var tt = (px * seg.ex + py * seg.ey) / seg.len2;
+    if (tt < -0.02 || tt > 1.02) return;
+    var d = px * nx + py * ny;                    // signed distance above the slope
+    if (d >= ballR) return;
+    bx[i] += nx * (ballR - d);
+    by[i] += ny * (ballR - d);
+    bounceOut(i, nx, ny);
+  }
+
+  function hitStatics(i) {
+    var dx = bx[i] - cx, dy = by[i] - cy;
+    var d = Math.hypot(dx, dy), limit = R - ballR;
+    if (d > limit && d > 0) {
+      var nx = dx / d, ny = dy / d;
+      bx[i] = cx + nx * limit; by[i] = cy + ny * limit;
+      bounceOut(i, -nx, -ny);                     // rim bounces back inward
+    }
+    hitSegment(i, funnelL);
+    hitSegment(i, funnelR);
+    var px = bx[i] - pivotX, py = by[i] - pivotY;
+    var pd = Math.hypot(px, py), pLimit = domeR + ballR;
+    if (pd < pLimit && pd > 0 && py < ballR) {
+      var pnx = px / pd, pny = py / pd;
+      bx[i] = pivotX + pnx * pLimit; by[i] = pivotY + pny * pLimit;
+      bounceOut(i, pnx, pny);
+    }
+    hitPaddle(i);
+    // The paddle can squeeze a ball past the rim; pull it back in.
+    dx = bx[i] - cx; dy = by[i] - cy; d = Math.hypot(dx, dy);
+    if (d > limit && d > 0) {
+      bx[i] = cx + dx / d * limit; by[i] = cy + dy / d * limit;
+    }
+  }
+
+  function hitPaddle(i) {
+    var ux = padUx, uy = padUy, vx = padVx, vy = padVy;
+    var dx = bx[i] - pivotX, dy = by[i] - pivotY;
+    var s = dx * ux + dy * uy;
+    if (s < -ballR || s > paddleL + ballR) return;
+    var q = dx * vx + dy * vy;
+    var halfW = Math.max(s, 0) * TAN_HALF;
+    if (Math.abs(q) > halfW + ballR) return;
+
+    var nx, ny, contactS = Math.max(0, Math.min(s, paddleL));
+    if (s > paddleL - ballR && Math.abs(q) < halfW) {
+      nx = ux; ny = uy;
+      bx[i] = pivotX + ux * (paddleL + ballR) + vx * q;
+      by[i] = pivotY + uy * (paddleL + ballR) + vy * q;
+    } else {
+      var side = q >= 0 ? 1 : -1;
+      var tanH = TAN_HALF;
+      var inv = 0.9816;                             // 1 / hypot(1, tan(11°))
+      nx = (side * vx - tanH * ux) * inv;
+      ny = (side * vy - tanH * uy) * inv;
+      var targetQ = side * (halfW + ballR);
+      bx[i] += vx * (targetQ - q);
+      by[i] += vy * (targetQ - q);
+    }
+
+    var svx = omega * contactS * vx, svy = omega * contactS * vy;
+    var rvx = bvx[i] - svx, rvy = bvy[i] - svy;
+    var vn = rvx * nx + rvy * ny;
+    if (vn < 0) {
+      bvx[i] -= (1 + REST_PADDLE) * vn * nx;
+      bvy[i] -= (1 + REST_PADDLE) * vn * ny;
+      var tx = -ny, ty = nx;
+      var vt = (bvx[i] - svx) * tx + (bvy[i] - svy) * ty;
+      bvx[i] -= vt * FRICTION * tx;
+      bvy[i] -= vt * FRICTION * ty;
+    }
+    // ANY paddle touch launches the ball: outgoing speed relative to
+    // the paddle surface never drops below the floor (eased when
+    // packed), even for a ball merely resting/sliding on the wedge.
+    var floor = count < 1000 ? R * 0.7 : R * 0.38;
+    var out = (bvx[i] - svx) * nx + (bvy[i] - svy) * ny;
+    if (out < floor) {
+      bvx[i] += nx * (floor - out);
+      bvy[i] += ny * (floor - out);
+    }
+    if (vn < R * 0.1) trySplit(i, nx, ny);
+  }
+
+  /* ---------- ball-ball collisions (spatial hash) ---------- */
+  var gridHead = null, gridNext = new Int32Array(CAP);
+  function collideBalls() {
+    var cell = ballR * 2;
+    var gw = Math.max(1, Math.ceil(W / cell) + 2);
+    var gh = Math.max(1, Math.ceil(H / cell) + 2);
+    if (!gridHead || gridHead.length < gw * gh) gridHead = new Int32Array(gw * gh);
+    gridHead.fill(-1, 0, gw * gh);
+    var i, gx, gy;
+    for (i = 0; i < count; i++) {
+      gx = Math.max(0, Math.min(gw - 1, Math.floor(bx[i] / cell) + 1));
+      gy = Math.max(0, Math.min(gh - 1, Math.floor(by[i] / cell) + 1));
+      var idx = gy * gw + gx;
+      gridNext[i] = gridHead[idx];
+      gridHead[idx] = i;
+    }
+    var minD = cell, minD2 = minD * minD;
+    // Ball-ball bounces too: high restitution plus a minimum
+    // separation speed on every touch, so balls never rest against
+    // each other. Both ease when packed to keep the pile contained.
+    var restBall = count < 300 ? 0.8 : (count < 1000 ? 0.68 : 0.55);
+    var sepFloor = R * (count < 300 ? 0.55 : (count < 1000 ? 0.38 : 0.2));
+    for (i = 0; i < count; i++) {
+      gx = Math.floor(bx[i] / cell) + 1;
+      gy = Math.floor(by[i] / cell) + 1;
+      for (var oy = -1; oy <= 1; oy++) {
+        var yy = gy + oy;
+        if (yy < 0 || yy >= gh) continue;
+        for (var ox = -1; ox <= 1; ox++) {
+          var xx = gx + ox;
+          if (xx < 0 || xx >= gw) continue;
+          var j = gridHead[yy * gw + xx];
+          while (j !== -1) {
+            if (j > i) {
+              var dx = bx[j] - bx[i], dy = by[j] - by[i];
+              var d2 = dx * dx + dy * dy;
+              if (d2 < minD2 && d2 > 0.000001) {
+                var d = Math.sqrt(d2), ux = dx / d, uy = dy / d;
+                var push = (minD - d) / 2;
+                bx[i] -= ux * push; by[i] -= uy * push;
+                bx[j] += ux * push; by[j] += uy * push;
+                var rel = (bvx[i] - bvx[j]) * ux + (bvy[i] - bvy[j]) * uy;
+                var sep;
+                if (rel > 0) {
+                  var imp = rel * (1 + restBall) / 2;
+                  bvx[i] -= imp * ux; bvy[i] -= imp * uy;
+                  bvx[j] += imp * ux; bvy[j] += imp * uy;
+                  var tx = -uy, ty = ux;
+                  var vt = (bvx[i] - bvx[j]) * tx + (bvy[i] - bvy[j]) * ty;
+                  var jt = vt * FRICTION / 2;
+                  bvx[i] -= jt * tx; bvy[i] -= jt * ty;
+                  bvx[j] += jt * tx; bvy[j] += jt * ty;
+                  sep = rel * restBall;
+                } else {
+                  sep = -rel;                     // already separating, maybe too slowly
+                }
+                if (sep < sepFloor) {             // resting/gentle touch: bounce apart
+                  var kick = (sepFloor - sep) / 2;
+                  bvx[i] -= kick * ux; bvy[i] -= kick * uy;
+                  bvx[j] += kick * ux; bvy[j] += kick * uy;
+                }
+              }
+            }
+            j = gridNext[j];
+          }
+        }
+      }
+    }
+  }
+
+  /* ---------- anti-sleep ---------- */
+  // Last line of defence: any ball that still slows below the
+  // threshold (wedged in a corner, buried in the pile, dead apex)
+  // gets kicked back up to a lively speed in an upward-biased
+  // pseudo-random direction. Cheap O(count) scan per substep.
+  function antiSleep() {
+    if (state !== "playing") return;
+    var thresh = R * (count < 1000 ? 0.42 : 0.26);
+    var target = R * (count < 1000 ? 0.68 : 0.4);
+    var thresh2 = thresh * thresh;
+    var tick = (tPlay * 10) | 0;
+    for (var i = 0; i < count; i++) {
+      var sp2 = bvx[i] * bvx[i] + bvy[i] * bvy[i];
+      if (sp2 >= thresh2) continue;
+      var h = (((i + 1) * 2654435761) ^ (tick * 40503)) >>> 0;
+      var ang = -Math.PI / 2 + ((h % 1000) / 1000 - 0.5) * 1.9;
+      bvx[i] = Math.cos(ang) * target;
+      bvy[i] = Math.sin(ang) * target;
+    }
+  }
+
+  /* ---------- simulation step ---------- */
+  function step(dt) {
+    if (state === "playing") {
+      tPlay += dt;
+    } else {
+      tOverflow += dt;
+      for (var s = 0; s < rimSegs.length; s++) {
+        var seg = rimSegs[s];
+        seg.vy += gravity * 0.85 * dt;
+        seg.x += seg.vx * dt; seg.y += seg.vy * dt;
+        seg.rot += seg.vr * dt;
+        seg.alpha = Math.max(0, 1 - tOverflow / 2.2);
+      }
+    }
+
+    // Paddle motion: drag spring (finger) / free pendulum (released
+    // manual) / sinusoidal auto-swing. omega is always the real
+    // angular velocity, so hits transfer the swing speed to balls.
+    if (dragging) {
+      var accel = (targetTheta - theta) * 72 - omega * 11;
+      omega += accel * dt;
+      if (omega > 5.5) omega = 5.5; else if (omega < -5.5) omega = -5.5;
+      theta += omega * dt;
+      if (theta > PADDLE_MAX) { theta = PADDLE_MAX; if (omega > 0) omega = 0; }
+      if (theta < -PADDLE_MAX) { theta = -PADDLE_MAX; if (omega < 0) omega = 0; }
+    } else if (manual) {
+      omega += (-Math.sin(theta) * 10 - omega * 0.35) * dt;
+      theta += omega * dt;
+      if (theta > PADDLE_MAX) { theta = PADDLE_MAX; omega = -Math.abs(omega) * 0.4; }
+      if (theta < -PADDLE_MAX) { theta = -PADDLE_MAX; omega = Math.abs(omega) * 0.4; }
+    } else {
+      phase += 2 * Math.PI / PADDLE_PERIOD * dt;
+      theta = PADDLE_AMP * Math.sin(phase);
+      omega = PADDLE_AMP * (2 * Math.PI / PADDLE_PERIOD) * Math.cos(phase);
+    }
+
+    padUx = Math.sin(theta); padUy = -Math.cos(theta);
+    padVx = Math.cos(theta); padVy = Math.sin(theta);
+
+    var i;
+    var damp = Math.exp(-DAMPING * dt);
+    var maxV = MAX_SPEED_W * W, maxV2 = maxV * maxV;
+    for (i = 0; i < count; i++) {
+      bvy[i] += gravity * dt;
+      bvx[i] *= damp; bvy[i] *= damp;
+      var sp2 = bvx[i] * bvx[i] + bvy[i] * bvy[i];
+      if (sp2 > maxV2) {
+        var k = maxV / Math.sqrt(sp2);
+        bvx[i] *= k; bvy[i] *= k;
+      }
+      bx[i] += bvx[i] * dt;
+      by[i] += bvy[i] * dt;
+    }
+    collideBalls();
+    if (state === "playing") {
+      for (i = 0; i < count; i++) hitStatics(i);
+    } else {
+      for (i = 0; i < count; i++) hitPaddle(i);
+    }
+    antiSleep();
+
+    if (pending.length) {
+      for (var p = 0; p < pending.length; p++) {
+        var b = pending[p];
+        addBall(b.x, b.y, b.vx, b.vy, b.col);
+      }
+      pending.length = 0;
+      if (count >= CAP && state === "playing") overflow();
+    }
+  }
+
+  /* ---------- drawing ---------- */
+  function drawFunnel() {
+    ctx.save();
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.clip();
+    ctx.fillStyle = "#b3946d";
+    ctx.beginPath();
+    ctx.moveTo(funnelL.ax, funnelL.ay);
+    ctx.lineTo(funnelL.bx, funnelL.by);
+    ctx.lineTo(cx, pivotY);
+    ctx.arc(cx, cy, R, Math.PI / 2, Math.PI);
+    ctx.closePath(); ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(funnelR.ax, funnelR.ay);
+    ctx.lineTo(funnelR.bx, funnelR.by);
+    ctx.lineTo(cx, pivotY);
+    ctx.arc(cx, cy, R, Math.PI / 2, 0, true);
+    ctx.closePath(); ctx.fill();
+    ctx.beginPath();
+    ctx.arc(pivotX, pivotY, domeR, Math.PI, 0);
+    ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = "rgba(70, 52, 32, .25)";
+    ctx.lineWidth = Math.max(1.5, W * 0.004);
+    [funnelL, funnelR].forEach(function (seg) {
+      var mx = (seg.ax + seg.bx) / 2, my = (seg.ay + seg.by) / 2;
+      var dx = seg.bx - seg.ax, dy = seg.by - seg.ay;
+      var len = Math.hypot(dx, dy);
+      var ox = -dy / len * R * 0.09, oy = dx / len * R * 0.09;
+      if (oy < 0) { ox = -ox; oy = -oy; }
+      ctx.beginPath();
+      ctx.moveTo(mx - dx * 0.09 + ox, my - dy * 0.09 + oy);
+      ctx.lineTo(mx + dx * 0.09 + ox, my + dy * 0.09 + oy);
+      ctx.stroke();
+    });
+    ctx.restore();
+  }
+
+  function drawBalls() {
+    for (var c = 0; c < COLORS.length; c++) {
+      ctx.beginPath();
+      var any = false;
+      for (var i = 0; i < count; i++) {
+        if (bcol[i] !== c) continue;
+        if (by[i] - ballR > H) continue;
+        ctx.moveTo(bx[i] + ballR, by[i]);
+        ctx.arc(bx[i], by[i], ballR, 0, Math.PI * 2);
+        any = true;
+      }
+      if (any) { ctx.fillStyle = COLORS[c]; ctx.fill(); }
+    }
+  }
+
+  function drawPaddle() {
+    ctx.save();
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.clip();
+    var axis = -Math.PI / 2 + theta;
+    ctx.beginPath();
+    ctx.moveTo(pivotX, pivotY);
+    ctx.arc(pivotX, pivotY, paddleL, axis - PADDLE_HALF, axis + PADDLE_HALF);
+    ctx.closePath();
+    ctx.fillStyle = "#d6bd97";
+    ctx.fill();
+
+    var ux = Math.sin(theta), uy = -Math.cos(theta);
+    var vx = Math.cos(theta), vy = Math.sin(theta);
+    ctx.strokeStyle = "rgba(96, 74, 46, .55)";
+    ctx.lineWidth = Math.max(1.5, W * 0.0045);
+    for (var k = 0; k < 5; k++) {
+      var s = paddleL * (0.28 + k * 0.14);
+      var wHalf = s * TAN_HALF * 0.55;
+      var px = pivotX + ux * s, py = pivotY + uy * s;
+      ctx.beginPath();
+      ctx.moveTo(px - vx * wHalf, py - vy * wHalf);
+      ctx.lineTo(px + vx * wHalf, py + vy * wHalf);
+      ctx.stroke();
+    }
+    var tipS = paddleL * 0.9;
+    ctx.beginPath();
+    ctx.arc(pivotX + ux * tipS, pivotY + uy * tipS, R * 0.042, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawRim() {
+    ctx.lineWidth = rimW;
+    ctx.lineCap = "butt";
+    if (state === "playing") {
+      ctx.strokeStyle = "#4a3d31";
+      var gap = 0.014;
+      for (var s = 0; s < RIM_SEGMENTS; s++) {
+        var a1 = (s / RIM_SEGMENTS) * Math.PI * 2 + gap;
+        var a2 = ((s + 1) / RIM_SEGMENTS) * Math.PI * 2 - gap;
+        ctx.beginPath();
+        ctx.arc(cx, cy, R, a1, a2);
+        ctx.stroke();
+      }
+    } else {
+      for (var k = 0; k < rimSegs.length; k++) {
+        var seg = rimSegs[k];
+        if (seg.alpha <= 0) continue;
+        ctx.strokeStyle = "rgba(74, 61, 49, " + seg.alpha + ")";
+        var span = Math.PI * 2 / RIM_SEGMENTS - 0.028;
+        ctx.beginPath();
+        ctx.arc(cx + seg.x, cy + seg.y, R,
+                seg.a + seg.rot, seg.a + seg.rot + span);
+        ctx.stroke();
+      }
+    }
+  }
+
+  function drawPivot() {
+    ctx.beginPath();
+    ctx.arc(pivotX, pivotY, Math.max(4, W * 0.016), 0, Math.PI * 2);
+    ctx.fillStyle = "#d6bd97"; ctx.fill();
+    ctx.lineWidth = Math.max(1.5, W * 0.004);
+    ctx.strokeStyle = "rgba(70, 52, 32, .8)"; ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(pivotX, pivotY, Math.max(1.6, W * 0.006), 0, Math.PI * 2);
+    ctx.fillStyle = "#4a3d31"; ctx.fill();
+  }
+
+  function draw() {
+    ctx.fillStyle = "#110e09";
+    ctx.fillRect(0, 0, W, H);
+    drawFunnel();
+    drawBalls();
+    drawPaddle();
+    drawRim();
+    drawPivot();
+  }
+
+  /* ---------- main loop ---------- */
+  var lastFrame = performance.now(), acc = 0;
+  function frame() {
+    requestAnimationFrame(frame);
+    if (Math.abs(canvas.clientWidth - W) > 1.5 ||
+        Math.abs(canvas.clientHeight - H) > 1.5) resize();
+    var t = performance.now();
+    acc += Math.min((t - lastFrame) / 1000, 0.05);
+    lastFrame = t;
+    var steps = 0;
+    while (acc >= STEP && steps < 4) { step(STEP); acc -= STEP; steps++; }
+    if (acc >= STEP) acc = 0;
+    draw();
+  }
+
+  /* ---------- input: drag the paddle around its pivot ---------- */
+  function pointerTheta(e) {
+    var rect = canvas.getBoundingClientRect();
+    var x = e.clientX - rect.left, y = e.clientY - rect.top;
+    var ang = Math.atan2(x - pivotX, pivotY - y);
+    if (ang > PADDLE_MAX) ang = PADDLE_MAX;
+    if (ang < -PADDLE_MAX) ang = -PADDLE_MAX;
+    return ang;
+  }
+  canvas.addEventListener("pointerdown", function (e) {
+    ensureAudio();
+    if (state === "overflow" && tOverflow > 2.5) restart();
+    dragging = true;
+    dragId = e.pointerId;
+    if (!manual) setAuto(false);
+    hintEl.classList.add("hide");
+    targetTheta = pointerTheta(e);
+    if (canvas.setPointerCapture) {
+      try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+    }
+    e.preventDefault();
+  });
+  canvas.addEventListener("pointermove", function (e) {
+    if (!dragging || e.pointerId !== dragId) return;
+    targetTheta = pointerTheta(e);
+    e.preventDefault();
+  });
+  function endDrag(e) {
+    if (!dragging || e.pointerId !== dragId) return;
+    dragging = false;
+    dragId = null;
+    // Manual pendulum keeps the flick velocity (see step()).
+  }
+  canvas.addEventListener("pointerup", endDrag);
+  canvas.addEventListener("pointercancel", endDrag);
+
+  autoBtn.addEventListener("click", function () {
+    ensureAudio();
+    setAuto(manual);              // manual -> auto, auto -> manual
+    if (manual) hintEl.classList.remove("hide");
+    else hintEl.classList.add("hide");
+  });
+
+  document.getElementById("restartBtn").addEventListener("click", function () {
+    ensureAudio();
+    restart();
+  });
+  var soundBtn = document.getElementById("soundBtn");
+  soundBtn.addEventListener("click", function () {
+    soundOn = !soundOn;
+    soundBtn.classList.toggle("off", !soundOn);
+    soundBtn.setAttribute("aria-pressed", String(soundOn));
+    if (soundOn) { ensureAudio(); tone(660, 0.1, 0.06, 520); }
+  });
+
+  resize();
+  restart();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

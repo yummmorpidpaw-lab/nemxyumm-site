@@ -14,7 +14,7 @@ header{flex:none;padding:14px 16px;border-bottom:1px solid var(--line);display:f
 .logo{width:46px;height:46px;border:1px solid var(--teal);border-radius:50%;object-fit:cover;box-shadow:0 0 18px rgba(45,212,191,.55);flex:none;background:#04101f}
 header h1{font-size:16.5px}header h1 span{color:var(--teal)}
 header small{display:block;color:var(--teal);font-size:12px}
-#clear{flex:none;white-space:nowrap;margin-left:auto;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:8px 12px;font-size:13px;cursor:pointer}
+#sessionsBtn,#newBtn,#logoutBtn{flex:none;white-space:nowrap;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:8px 10px;font-size:13px;cursor:pointer} #drawer{position:fixed;inset:0 auto 0 0;width:min(82vw,320px);background:#07182e;border-right:1px solid var(--line);z-index:6;padding:16px;overflow-y:auto;transform:translateX(-105%);transition:transform .2s} #drawer.open{transform:none} #drawer h3{margin-bottom:12px} .sess{display:flex;gap:8px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;cursor:pointer} .sess.active{background:rgba(45,212,191,.18)} .sess span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px} .sess button{background:none;border:0;color:#ff9b9b;font-size:16px;cursor:pointer} #clear{flex:none;white-space:nowrap;margin-left:auto;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:8px 12px;font-size:13px;cursor:pointer}
 #chat{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-gutter:stable;padding:16px;display:flex;flex-direction:column;gap:11px;max-width:760px;width:100%;margin:0 auto}
 .msg{max-width:82%;padding:11px 13px;border-radius:17px;line-height:1.6;font-size:14.5px;white-space:pre-wrap;word-break:break-word}
 .me{align-self:flex-end;background:linear-gradient(135deg,#2dd4bf,#0ea5e9);color:#02141a;border-bottom-right-radius:5px;font-weight:650}
@@ -48,7 +48,7 @@ form{flex:none;display:flex;gap:8px;padding:12px 16px calc(12px + env(safe-area-
 <header>
   <img class="logo" data-avatar alt="Qwen alien avatar">
   <div><h1>Qwen · ကြယ်စင်ဆက်သွယ်ရေး <span>Stellar Link</span></h1><small>● ကြယ်စင်နဲ့ ချိတ်ထားတယ်</small></div>
-  <button id="clear" type="button">ရှင်းမယ်</button>
+  <button id="sessionsBtn" type="button">☰ စကားဝိုင်း</button><button id="newBtn" type="button">＋ အသစ်</button><button id="clear" type="button">ရှင်းမယ်</button><button id="logoutBtn" type="button">ထွက်</button>
 </header>
 <main id="chat"></main>
 <div class="chips"><button class="chip" type="button">✦ သီချင်း</button><button class="chip" type="button">✦ ဘာသာပြန်</button><button class="chip" type="button">✦ ပုံပြင်</button></div>
@@ -58,6 +58,7 @@ form{flex:none;display:flex;gap:8px;padding:12px 16px calc(12px + env(safe-area-
   <textarea id="input" rows="1" placeholder="ကြယ်များဆီ မေးခွန်းပို့ပါ…" autocomplete="off"></textarea>
   <button id="send" type="submit">✦ ပို့</button>
 </form>
+<aside id="drawer"><h3>စကားဝိုင်းများ</h3><div id="sessList"></div></aside>
 <div id="gate">
   <div class="box">
     <img data-avatar alt="Qwen alien avatar" style="width:84px;height:84px;border-radius:50%;object-fit:cover;border:1px solid var(--teal);box-shadow:0 0 22px rgba(45,212,191,.55);margin-bottom:12px"><h2>🔒 Qwen Chat</h2>
@@ -76,9 +77,14 @@ document.querySelector('[data-avatar-icon]').href = AVATAR;
 const chatEl = document.getElementById('chat');
 const inputEl = document.getElementById('input');
 const sendBtn = document.getElementById('send');
-let history = [];   // {role, content} — last 10 turns sent as context
-let password = sessionStorage.getItem('qwen_pw') || '';
-let sessionTokens = parseInt(sessionStorage.getItem('qwen_session_tokens') || '0', 10) || 0;
+let sessions=[]; try{sessions=JSON.parse(localStorage.getItem('qwen_sessions')||'[]')}catch(e){sessions=[]}
+let activeId=localStorage.getItem('qwen_active')||'';
+function newSession(){const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);sessions.unshift({id,title:'စကားဝိုင်းအသစ်',ts:Date.now(),messages:[]});activeId=id;saveSessions();return sessions[0]}
+function cur(){let c=sessions.find(x=>x.id===activeId);if(!c)c=sessions[0]||newSession();activeId=c.id;return c}
+function saveSessions(){try{localStorage.setItem('qwen_sessions',JSON.stringify(sessions.slice(0,50)));localStorage.setItem('qwen_active',activeId)}catch(e){}}
+let history = cur().messages||[];
+let password = localStorage.getItem('qwen_pw') || sessionStorage.getItem('qwen_pw') || ''; if(password) localStorage.setItem('qwen_pw',password);
+let sessionTokens = parseInt(localStorage.getItem('qwen_session_tokens') || sessionStorage.getItem('qwen_session_tokens') || '0', 10) || 0;
 const DAILY_QUOTA = 2000000;
 function fmt(n){return n===null||n===undefined?'—':Number(n).toLocaleString('en-US')}
 function renderUsage(){
@@ -86,6 +92,8 @@ function renderUsage(){
   document.getElementById('usage').textContent = 'Token သုံးပြီး (ဒီ session): ' + fmt(sessionTokens) + ' · တစ်နေ့ quota 2,000,000 (Telegram နဲ့မျှ၊ 06:30 reset) · ကျန်ခန့်မှန်း: ' + fmt(remain) + ' (ခန့်မှန်း)';
 }
 
+function persist(){const c=cur();c.messages=history.slice(-100);c.ts=Date.now();const f=history.find(m=>m.role==='user');if(f)c.title=f.content.slice(0,42);saveSessions();renderSessions()}
+function renderSessions(){const el=document.getElementById('sessList');if(!el)return;el.innerHTML='';sessions.forEach(x=>{const d=document.createElement('div');d.className='sess'+(x.id===activeId?' active':'');const sp=document.createElement('span');sp.textContent=x.title||'စကားဝိုင်း';const del=document.createElement('button');del.textContent='✕';del.title='ဖျက်';del.onclick=(e)=>{e.stopPropagation();sessions=sessions.filter(y=>y.id!==x.id);if(activeId===x.id){activeId=sessions[0]?sessions[0].id:'';history=cur().messages||[];chatEl.innerHTML='';history.forEach(m=>addMsg(m.role,m.content));if(!history.length)addMsg('assistant','မင်္ဂလာပါ Yumm။ အာကာသကနေ ဖြေပေးမယ်နော် 🛸')}saveSessions();renderSessions()};d.onclick=()=>{activeId=x.id;history=x.messages||[];saveSessions();chatEl.innerHTML='';history.forEach(m=>addMsg(m.role,m.content));if(!history.length)addMsg('assistant','မင်္ဂလာပါ Yumm။ အာကာသကနေ ဖြေပေးမယ်နော် 🛸');renderSessions();document.getElementById('drawer').classList.remove('open')};d.appendChild(sp);d.appendChild(del);el.appendChild(d)})}
 function addMsg(role, text, usage) {
   const div = document.createElement('div');
   div.className = 'msg ' + (role === 'user' ? 'me' : 'qwen');
@@ -113,7 +121,7 @@ function showGate(err) {
 function hideGate() { document.getElementById('gate').classList.add('hidden'); }
 
 async function ask(text) {
-  history.push({ role: 'user', content: text });
+  history.push({ role: 'user', content: text }); persist();
   addMsg('user', text);
   const typing = document.createElement('div');
   typing.className = 'typing';
@@ -130,7 +138,7 @@ async function ask(text) {
     const data = await r.json().catch(() => ({}));
     typing.remove();
     if (r.status === 401) {
-      sessionStorage.removeItem('qwen_pw'); password = '';
+      localStorage.removeItem('qwen_pw'); sessionStorage.removeItem('qwen_pw'); password = '';
       history.pop();
       showGate('Password မှားနေတယ်');
       return;
@@ -139,12 +147,16 @@ async function ask(text) {
       addMsg('assistant', '⚠️ ' + (data.error || 'အဖြေမရဘူး၊ ထပ်စမ်းကြည့်ပါ'));
       return;
     }
-    history.push({ role: 'assistant', content: data.reply });
+    history.push({ role: 'assistant', content: data.reply }); persist();
     if (history.length > 40) history = history.slice(-40);
     if (data.usage && typeof data.usage.total_tokens === 'number') {
       sessionTokens += data.usage.total_tokens;
-      sessionStorage.setItem('qwen_session_tokens', String(sessionTokens));
-      renderUsage();
+      localStorage.setItem('qwen_session_tokens', String(sessionTokens));
+      document.getElementById('sessionsBtn').onclick=()=>{renderSessions();document.getElementById('drawer').classList.toggle('open')};
+document.getElementById('newBtn').onclick=()=>{newSession();history=[];chatEl.innerHTML='';addMsg('assistant','စကားဝိုင်း အသစ်စပြီ။ ဘာမေးချင်လဲ?');renderSessions()};
+document.getElementById('logoutBtn').onclick=()=>{localStorage.removeItem('qwen_pw');sessionStorage.removeItem('qwen_pw');password='';showGate()};
+renderSessions();
+renderUsage();
     }
     addMsg('assistant', data.reply, data.usage);
   } catch (e) {
@@ -168,14 +180,14 @@ inputEl.addEventListener('keydown', (e) => {
   if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); document.getElementById('form').requestSubmit(); }
 });
 document.getElementById('clear').addEventListener('click', () => {
-  history = [];
+  history = []; persist();
   chatEl.innerHTML = '';
   addMsg('assistant', 'စကားဝိုင်း အသစ်စပြီ။ ဘာမေးချင်လဲ?');
 });
 document.getElementById('unlock').addEventListener('click', () => {
   password = document.getElementById('pw').value;
   if (!password) return;
-  sessionStorage.setItem('qwen_pw', password);
+  localStorage.setItem('qwen_pw', password);
   hideGate();
   inputEl.focus();
 });
@@ -186,7 +198,7 @@ document.getElementById('pw').addEventListener('keydown', (e) => {
 document.querySelectorAll('.chip').forEach((c)=>{c.addEventListener('click',()=>{inputEl.value=c.textContent.replace('✦ ','')+' အကြောင်း ပြောပြပါ';document.getElementById('form').requestSubmit();});});
 renderUsage();
 if (password) hideGate(); else showGate();
-addMsg('assistant', 'မင်္ဂလာပါ Yumm။ အာကာသကနေ ဖြေပေးမယ်နော် 🛸');
+if(history.length)history.forEach(m=>addMsg(m.role,m.content));else addMsg('assistant', 'မင်္ဂလာပါ Yumm။ အာကာသကနေ ဖြေပေးမယ်နော် 🛸');
 </script>
 </body>
 </html>

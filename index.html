@@ -1,70 +1,140 @@
 <!doctype html>
 <html lang="my"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0e14">
 <title>Temp Mail — nemxyumm</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{font-family:system-ui,-apple-system,sans-serif;background:#0f1115;color:#f3f4f6;margin:0;padding:16px 14px 40px}
-.wrap{max-width:520px;margin:auto}
-header{display:flex;align-items:center;gap:10px;margin:6px 2px 16px}
-header .logo{font-size:28px}
-header h1{font-size:20px;margin:0}
-header p{margin:2px 0 0;color:#9ca3af;font-size:13px}
-.card{background:#1a1d24;border:1px solid #262a33;border-radius:18px;padding:16px;margin-bottom:14px}
-.label{font-size:12px;color:#9ca3af;letter-spacing:.04em;margin-bottom:8px}
-.mail{font-size:17px;font-weight:700;word-break:break-all;line-height:1.4}
-.row{display:flex;gap:10px;margin-top:14px}
-button{border:0;border-radius:12px;padding:13px 16px;font-size:15px;font-weight:700;cursor:pointer}
-.btn-main{background:#facc15;color:#111;flex:1}
-.btn-ghost{background:#262a33;color:#f3f4f6;flex:1}
-button:active{transform:scale(.98)}
-.sec-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.sec-head h2{font-size:16px;margin:0}
-.refresh{background:none;color:#facc15;padding:6px 8px;font-size:14px}
-.empty{color:#9ca3af;font-size:14px;text-align:center;padding:22px 0;line-height:1.7}
-.msg{display:block;width:100%;text-align:left;background:#12141a;border:1px solid #262a33;color:#f3f4f6;border-radius:14px;padding:13px 14px;margin-bottom:9px;font-weight:400}
-.msg b{display:block;font-size:15px;margin-bottom:3px;word-break:break-word}
-.msg span{color:#9ca3af;font-size:13px;word-break:break-all}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{background:#12141a;border:1px solid #2b303b;color:#d1d5db;border-radius:999px;padding:9px 13px;font-size:13px;font-weight:600;word-break:break-all}
-.chip.on{background:#facc15;color:#111;border-color:#facc15}
-.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:#facc15;color:#111;font-weight:700;padding:11px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;font-size:14px;white-space:nowrap}
+:root{--bg:#0b0e14;--card:#161b26;--card2:#1d2433;--line:#283145;--text:#f4f6fb;--muted:#9aa6bb;--gold:#facc15;--gold2:#f59e0b;--ok:#34d399;--bad:#f87171;--radius:20px}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);margin:0;padding:18px 14px 48px;min-height:100vh;
+background:radial-gradient(900px 480px at 85% -10%,rgba(250,204,21,.16),transparent 60%),radial-gradient(700px 500px at -10% 20%,rgba(59,130,246,.14),transparent 60%),var(--bg)}
+.wrap{max-width:560px;margin:auto}
+header{display:flex;align-items:center;gap:13px;margin:4px 2px 18px}
+.logo{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:27px;background:linear-gradient(145deg,var(--gold),var(--gold2));box-shadow:0 10px 26px rgba(250,204,21,.28)}
+header h1{font-size:23px;margin:0;letter-spacing:.01em}
+header p{margin:3px 0 0;color:var(--muted);font-size:13.5px;line-height:1.5}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:17px;margin-bottom:14px;box-shadow:0 14px 34px rgba(0,0,0,.32)}
+.label{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.08em;margin-bottom:9px}
+.mailbox{background:rgba(0,0,0,.32);border:1px dashed rgba(250,204,21,.45);border-radius:14px;padding:14px}
+.mail{font-size:18px;font-weight:800;word-break:break-all;line-height:1.45}
+.mail .dom{color:var(--gold)}
+.row{display:flex;gap:10px;margin-top:13px}
+button{border:0;border-radius:13px;padding:14px 16px;font-size:15.5px;font-weight:800;cursor:pointer;font-family:inherit;transition:transform .08s,filter .15s}
+button:active{transform:scale(.975)}
+.btn-main{background:linear-gradient(145deg,var(--gold),var(--gold2));color:#171106;flex:1.25;box-shadow:0 8px 20px rgba(250,204,21,.22)}
+.btn-ghost{background:#262f42;color:var(--text);flex:1;border:1px solid var(--line)}
+.steps{display:flex;gap:8px;margin-top:14px;color:var(--muted);font-size:12.5px;line-height:1.45}
+.steps div{flex:1;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.05);border-radius:11px;padding:9px 10px}
+.steps b{color:var(--gold);display:block;font-size:13px;margin-bottom:2px}
+.sec-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.sec-head h2{font-size:17px;margin:0}
+.sec-sub{color:var(--muted);font-size:13px;line-height:1.55;margin:0 0 12px}
+.custom{display:flex;align-items:stretch;background:rgba(0,0,0,.32);border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
+.custom:focus-within{border-color:var(--gold)}
+.custom input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--text);font-size:16.5px;font-weight:700;padding:15px 6px 15px 15px;font-family:inherit}
+.custom input::placeholder{color:#5f6b80;font-weight:500}
+.custom .suffix{display:flex;align-items:center;color:var(--gold);font-weight:700;font-size:14.5px;padding-right:14px;white-space:nowrap}
+.custom-btn{width:100%;margin-top:11px}
+.hint{font-size:12.5px;color:var(--muted);line-height:1.6;margin-top:10px}
+.hint.warn{color:#fbbf24}
+.err{display:none;color:var(--bad);font-size:13.5px;font-weight:700;margin-top:10px;line-height:1.55}
+.err.show{display:block}
+.addr{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:rgba(0,0,0,.25);border:1.5px solid var(--line);color:var(--text);border-radius:15px;padding:13px 14px;margin-bottom:9px;font-weight:600}
+.addr .dot{width:11px;height:11px;border-radius:50%;background:#3b465c;flex:none}
+.addr .a-text{flex:1;min-width:0}
+.addr .a-name{display:block;font-size:15.5px;font-weight:800;word-break:break-all;line-height:1.4}
+.addr .a-dom{display:block;color:var(--muted);font-size:11.5px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.addr .a-state{flex:none;font-size:12px;font-weight:800;color:var(--muted);white-space:nowrap}
+.addr.on{border-color:var(--gold);background:rgba(250,204,21,.09)}
+.addr.on .dot{background:var(--ok);box-shadow:0 0 0 4px rgba(52,211,153,.16)}
+.addr.on .a-state{color:var(--gold)}
+.addr .del{flex:none;background:none;border:0;color:#7c879c;font-size:17px;padding:8px 4px 8px 10px;font-weight:400}
+.refresh{background:#262f42;color:var(--gold);border:1px solid var(--line);padding:10px 15px;font-size:14px;border-radius:11px;flex:none}
+.status{color:var(--muted);font-size:12.5px;margin:2px 0 12px;line-height:1.5}
+.status b{color:var(--text);word-break:break-all}
+.empty{color:var(--muted);font-size:14.5px;text-align:center;padding:30px 12px;line-height:1.8}
+.empty .big{font-size:40px;display:block;margin-bottom:6px}
+.msg{display:flex;gap:12px;width:100%;text-align:left;background:rgba(0,0,0,.25);border:1.5px solid var(--line);color:var(--text);border-radius:15px;padding:14px;margin-bottom:9px;font-weight:400;align-items:flex-start}
+.msg .ava{width:42px;height:42px;border-radius:13px;flex:none;display:grid;place-items:center;font-size:17px;font-weight:900;color:#171106;background:linear-gradient(145deg,#93c5fd,#3b82f6)}
+.msg .m-body{flex:1;min-width:0}
+.msg .m-top{display:flex;gap:8px;align-items:baseline}
+.msg .m-from{flex:1;min-width:0;font-size:13.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msg .m-time{flex:none;font-size:12px;color:#748198}
+.msg .m-subj{display:block;font-size:15.5px;font-weight:700;margin-top:3px;line-height:1.5;word-break:break-word}
+.msg.unread{border-color:rgba(250,204,21,.55);background:rgba(250,204,21,.06)}
+.msg.unread .m-subj{font-weight:900}
+.badge{display:inline-block;background:var(--gold);color:#171106;font-size:11px;font-weight:900;border-radius:999px;padding:2px 8px;margin-left:7px;vertical-align:2px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(16px);background:var(--gold);color:#171106;font-weight:800;padding:12px 21px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;font-size:14.5px;white-space:nowrap;z-index:30;box-shadow:0 12px 30px rgba(0,0,0,.4)}
 .toast.show{opacity:1;transform:translateX(-50%)}
-.overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:flex-end;justify-content:center;z-index:9}
+.overlay{position:fixed;inset:0;background:rgba(4,6,10,.72);backdrop-filter:blur(3px);display:none;align-items:flex-end;justify-content:center;z-index:20}
 .overlay.open{display:flex}
-.sheet{background:#1a1d24;width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px}
-.sheet h3{margin:0 0 4px;font-size:17px;word-break:break-word}
-.sheet .from{color:#9ca3af;font-size:13px;margin-bottom:14px;word-break:break-all}
-.sheet pre{white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:14px;line-height:1.7;color:#e5e7eb}
-.sheet a{color:#facc15;word-break:break-all}
-.linkbtn{display:block;text-align:center;background:#facc15;color:#111!important;text-decoration:none;font-weight:700;border-radius:12px;padding:13px;margin:0 0 9px;word-break:break-word}
-.close{width:100%;background:#262a33;color:#f3f4f6;margin-top:14px}
+.sheet{background:linear-gradient(180deg,#1e2636,#141926);width:100%;max-width:620px;height:92dvh;overflow:auto;border-radius:24px 24px 0 0;padding:14px 19px calc(20px + env(safe-area-inset-bottom));border:1px solid var(--line);border-bottom:0}
+.grab{width:46px;height:5px;border-radius:99px;background:#3b465c;margin:2px auto 15px}
+.sheet h3{margin:0 0 8px;font-size:19px;line-height:1.5;word-break:break-word}
+.sheet .from{color:var(--muted);font-size:13.5px;line-height:1.65;margin-bottom:16px;word-break:break-all}
+.sheet pre{white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:15px;line-height:1.8;color:#e8ecf4;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.05);border-radius:14px;padding:15px}
+.sheet a{color:var(--gold);word-break:break-all}
+.linkbtn{display:block;text-align:center;background:linear-gradient(145deg,var(--gold),var(--gold2));color:#171106!important;text-decoration:none;font-weight:900;font-size:15.5px;border-radius:13px;padding:15px;margin:0 0 10px;word-break:break-word}
+.close{width:100%;background:#262f42;color:var(--text);border:1px solid var(--line);margin-top:14px;position:sticky;bottom:0}
+footer{color:#66738a;font-size:12.5px;text-align:center;line-height:1.7;padding:6px 16px 0}
+@media(min-width:900px){
+ .wrap{max-width:1020px}
+ .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+ .grid .card{margin-bottom:14px}
+ .sheet{height:auto;max-height:88dvh;border-radius:24px;margin-bottom:4vh}
+ .overlay{align-items:center}
+}
 </style></head><body><div class="wrap">
-<header><div class="logo">📬</div><div><h1>Temp Mail</h1><p>Mail ထုတ်၊ Copy ကူး၊ Inbox ဖတ် — တစ်နေရာတည်း</p></div></header>
+<header><div class="logo">📬</div><div><h1>Temp Mail</h1><p>Mail ထုတ် → Copy ကူး → ဒီနေရာမှာပဲ ဖတ်</p></div></header>
 
+<div class="grid"><div>
 <div class="card">
-  <div class="label">လက်ရှိ MAIL</div>
-  <div class="mail" id="mail">…</div>
+  <div class="label">✅ အခု သုံးနေတဲ့ MAIL</div>
+  <div class="mailbox"><div class="mail" id="mail">…</div></div>
   <div class="row">
-    <button class="btn-main" onclick="copyMail()">📋 Copy ကူး</button>
-    <button class="btn-ghost" onclick="gen()">✨ အသစ်ထုတ်</button>
+    <button class="btn-main" onclick="copyMail()">📋 Copy ကူးမယ်</button>
+    <button class="btn-ghost" onclick="gen()">🎲 အသစ်ထုတ်</button>
+  </div>
+  <div class="steps">
+    <div><b>၁။ Copy ကူး</b>အပေါ်က mail ကို ကူးပါ</div>
+    <div><b>၂။ Signup လုပ်</b>လိုတဲ့နေရာမှာ ထည့်ပါ</div>
+    <div><b>၃။ ဒီမှာဖတ်</b>အောက်က Inbox မှာ ပေါ်လာမယ်</div>
   </div>
 </div>
 
 <div class="card">
-  <div class="sec-head"><h2>📥 Inbox</h2><button class="refresh" onclick="poll(true)">↻ Refresh</button></div>
-  <div id="inbox" class="empty">Mail စောင့်နေတယ်…</div>
+  <div class="sec-head"><h2>✏️ ကိုယ်ကြိုက် နာမည်နဲ့ ထုတ်မယ်</h2></div>
+  <p class="sec-sub">ကိုယ်လိုချင်တဲ့ နာမည်ကို ရိုက်ထည့်ပါ။ ဥပမာ — <b>yumm</b> လို့ ရိုက်ရင် yumm@inbox.nemxyumm.qqc.me ရမယ်။</p>
+  <div class="custom">
+    <input id="customName" type="text" inputmode="email" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="နာမည် ရိုက်ပါ" maxlength="30" onkeydown="if(event.key==='Enter')makeCustom()">
+    <span class="suffix">@inbox.nemxyumm.qqc.me</span>
+  </div>
+  <div class="err" id="customErr"></div>
+  <button class="btn-main custom-btn" onclick="makeCustom()">✅ ဒီ mail ကို သုံးမယ်</button>
+  <div class="hint">အင်္ဂလိပ် စာလုံး၊ ဂဏန်း၊ . _ - သုံးလို့ရတယ် (၃ လုံးကနေ ၃၀ လုံးထိ)။</div>
+  <div class="hint warn">⚠️ နာမည်က ခန့်မှန်းရလွယ်ရင် (ဥပမာ yumm) တခြားသူလည်း ဒီ inbox ကို ဖတ်နိုင်တယ်။ အရေးကြီး account တွေအတွက် မသုံးပါနဲ့ — ဂဏန်းလေး ထည့်ထားတာ ပိုလုံခြုံတယ်။ ဥပမာ yumm4821</div>
 </div>
 
 <div class="card">
-  <div class="sec-head"><h2>🕘 ထုတ်ထားတဲ့ mail တွေ</h2></div>
-  <div class="chips" id="hist"></div>
+  <div class="sec-head"><h2>🔀 Mail ပြောင်းသုံးမယ်</h2></div>
+  <p class="sec-sub">သုံးချင်တဲ့ mail ကို <b>တစ်ချက် နှိပ်</b>လိုက်ရုံပဲ။ Inbox က အဲ့ mail ရဲ့ စာတွေကို ပြောင်းပြပေးမယ်။</p>
+  <div id="hist"></div>
 </div>
+</div><div>
+
+<div class="card" id="inboxCard">
+  <div class="sec-head"><h2>📥 Inbox</h2><button class="refresh" onclick="poll(true)">↻ Refresh</button></div>
+  <div class="status" id="status">စောင့်နေတယ်…</div>
+  <div id="inbox" class="empty"><span class="big">📭</span>Mail စောင့်နေတယ်…</div>
+</div>
+</div></div>
+<footer>ကိုယ်ပိုင် သုံးဖို့သာ ဖြစ်ပါတယ်။ အရေးကြီး account တွေအတွက် မသုံးပါနဲ့။<br>Mail တွေကို ရက် ၃၀ ထိ သိမ်းထားပေးတယ်။</footer>
 </div>
 
 <div class="overlay" id="overlay" onclick="if(event.target===this)closeMsg()">
-  <div class="sheet"><div id="msgview"></div>
-  <button class="close" onclick="closeMsg()">ပိတ်မယ်</button></div>
+  <div class="sheet"><div class="grab"></div><div id="msgview"></div>
+  <button class="close" onclick="closeMsg()">⬅️ Inbox ကို ပြန်သွားမယ်</button></div>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -72,30 +142,154 @@ button:active{transform:scale(.98)}
 const domain='inbox.nemxyumm.qqc.me';
 const API_BASE='https://temp-mail.yumm-nemx.workers.dev';
 const APP_TOKEN='f160283cb799c9b5846c093d';
-let hist=JSON.parse(localStorage.getItem('hist')||'[]');
+let hist=[];
+try{hist=JSON.parse(localStorage.getItem('hist')||'[]')}catch(e){hist=[]}
+hist=hist.filter(x=>typeof x==='string'&&x.endsWith('@'+domain));
 let cur=localStorage.getItem('cur')||'';
+let seen={};
+try{seen=JSON.parse(localStorage.getItem('seen')||'{}')}catch(e){seen={}}
+let lastItems=[];
 function name(){const a=['blue','swift','quiet','happy','bright','calm','lucky','smart'];const b=['tiger','river','star','moon','fox','bird','wave','stone'];return a[Math.floor(Math.random()*a.length)]+b[Math.floor(Math.random()*b.length)]+Math.floor(1000+Math.random()*9000)}
-function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1800)}
-function render(){document.getElementById('hist').innerHTML=hist.map(x=>'<button class="chip'+(x===cur?' on':'')+'" onclick="selectMail(\''+x+'\')">'+x.split('@')[0]+'</button>').join('')||'<span class="empty">မရှိသေးဘူး</span>'}
-function selectMail(m){cur=m;localStorage.setItem('cur',m);document.getElementById('mail').textContent=m;render();poll()}
-function gen(){const m=name()+'@'+domain;hist.unshift(m);hist=hist.slice(0,20);localStorage.setItem('hist',JSON.stringify(hist));selectMail(m);toast('Mail အသစ် ထုတ်ပြီးပြီ ✨')}
-async function copyMail(){try{await navigator.clipboard.writeText(cur);toast('Copy ကူးပြီးပြီ ✅')}catch(e){toast('Copy မရဘူး — mail ကို ဖိပြီး ကူးပါ')}}
-function escapeHtml(x){return String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),1900)}
+function escapeHtml(x){return String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function saveHist(){localStorage.setItem('hist',JSON.stringify(hist))}
+function renderMail(){
+ const p=cur.split('@')[0];
+ document.getElementById('mail').innerHTML=escapeHtml(p)+'<span class="dom">@'+domain+'</span>';
+}
+function renderHist(){
+ const box=document.getElementById('hist');
+ if(!hist.length){box.innerHTML='<div class="empty">Mail မရှိသေးဘူး</div>';return}
+ box.innerHTML=hist.map(x=>{
+  const p=x.split('@')[0],on=x===cur;
+  return '<button class="addr'+(on?' on':'')+'" onclick="selectMail(\''+x+'\',true)">'
+   +'<span class="dot"></span><span class="a-text"><span class="a-name">'+escapeHtml(p)+'</span>'
+   +'<span class="a-dom">@'+domain+'</span></span>'
+   +'<span class="a-state">'+(on?'✅ သုံးနေတယ်':'နှိပ်ပြီး ပြောင်း')+'</span>'
+   +'<span class="del" title="ဖျက်မယ်" onclick="event.stopPropagation();delMail(\''+x+'\')">✕</span></button>';
+ }).join('');
+}
+function selectMail(m,announce){
+ cur=m;localStorage.setItem('cur',m);renderMail();renderHist();
+ document.getElementById('status').innerHTML='<b>'+escapeHtml(m)+'</b> ရဲ့ mail တွေ ပြနေတယ်';
+ poll();
+ if(announce){toast('Mail ပြောင်းပြီးပြီ ✅');document.getElementById('inboxCard').scrollIntoView({behavior:'smooth',block:'start'})}
+}
+function addMail(m){
+ hist=[m,...hist.filter(x=>x!==m)].slice(0,30);saveHist();selectMail(m,false);
+}
+function gen(){addMail(name()+'@'+domain);toast('Mail အသစ် ထုတ်ပြီးပြီ ✨')}
+function delMail(m){
+ hist=hist.filter(x=>x!==m);saveHist();
+ if(cur===m){ if(hist.length){selectMail(hist[0],false)}else{gen();return} }
+ renderHist();toast('ဖျက်ပြီးပြီ 🗑️');
+}
+function customError(t){const e=document.getElementById('customErr');e.textContent=t;e.classList.toggle('show',!!t)}
+function makeCustom(){
+ const input=document.getElementById('customName');
+ let v=input.value.trim().toLowerCase();
+ if(v.includes('@'))v=v.split('@')[0];
+ customError('');
+ if(!v){customError('နာမည် အရင် ရိုက်ထည့်ပါ။');input.focus();return}
+ if(v.length<3){customError('နာမည်က အနည်းဆုံး ၃ လုံး ရှိရမယ်။');input.focus();return}
+ if(!/^[a-z0-9][a-z0-9._-]*[a-z0-9]$/.test(v)||v.includes('..')){
+  customError('အင်္ဂလိပ် စာလုံး၊ ဂဏန်း၊ . _ - ပဲ သုံးလို့ရတယ်။ အစနဲ့အဆုံးမှာ စာလုံး/ဂဏန်း ဖြစ်ရမယ်။');input.focus();return}
+ const m=v+'@'+domain;
+ const existed=hist.includes(m);
+ addMail(m);input.value='';
+ toast(existed?'ဒီ mail ကို ပြန်သုံးနေပြီ ✅':'Custom mail ရပြီ 🎉');
+ document.getElementById('inboxCard').scrollIntoView({behavior:'smooth',block:'start'});
+}
+async function copyMail(){
+ try{await navigator.clipboard.writeText(cur);toast('Copy ကူးပြီးပြီ ✅')}
+ catch(e){
+  const ta=document.createElement('textarea');ta.value=cur;document.body.appendChild(ta);
+  ta.select();try{document.execCommand('copy');toast('Copy ကူးပြီးပြီ ✅')}catch(_){toast('Copy မရဘူး — mail ကို ဖိပြီး ကူးပါ')}
+  ta.remove();
+ }
+}
 function linkify(t){return escapeHtml(t).replace(/(https?:\/\/[^\s<>"']+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>')}
-async function poll(manual){if(!cur)return;try{
- const r=await fetch(API_BASE+'/api/inbox?address='+encodeURIComponent(cur),{headers:{'x-app-token':APP_TOKEN}});
- const d=await r.json();const box=document.getElementById('inbox');
- if(!d.items||!d.items.length){box.className='empty';box.innerHTML='Mail မရောက်သေးဘူး…<br>Signup လုပ်ပြီးရင် ဒီမှာ ပေါ်လာမယ်';if(manual)toast('Mail အသစ် မရှိသေးဘူး');return}
- box.className='';box.innerHTML=d.items.map(e=>'<button class="msg" onclick="openMsg(\''+e.id+'\')"><b>'+escapeHtml(e.subject||'(subject မရှိ)')+'</b><span>'+escapeHtml(e.from||'')+'</span></button>').join('');
- if(manual)toast('Inbox update ပြီးပြီ 📥');
-}catch(e){const box=document.getElementById('inbox');box.className='empty';box.textContent='Inbox ချိတ်မရသေးဘူး — ခဏနေမှ Refresh နှိပ်ပါ'}}
-async function openMsg(id){const r=await fetch(API_BASE+'/api/message/'+id,{headers:{'x-app-token':APP_TOKEN}});const d=await r.json();
- let links=[];if(d.html){const doc=new DOMParser().parseFromString(d.html,'text/html');links=[...doc.querySelectorAll('a[href]')].map(a=>({href:a.href,label:(a.textContent||'').trim()})).filter(x=>/^https?:/.test(x.href))}
- const seen=new Set();links=links.filter(x=>!seen.has(x.href)&&seen.add(x.href)).slice(0,6);
- const btns=links.map(x=>'<a class="linkbtn" href="'+escapeHtml(x.href)+'" target="_blank" rel="noopener">'+escapeHtml((x.label||'Link ဖွင့်မယ်').slice(0,60))+'</a>').join('');
- document.getElementById('msgview').innerHTML='<h3>'+escapeHtml(d.subject||'(subject မရှိ)')+'</h3><div class="from">'+escapeHtml(d.from||'')+'</div>'+btns+'<pre>'+linkify(d.text||'(text မရှိပါ)')+'</pre>';
- document.getElementById('overlay').classList.add('open')}
-function closeMsg(){document.getElementById('overlay').classList.remove('open')}
-if(cur&&hist.includes(cur)){selectMail(cur)}else{gen()}
-setInterval(poll,10000);
+function relTime(iso){
+ if(!iso)return'';
+ const d=new Date(iso);if(isNaN(d))return'';
+ const s=(Date.now()-d.getTime())/1000;
+ if(s<90)return'ခုနက';
+ if(s<3600)return Math.floor(s/60)+' မိနစ်က';
+ if(s<86400)return Math.floor(s/3600)+' နာရီက';
+ if(s<86400*7)return Math.floor(s/86400)+' ရက်က';
+ return d.toLocaleDateString('en-GB');
+}
+function fullTime(iso){
+ if(!iso)return'';
+ const d=new Date(iso);if(isNaN(d))return'';
+ return d.toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+}
+function isSeen(id){return (seen[cur]||[]).includes(id)}
+function markSeen(id){
+ seen[cur]=[...new Set([id,...(seen[cur]||[])])].slice(0,200);
+ localStorage.setItem('seen',JSON.stringify(seen));
+}
+function renderInbox(){
+ const box=document.getElementById('inbox');
+ if(!lastItems.length){
+  box.className='empty';
+  box.innerHTML='<span class="big">📭</span>ဒီ mail ကို စာ မရောက်သေးဘူး။<br>Signup လုပ်ပြီးရင် ဒီမှာ အလိုလို ပေါ်လာမယ်။';
+  return;
+ }
+ box.className='';
+ box.innerHTML=lastItems.map(e=>{
+  const un=!isSeen(e.id);
+  const from=String(e.from||'');
+  const initial=(from.replace(/^[^A-Za-z0-9]*/,'')[0]||'✉').toUpperCase();
+  return '<button class="msg'+(un?' unread':'')+'" onclick="openMsg(\''+e.id+'\')">'
+   +'<span class="ava">'+escapeHtml(initial)+'</span><span class="m-body">'
+   +'<span class="m-top"><span class="m-from">'+escapeHtml(from)+'</span><span class="m-time">'+escapeHtml(relTime(e.created_at))+'</span></span>'
+   +'<span class="m-subj">'+escapeHtml(e.subject||'(ခေါင်းစဉ် မရှိပါ)')+(un?'<span class="badge">အသစ်</span>':'')+'</span>'
+   +'</span></button>';
+ }).join('');
+}
+async function poll(manual){
+ if(!cur)return;
+ const forMail=cur;
+ try{
+  const r=await fetch(API_BASE+'/api/inbox?address='+encodeURIComponent(forMail),{headers:{'x-app-token':APP_TOKEN}});
+  const d=await r.json();
+  if(forMail!==cur)return;
+  lastItems=(d.items||[]).slice().sort((a,b)=>String(b.created_at||'').localeCompare(String(a.created_at||'')));
+  renderInbox();
+  const t=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+  const un=lastItems.filter(e=>!isSeen(e.id)).length;
+  document.getElementById('status').innerHTML='<b>'+escapeHtml(cur)+'</b><br>စာ '+lastItems.length+' စောင်'+(un?' · အသစ် '+un+' စောင်':'')+' · နောက်ဆုံး စစ်ချိန် '+t;
+  if(manual)toast(lastItems.length?'Inbox update ပြီးပြီ 📥':'Mail အသစ် မရှိသေးဘူး');
+ }catch(e){
+  if(forMail!==cur)return;
+  const box=document.getElementById('inbox');box.className='empty';
+  box.innerHTML='<span class="big">⚠️</span>Inbox ချိတ်မရသေးဘူး။<br>ခဏနေမှ Refresh နှိပ်ပါ။';
+ }
+}
+async function openMsg(id){
+ const view=document.getElementById('msgview');
+ view.innerHTML='<div class="empty"><span class="big">⏳</span>ဖွင့်နေတယ်…</div>';
+ document.getElementById('overlay').classList.add('open');
+ document.body.style.overflow='hidden';
+ try{
+  const r=await fetch(API_BASE+'/api/message/'+id,{headers:{'x-app-token':APP_TOKEN}});
+  const d=await r.json();
+  markSeen(id);renderInbox();
+  let links=[];
+  if(d.html){const doc=new DOMParser().parseFromString(d.html,'text/html');
+   links=[...doc.querySelectorAll('a[href]')].map(a=>({href:a.href,label:(a.textContent||'').trim()})).filter(x=>/^https?:/.test(x.href))}
+  const seenL=new Set();links=links.filter(x=>!seenL.has(x.href)&&seenL.add(x.href)).slice(0,6);
+  const btns=links.map(x=>'<a class="linkbtn" href="'+escapeHtml(x.href)+'" target="_blank" rel="noopener">🔗 '+escapeHtml((x.label||'Link ဖွင့်မယ်').slice(0,60))+'</a>').join('');
+  view.innerHTML='<h3>'+escapeHtml(d.subject||'(ခေါင်းစဉ် မရှိပါ)')+'</h3>'
+   +'<div class="from">ပို့သူ — '+escapeHtml(d.from||'')+(d.created_at?'<br>အချိန် — '+escapeHtml(fullTime(d.created_at)):'')+'</div>'
+   +btns+'<pre>'+linkify(d.text||'(စာသား မရှိပါ)')+'</pre>';
+ }catch(e){
+  view.innerHTML='<div class="empty"><span class="big">⚠️</span>ဒီစာကို ဖွင့်မရသေးဘူး။<br>ခဏနေမှ ပြန်နှိပ်ပါ။</div>';
+ }
+}
+function closeMsg(){document.getElementById('overlay').classList.remove('open');document.body.style.overflow=''}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMsg()});
+if(cur&&hist.includes(cur)){selectMail(cur,false)}else if(hist.length){selectMail(hist[0],false)}else{gen()}
+setInterval(()=>{if(!document.hidden)poll()},10000);
 </script></body></html>

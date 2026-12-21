@@ -9,13 +9,13 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--teal:#2dd4bf;--indigo:#818cf8;--sky:#0ea5e9;--text:#e0f2fe;--muted:#9fd8e8;--line:rgba(45,212,191,.35)}
-body{background:radial-gradient(1.5px 1.5px at 25% 18%,#a5f3fc,transparent),radial-gradient(1px 1px at 80% 30%,#fff,transparent),radial-gradient(1px 1px at 55% 55%,#fff,transparent),radial-gradient(2px 2px at 15% 78%,#2dd4bf,transparent),radial-gradient(1px 1px at 90% 85%,#fff,transparent),linear-gradient(170deg,#04101f,#0a1e3f 55%,#160b33);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans Myanmar",sans-serif;min-height:100dvh;display:flex;flex-direction:column}
-header{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:11px;background:rgba(255,255,255,.05);position:sticky;top:0;z-index:2}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}body{height:100dvh;max-height:100dvh;background:radial-gradient(1.5px 1.5px at 25% 18%,#a5f3fc,transparent),radial-gradient(1px 1px at 80% 30%,#fff,transparent),radial-gradient(1px 1px at 55% 55%,#fff,transparent),radial-gradient(2px 2px at 15% 78%,#2dd4bf,transparent),radial-gradient(1px 1px at 90% 85%,#fff,transparent),linear-gradient(170deg,#04101f,#0a1e3f 55%,#160b33);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans Myanmar",sans-serif;display:flex;flex-direction:column}
+header{flex:none;padding:14px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:11px;background:rgba(255,255,255,.05);position:sticky;top:0;z-index:2}
 .logo{width:46px;height:46px;border:1px solid var(--teal);border-radius:50%;object-fit:cover;box-shadow:0 0 18px rgba(45,212,191,.55);flex:none;background:#04101f}
 header h1{font-size:16.5px}header h1 span{color:var(--teal)}
 header small{display:block;color:var(--teal);font-size:12px}
-#clear{margin-left:auto;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:8px 12px;font-size:13px;cursor:pointer}
-#chat{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:11px;max-width:760px;width:100%;margin:0 auto}
+#clear{flex:none;white-space:nowrap;margin-left:auto;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:8px 12px;font-size:13px;cursor:pointer}
+#chat{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-gutter:stable;padding:16px;display:flex;flex-direction:column;gap:11px;max-width:760px;width:100%;margin:0 auto}
 .msg{max-width:82%;padding:11px 13px;border-radius:17px;line-height:1.6;font-size:14.5px;white-space:pre-wrap;word-break:break-word}
 .me{align-self:flex-end;background:linear-gradient(135deg,#2dd4bf,#0ea5e9);color:#02141a;border-bottom-right-radius:5px;font-weight:650}
 .row{display:flex;gap:8px;align-items:flex-end;align-self:flex-start;max-width:92%}.row .avatar{width:34px;height:34px;border-radius:50%;object-fit:cover;border:1px solid var(--teal);flex:none;background:#04101f;box-shadow:0 0 12px rgba(45,212,191,.5)}
@@ -25,14 +25,14 @@ header small{display:block;color:var(--teal);font-size:12px}
 .typing i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--teal);margin-right:4px;animation:blink 1s infinite}
 .typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
 @keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
-.chips{display:flex;gap:7px;flex-wrap:wrap;padding:0 16px 4px;max-width:760px;width:100%;margin:0 auto}
+.chips{flex:none;display:flex;gap:7px;flex-wrap:wrap;padding:0 16px 4px;max-width:760px;width:100%;margin:0 auto}
 .chip{border:1px solid rgba(45,212,191,.47);color:var(--text);background:rgba(255,255,255,.06);padding:6px 11px;border-radius:999px;font-size:12.5px;cursor:pointer;font-family:inherit}
-form{display:flex;gap:8px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:rgba(0,0,0,.28);max-width:760px;width:100%;margin:0 auto}
+form{flex:none;display:flex;gap:8px;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:rgba(0,0,0,.28);max-width:760px;width:100%;margin:0 auto}
 #input{flex:1;background:rgba(0,0,0,.35);border:1px solid rgba(45,212,191,.47);border-radius:999px;color:var(--text);padding:12px 15px;font-size:16px;resize:none;max-height:120px;font-family:inherit}
 #input:focus{outline:1px solid var(--teal)}
 #send{background:linear-gradient(135deg,#2dd4bf,#818cf8);border:0;border-radius:999px;padding:0 18px;font-weight:900;font-size:15px;color:#0b0620;cursor:pointer}
 #send:disabled{opacity:.45}
-.foot{text-align:center;font-size:11.5px;opacity:.6;padding:0 12px 10px}
+.foot{flex:none;text-align:center;font-size:11.5px;opacity:.6;padding:0 12px 10px}
 #gate{position:fixed;inset:0;background:radial-gradient(1.5px 1.5px at 25% 18%,#a5f3fc,transparent),radial-gradient(1px 1px at 80% 30%,#fff,transparent),linear-gradient(170deg,rgba(4,16,31,.97),rgba(10,30,63,.97) 55%,rgba(22,11,51,.97));display:flex;align-items:center;justify-content:center;z-index:5;padding:20px}
 #gate .box{width:100%;max-width:340px;background:rgba(129,140,248,.12);border:1px solid var(--line);border-radius:20px;padding:26px;text-align:center;box-shadow:0 0 34px rgba(45,212,191,.27)}
 #gate h2{font-size:20px;margin-bottom:6px}#gate p{color:var(--muted);font-size:13.5px;margin-bottom:16px}
@@ -50,11 +50,11 @@ form{display:flex;gap:8px;padding:12px 16px calc(12px + env(safe-area-inset-bott
 </header>
 <main id="chat"></main>
 <div class="chips"><button class="chip" type="button">✦ သီချင်း</button><button class="chip" type="button">✦ ဘာသာပြန်</button><button class="chip" type="button">✦ ပုံပြင်</button></div>
+<div class="foot">ကြယ်စင်ဆက်သွယ်ရေး Stellar Link · Yumm အတွက် သီးသန့်</div>
 <form id="form">
   <textarea id="input" rows="1" placeholder="ကြယ်များဆီ မေးခွန်းပို့ပါ…" autocomplete="off"></textarea>
   <button id="send" type="submit">✦ ပို့</button>
 </form>
-<div class="foot">ကြယ်စင်ဆက်သွယ်ရေး Stellar Link · Yumm အတွက် သီးသန့်</div>
 <div id="gate">
   <div class="box">
     <img data-avatar alt="Qwen alien avatar" style="width:84px;height:84px;border-radius:50%;object-fit:cover;border:1px solid var(--teal);box-shadow:0 0 22px rgba(45,212,191,.55);margin-bottom:12px"><h2>🔒 Qwen Chat</h2>
@@ -140,9 +140,10 @@ document.getElementById('form').addEventListener('submit', (e) => {
   e.preventDefault();
   const text = inputEl.value.trim();
   if (!text) return;
-  inputEl.value = '';
+  inputEl.value = ''; fitInput();
   ask(text);
 });
+function fitInput(){inputEl.style.height='auto';inputEl.style.height=Math.min(inputEl.scrollHeight,120)+'px'}inputEl.addEventListener('input',fitInput);
 inputEl.addEventListener('keydown', (e) => {
   if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); document.getElementById('form').requestSubmit(); }
 });

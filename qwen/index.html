@@ -40,6 +40,8 @@ form{flex:none;display:flex;gap:8px;padding:12px 16px calc(12px + env(safe-area-
 #unlock{width:100%;background:linear-gradient(135deg,#2dd4bf,#818cf8);border:0;border-radius:999px;padding:13px;font-weight:900;font-size:15px;color:#0b0620;cursor:pointer}
 #gateErr{color:#ff7b7b;font-size:13px;min-height:18px;margin-top:10px}
 .hidden{display:none!important}
+#usage{flex:none;text-align:center;font-size:12px;color:#9be8dd;padding:6px 12px 0}
+.usage-line{display:block;margin-top:7px;font-size:11px;color:#8fd8cf;opacity:.9}
 </style>
 </head>
 <body>
@@ -50,6 +52,7 @@ form{flex:none;display:flex;gap:8px;padding:12px 16px calc(12px + env(safe-area-
 </header>
 <main id="chat"></main>
 <div class="chips"><button class="chip" type="button">✦ သီချင်း</button><button class="chip" type="button">✦ ဘာသာပြန်</button><button class="chip" type="button">✦ ပုံပြင်</button></div>
+<div id="usage">Token သုံးပြီး (ဒီ session): 0 · တစ်နေ့ quota 2,000,000 (Telegram နဲ့မျှ) · ကျန်ခန့်မှန်း: —</div>
 <div class="foot">ကြယ်စင်ဆက်သွယ်ရေး Stellar Link · Yumm အတွက် သီးသန့်</div>
 <form id="form">
   <textarea id="input" rows="1" placeholder="ကြယ်များဆီ မေးခွန်းပို့ပါ…" autocomplete="off"></textarea>
@@ -75,12 +78,24 @@ const inputEl = document.getElementById('input');
 const sendBtn = document.getElementById('send');
 let history = [];   // {role, content} — last 10 turns sent as context
 let password = sessionStorage.getItem('qwen_pw') || '';
+let sessionTokens = parseInt(sessionStorage.getItem('qwen_session_tokens') || '0', 10) || 0;
+const DAILY_QUOTA = 2000000;
+function fmt(n){return n===null||n===undefined?'—':Number(n).toLocaleString('en-US')}
+function renderUsage(){
+  const remain = Math.max(0, DAILY_QUOTA - sessionTokens);
+  document.getElementById('usage').textContent = 'Token သုံးပြီး (ဒီ session): ' + fmt(sessionTokens) + ' · တစ်နေ့ quota 2,000,000 (Telegram နဲ့မျှ၊ 06:30 reset) · ကျန်ခန့်မှန်း: ' + fmt(remain) + ' (ခန့်မှန်း)';
+}
 
-function addMsg(role, text) {
+function addMsg(role, text, usage) {
   const div = document.createElement('div');
   div.className = 'msg ' + (role === 'user' ? 'me' : 'qwen');
   if (role !== 'user') { const b = document.createElement('b'); b.textContent = 'Qwen'; div.appendChild(b); }
   div.appendChild(document.createTextNode(text));
+  if (role !== 'user' && usage && usage.total_tokens !== null && usage.total_tokens !== undefined) {
+    const u = document.createElement('span'); u.className = 'usage-line';
+    u.textContent = 'Token: ' + fmt(usage.total_tokens) + ' (မေး ' + fmt(usage.prompt_tokens) + ' + ဖြေ ' + fmt(usage.completion_tokens) + ')';
+    div.appendChild(u);
+  }
   if (role !== 'user') {
     const row = document.createElement('div'); row.className = 'row';
     const img = document.createElement('img'); img.className = 'avatar'; img.src = AVATAR; img.alt = 'Qwen alien avatar';
@@ -126,7 +141,12 @@ async function ask(text) {
     }
     history.push({ role: 'assistant', content: data.reply });
     if (history.length > 40) history = history.slice(-40);
-    addMsg('assistant', data.reply);
+    if (data.usage && typeof data.usage.total_tokens === 'number') {
+      sessionTokens += data.usage.total_tokens;
+      sessionStorage.setItem('qwen_session_tokens', String(sessionTokens));
+      renderUsage();
+    }
+    addMsg('assistant', data.reply, data.usage);
   } catch (e) {
     typing.remove();
     addMsg('assistant', '⚠️ ချိတ်ဆက်မှု ပြတ်သွားတယ်၊ ထပ်စမ်းကြည့်ပါ');
@@ -164,6 +184,7 @@ document.getElementById('pw').addEventListener('keydown', (e) => {
 });
 
 document.querySelectorAll('.chip').forEach((c)=>{c.addEventListener('click',()=>{inputEl.value=c.textContent.replace('✦ ','')+' အကြောင်း ပြောပြပါ';document.getElementById('form').requestSubmit();});});
+renderUsage();
 if (password) hideGate(); else showGate();
 addMsg('assistant', 'မင်္ဂလာပါ Yumm။ အာကာသကနေ ဖြေပေးမယ်နော် 🛸');
 </script>

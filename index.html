@@ -2,6 +2,7 @@
 <html lang="my"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#020604">
+<meta http-equiv="Cache-Control" content="no-cache,no-store,must-revalidate"><meta http-equiv="Pragma" content="no-cache"><meta http-equiv="Expires" content="0">
 <title>NemxMail — nemxyumm</title>
 <meta name="description" content="NemxMail — Mail ထုတ်၊ Copy ကူး၊ ဒီနေရာမှာပဲ ဖတ်">
 <meta name="application-name" content="NemxMail">
@@ -180,6 +181,7 @@ body.light .sheet a{color:#be185d}
 .close{flex:1.3;background:var(--glass2);color:var(--text);border:1px solid var(--line);border-radius:14px;
  padding:15px;font-size:15px;font-weight:900;cursor:pointer;backdrop-filter:blur(14px)}
 .savebtn{flex:1;background:var(--grad2);color:#fff;border:0;border-radius:14px;padding:15px;font-size:15px;font-weight:900;cursor:pointer}
+#mail{-webkit-user-select:text!important;user-select:text!important;-webkit-touch-callout:default!important;cursor:text}
 footer{color:var(--faint);font-size:12.5px;text-align:center;line-height:1.75;padding:6px 16px 0}
 @media(min-width:900px){
  .wrap{max-width:760px}
@@ -279,7 +281,7 @@ html{scroll-behavior:auto}
 <section class="view on" id="view-mail">
  <div class="card">
   <div class="label">✅ အခု သုံးနေတဲ့ MAIL</div>
-  <div class="mailbox"><div class="mail" id="mail">…</div></div>
+  <div class="mailbox"><div class="mail" id="mail" title="Copy" onclick="copyMail()">…</div></div>
   <div class="row">
    <button class="btn btn-main" onclick="copyMail()">📋 Copy ကူးမယ်</button>
    <button class="btn btn-ghost" onclick="gen()">🎲 အသစ်ထုတ်</button>
@@ -362,7 +364,7 @@ html{scroll-behavior:auto}
  </div>
 </section>
 
-<footer>NemxMail · nemxyumm.qqc.me</footer>
+<footer>NemxMail · nemxyumm.qqc.me · <span id="ver">copy-fix v3</span></footer>
 </div>
 
 <nav class="bottomnav" id="bottomnav">
@@ -492,10 +494,14 @@ function copyMail(){
  showCopyFallback(text);
 }
 function showCopyFallback(text){
- // Last resort: selectable prompt-style box the user can long-press copy.
- const box=document.getElementById('mail');
- if(box){box.focus&&box.focus();try{const r=document.createRange();r.selectNodeContents(box);const s=getSelection();s.removeAllRanges();s.addRange(r)}catch(_){}}
- toast('Copy မရဘူး — mail ကို ဖိထားပြီး Copy နှိပ်ပါ');
+ let d=document.getElementById('copybox');
+ if(!d){d=document.createElement('div');d.id='copybox';
+  d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px';
+  d.innerHTML='<div style="background:#03130b;border:1px solid #00ff8c;border-radius:14px;padding:18px;width:100%;max-width:420px;color:#eafff5"><p style="margin:0 0 10px">Mail ကို ဖိထားပြီး <b>Copy</b> နှိပ်ပါ</p><input id="copyinput" readonly style="width:100%;padding:13px;font-size:16px;background:#020604;color:#00ff8c;border:1px solid #00e5ff;border-radius:9px;-webkit-user-select:text;user-select:text"><button onclick="document.getElementById(\'copybox\').remove()" style="margin-top:12px;width:100%;padding:12px;border:0;border-radius:9px;background:#00ff8c;color:#021;font-weight:700">ပိတ်မယ်</button></div>';
+  document.body.appendChild(d);}
+ const i=document.getElementById('copyinput');i.value=text;d.style.display='flex';
+ setTimeout(()=>{i.focus();i.select();i.setSelectionRange(0,text.length)},50);
+ toast('Copy မရဘူး — ပေါ်လာတဲ့ mail ကို ဖိထားပါ');
 }
 function linkify(t){return escapeHtml(t).replace(/(https?:\/\/[^\s<>"']+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>')}
 function relTime(iso){

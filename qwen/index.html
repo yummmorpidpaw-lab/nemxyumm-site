@@ -53,6 +53,7 @@ form{flex:none;display:flex;gap:8px;padding:12px 16px calc(12px + env(safe-area-
 <main id="chat"></main>
 <div class="chips"><button class="chip" type="button">✦ သီချင်း</button><button class="chip" type="button">✦ ဘာသာပြန်</button><button class="chip" type="button">✦ ပုံပြင်</button></div>
 <div id="usage">Token သုံးပြီး (ဒီ session): 0 · တစ်နေ့ quota 2,000,000 (Telegram နဲ့မျှ) · ကျန်ခန့်မှန်း: —</div>
+<div class="foot" id="syncStatus">☁️ server sync…</div>
 <div class="foot">ကြယ်စင်ဆက်သွယ်ရေး Stellar Link · Yumm အတွက် သီးသန့်</div>
 <form id="form">
   <textarea id="input" rows="1" placeholder="ကြယ်များဆီ မေးခွန်းပို့ပါ…" autocomplete="off"></textarea>
@@ -70,20 +71,64 @@ form{flex:none;display:flex;gap:8px;padding:12px 16px calc(12px + env(safe-area-
 </div>
 <script>
 // Backend worker URL — set after deploy. No API key ever goes in this page.
-const API = 'https://qwen-chat.yumm-nemx.workers.dev/api/chat';
+const API_BASE = 'https://qwen-chat.yumm-nemx.workers.dev';
+const API = API_BASE + '/api/chat';
 const AVATAR = 'data:image/webp;base64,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';
 document.querySelectorAll('[data-avatar]').forEach((el) => { el.src = AVATAR; });
 document.querySelector('[data-avatar-icon]').href = AVATAR;
 const chatEl = document.getElementById('chat');
 const inputEl = document.getElementById('input');
 const sendBtn = document.getElementById('send');
+let password=''; try{password=localStorage.getItem('qwen_pw')||sessionStorage.getItem('qwen_pw')||'';if(password)localStorage.setItem('qwen_pw',password)}catch(e){}
 let sessions=[]; try{sessions=JSON.parse(localStorage.getItem('qwen_sessions')||'[]')}catch(e){sessions=[]}
-let activeId=localStorage.getItem('qwen_active')||'';
-function newSession(){const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);sessions.unshift({id,title:'စကားဝိုင်းအသစ်',ts:Date.now(),messages:[]});activeId=id;saveSessions();return sessions[0]}
-function cur(){let c=sessions.find(x=>x.id===activeId);if(!c)c=sessions[0]||newSession();activeId=c.id;return c}
-function saveSessions(){try{localStorage.setItem('qwen_sessions',JSON.stringify(sessions.slice(0,50)));localStorage.setItem('qwen_active',activeId)}catch(e){}}
+if(!Array.isArray(sessions))sessions=[];
+let activeId=''; try{activeId=localStorage.getItem('qwen_active')||''}catch(e){}
+let deletedIds=[]; try{deletedIds=JSON.parse(localStorage.getItem('qwen_deleted')||'[]')}catch(e){deletedIds=[]}
+if(!Array.isArray(deletedIds))deletedIds=[];
+sessions=sessions.filter(x=>x&&x.id&&!deletedIds.includes(x.id));
+let serverOk=false, syncTimer=null, syncing=false, syncAgain=false;
+function newSession(){const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);sessions.unshift({id,title:'စကားဝိုင်းအသစ်',ts:Date.now(),messages:[]});activeId=id;saveSessions();scheduleSync();return sessions[0]}
+function cur(){let c=sessions.find(x=>x.id===activeId);if(!c)c=sessions[0]||newSession();activeId=c.id;if(!Array.isArray(c.messages))c.messages=[];return c}
+function saveSessions(){try{localStorage.setItem('qwen_sessions',JSON.stringify(sessions.slice(0,50)));localStorage.setItem('qwen_active',activeId);localStorage.setItem('qwen_deleted',JSON.stringify(deletedIds.slice(-50)))}catch(e){}}
+function setSync(t){const el=document.getElementById('syncStatus');if(el)el.textContent=t}
+function scheduleSync(){if(!password)return;clearTimeout(syncTimer);syncTimer=setTimeout(()=>syncToServer(),600)}
+async function syncToServer(){
+  if(!password)return;
+  if(syncing){syncAgain=true;return}
+  syncing=true;setSync('☁️ server မှာ သိမ်းနေတယ်…');
+  try{
+    const r=await fetch(API_BASE+'/api/sessions/save',{method:'POST',headers:{'content-type':'application/json'},keepalive:true,
+      body:JSON.stringify({password,sessions:sessions.slice(0,50),activeId,deletedIds})});
+    if(r.ok){serverOk=true;deletedIds=[];saveSessions();setSync('☁️ server မှာ သိမ်းပြီး — site ပိတ်ပြီးပြန်ဖွင့်လည်း မပျောက်ဘူး')}
+    else if(r.status===401){setSync('☁️ password မှားလို့ server မသိမ်းရသေး')}
+    else setSync('☁️ server မရသေး — ဒီဖုန်းထဲမှာပဲ သိမ်းထားတယ်');
+  }catch(e){setSync('☁️ server မရသေး — ဒီဖုန်းထဲမှာပဲ သိမ်းထားတယ်')}
+  syncing=false;
+  if(syncAgain){syncAgain=false;scheduleSync()}
+}
+async function loadFromServer(){
+  if(!password)return;
+  setSync('☁️ server က စကားဝိုင်းတွေ ပြန်ယူနေတယ်…');
+  try{
+    const r=await fetch(API_BASE+'/api/sessions/list',{method:'POST',headers:{'content-type':'application/json'},
+      body:JSON.stringify({password})});
+    if(r.status===401){localStorage.removeItem('qwen_pw');sessionStorage.removeItem('qwen_pw');password='';showGate('Password မှားနေတယ်');return}
+    if(!r.ok)throw new Error('list '+r.status);
+    const data=await r.json();
+    serverOk=true;
+    const byId={};
+    (Array.isArray(data.sessions)?data.sessions:[]).forEach(x=>{if(x&&x.id&&!deletedIds.includes(x.id))byId[x.id]=x});
+    // Merge: per session, newer ts wins (local edits not yet synced survive).
+    sessions.forEach(x=>{const has=x.messages&&x.messages.length;if((has||byId[x.id])&&(!byId[x.id]||(x.ts||0)>(byId[x.id].ts||0)))byId[x.id]=x});
+    sessions=Object.values(byId).sort((a,b)=>(b.ts||0)-(a.ts||0)).slice(0,50);
+    if(data.activeId&&sessions.some(x=>x.id===data.activeId)&&!sessions.find(x=>x.id===activeId&&x.messages&&x.messages.length))activeId=data.activeId;
+    const c=cur();history=c.messages;saveSessions();renderSessions();renderChat();
+    setSync('☁️ server မှာ သိမ်းပြီး — site ပိတ်ပြီးပြန်ဖွင့်လည်း မပျောက်ဘူး');
+    scheduleSync(); // upload anything local-only / push deletions
+  }catch(e){setSync('☁️ server မရသေး — ဒီဖုန်းထဲမှာပဲ သိမ်းထားတယ်')}
+}
+function renderChat(){chatEl.innerHTML='';if(history.length)history.forEach(m=>addMsg(m.role,m.content));else addMsg('assistant','မင်္ဂလာပါ Yumm။ အာကာသကနေ ဖြေပေးမယ်နော် 🛸')}
 let history = cur().messages||[];
-let password = localStorage.getItem('qwen_pw') || sessionStorage.getItem('qwen_pw') || ''; if(password) localStorage.setItem('qwen_pw',password);
 let sessionTokens = parseInt(localStorage.getItem('qwen_session_tokens') || sessionStorage.getItem('qwen_session_tokens') || '0', 10) || 0;
 const DAILY_QUOTA = 2000000;
 function fmt(n){return n===null||n===undefined?'—':Number(n).toLocaleString('en-US')}
@@ -92,8 +137,8 @@ function renderUsage(){
   document.getElementById('usage').textContent = 'Token သုံးပြီး (ဒီ session): ' + fmt(sessionTokens) + ' · တစ်နေ့ quota 2,000,000 (Telegram နဲ့မျှ၊ 06:30 reset) · ကျန်ခန့်မှန်း: ' + fmt(remain) + ' (ခန့်မှန်း)';
 }
 
-function persist(){const c=cur();c.messages=history.slice(-100);c.ts=Date.now();const f=history.find(m=>m.role==='user');if(f)c.title=f.content.slice(0,42);saveSessions();renderSessions()}
-function renderSessions(){const el=document.getElementById('sessList');if(!el)return;el.innerHTML='';sessions.forEach(x=>{const d=document.createElement('div');d.className='sess'+(x.id===activeId?' active':'');const sp=document.createElement('span');sp.textContent=x.title||'စကားဝိုင်း';const del=document.createElement('button');del.textContent='✕';del.title='ဖျက်';del.onclick=(e)=>{e.stopPropagation();sessions=sessions.filter(y=>y.id!==x.id);if(activeId===x.id){activeId=sessions[0]?sessions[0].id:'';history=cur().messages||[];chatEl.innerHTML='';history.forEach(m=>addMsg(m.role,m.content));if(!history.length)addMsg('assistant','မင်္ဂလာပါ Yumm။ အာကာသကနေ ဖြေပေးမယ်နော် 🛸')}saveSessions();renderSessions()};d.onclick=()=>{activeId=x.id;history=x.messages||[];saveSessions();chatEl.innerHTML='';history.forEach(m=>addMsg(m.role,m.content));if(!history.length)addMsg('assistant','မင်္ဂလာပါ Yumm။ အာကာသကနေ ဖြေပေးမယ်နော် 🛸');renderSessions();document.getElementById('drawer').classList.remove('open')};d.appendChild(sp);d.appendChild(del);el.appendChild(d)})}
+function persist(){const c=cur();c.messages=history.slice(-100);history=c.messages;c.ts=Date.now();const f=history.find(m=>m.role==='user');if(f)c.title=f.content.slice(0,42);else c.title='စကားဝိုင်းအသစ်';saveSessions();renderSessions();scheduleSync()}
+function renderSessions(){const el=document.getElementById('sessList');if(!el)return;el.innerHTML='';sessions.forEach(x=>{const d=document.createElement('div');d.className='sess'+(x.id===activeId?' active':'');const sp=document.createElement('span');sp.textContent=x.title||'စကားဝိုင်း';const del=document.createElement('button');del.textContent='✕';del.title='ဖျက်';del.onclick=(e)=>{e.stopPropagation();if(!deletedIds.includes(x.id))deletedIds.push(x.id);sessions=sessions.filter(y=>y.id!==x.id);if(activeId===x.id){activeId=sessions[0]?sessions[0].id:'';history=cur().messages||[];chatEl.innerHTML='';history.forEach(m=>addMsg(m.role,m.content));if(!history.length)addMsg('assistant','မင်္ဂလာပါ Yumm။ အာကာသကနေ ဖြေပေးမယ်နော် 🛸')}saveSessions();renderSessions();scheduleSync()};d.onclick=()=>{activeId=x.id;history=x.messages||[];saveSessions();scheduleSync();chatEl.innerHTML='';history.forEach(m=>addMsg(m.role,m.content));if(!history.length)addMsg('assistant','မင်္ဂလာပါ Yumm။ အာကာသကနေ ဖြေပေးမယ်နော် 🛸');renderSessions();document.getElementById('drawer').classList.remove('open')};d.appendChild(sp);d.appendChild(del);el.appendChild(d)})}
 function addMsg(role, text, usage) {
   const div = document.createElement('div');
   div.className = 'msg ' + (role === 'user' ? 'me' : 'qwen');
@@ -133,7 +178,7 @@ async function ask(text) {
     const r = await fetch(API, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ password, messages: history.slice(-21) }),
+      body: JSON.stringify({ password, messages: history.slice(-21), sessionId: cur().id, title: cur().title, history: history.slice(-100) }),
     });
     const data = await r.json().catch(() => ({}));
     typing.remove();
@@ -147,16 +192,11 @@ async function ask(text) {
       addMsg('assistant', '⚠️ ' + (data.error || 'အဖြေမရဘူး၊ ထပ်စမ်းကြည့်ပါ'));
       return;
     }
-    history.push({ role: 'assistant', content: data.reply }); persist();
-    if (history.length > 40) history = history.slice(-40);
+    history.push({ role: 'assistant', content: data.reply }); persist(); syncToServer();
     if (data.usage && typeof data.usage.total_tokens === 'number') {
       sessionTokens += data.usage.total_tokens;
       localStorage.setItem('qwen_session_tokens', String(sessionTokens));
-      document.getElementById('sessionsBtn').onclick=()=>{renderSessions();document.getElementById('drawer').classList.toggle('open')};
-document.getElementById('newBtn').onclick=()=>{newSession();history=[];chatEl.innerHTML='';addMsg('assistant','စကားဝိုင်း အသစ်စပြီ။ ဘာမေးချင်လဲ?');renderSessions()};
-document.getElementById('logoutBtn').onclick=()=>{localStorage.removeItem('qwen_pw');sessionStorage.removeItem('qwen_pw');password='';showGate()};
-renderSessions();
-renderUsage();
+      renderUsage();
     }
     addMsg('assistant', data.reply, data.usage);
   } catch (e) {
@@ -187,8 +227,8 @@ document.getElementById('clear').addEventListener('click', () => {
 document.getElementById('unlock').addEventListener('click', () => {
   password = document.getElementById('pw').value;
   if (!password) return;
-  localStorage.setItem('qwen_pw', password);
-  hideGate();
+  try{localStorage.setItem('qwen_pw', password)}catch(e){}
+  hideGate(); loadFromServer();
   inputEl.focus();
 });
 document.getElementById('pw').addEventListener('keydown', (e) => {
@@ -196,9 +236,15 @@ document.getElementById('pw').addEventListener('keydown', (e) => {
 });
 
 document.querySelectorAll('.chip').forEach((c)=>{c.addEventListener('click',()=>{inputEl.value=c.textContent.replace('✦ ','')+' အကြောင်း ပြောပြပါ';document.getElementById('form').requestSubmit();});});
+document.getElementById('sessionsBtn').onclick=()=>{renderSessions();document.getElementById('drawer').classList.toggle('open')};
+document.getElementById('newBtn').onclick=()=>{const c=newSession();history=c.messages;renderChat();renderSessions();document.getElementById('drawer').classList.remove('open')};
+document.getElementById('logoutBtn').onclick=()=>{syncToServer();localStorage.removeItem('qwen_pw');sessionStorage.removeItem('qwen_pw');password='';if(serverOk){sessions=[];activeId='';history=[];try{localStorage.removeItem('qwen_sessions');localStorage.removeItem('qwen_active')}catch(e){}const c=cur();history=c.messages;renderChat();renderSessions()}showGate()};
+document.addEventListener('click',(e)=>{const d=document.getElementById('drawer');if(d.classList.contains('open')&&!d.contains(e.target)&&e.target.id!=='sessionsBtn')d.classList.remove('open')});
+window.addEventListener('pagehide',()=>{if(password&&serverOk){try{fetch(API_BASE+'/api/sessions/save',{method:'POST',headers:{'content-type':'application/json'},keepalive:true,body:JSON.stringify({password,sessions:sessions.slice(0,50),activeId,deletedIds})})}catch(e){}}});
+renderSessions();
 renderUsage();
-if (password) hideGate(); else showGate();
-if(history.length)history.forEach(m=>addMsg(m.role,m.content));else addMsg('assistant', 'မင်္ဂလာပါ Yumm။ အာကာသကနေ ဖြေပေးမယ်နော် 🛸');
+if (password) { hideGate(); loadFromServer(); } else showGate();
+renderChat();
 </script>
 </body>
 </html>

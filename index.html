@@ -1,140 +1,299 @@
 <!doctype html>
 <html lang="my"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b0e14">
+<meta name="theme-color" content="#12082b">
 <title>Temp Mail — nemxyumm</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--bg:#0b0e14;--card:#161b26;--card2:#1d2433;--line:#283145;--text:#f4f6fb;--muted:#9aa6bb;--gold:#facc15;--gold2:#f59e0b;--ok:#34d399;--bad:#f87171;--radius:20px}
+:root{
+ --text:#f6f3ff;--muted:rgba(235,230,255,.68);--faint:rgba(235,230,255,.45);
+ --glass:rgba(255,255,255,.075);--glass2:rgba(255,255,255,.12);--line:rgba(255,255,255,.16);
+ --inner:rgba(10,6,32,.38);--gold:#ffd166;--ok:#3ddc97;--bad:#ff7a93;
+ --grad:linear-gradient(120deg,#8b5cf6,#ec4899 52%,#f59e0b);
+ --grad2:linear-gradient(120deg,#06b6d4,#8b5cf6 60%,#ec4899);
+ --radius:22px;--shadow:0 18px 44px rgba(5,2,24,.45)}
+body.light{--text:#1d1440;--muted:rgba(45,32,96,.72);--faint:rgba(45,32,96,.5);
+ --glass:rgba(255,255,255,.55);--glass2:rgba(255,255,255,.75);--line:rgba(90,60,180,.2);
+ --inner:rgba(255,255,255,.55);--shadow:0 18px 40px rgba(90,60,180,.22)}
 html{scroll-behavior:smooth}
-body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);margin:0;padding:18px 14px 48px;min-height:100vh;
-background:radial-gradient(900px 480px at 85% -10%,rgba(250,204,21,.16),transparent 60%),radial-gradient(700px 500px at -10% 20%,rgba(59,130,246,.14),transparent 60%),var(--bg)}
-.wrap{max-width:560px;margin:auto}
-header{display:flex;align-items:center;gap:13px;margin:4px 2px 18px}
-.logo{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:27px;background:linear-gradient(145deg,var(--gold),var(--gold2));box-shadow:0 10px 26px rgba(250,204,21,.28)}
-header h1{font-size:23px;margin:0;letter-spacing:.01em}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);margin:0;
+ padding:20px 14px calc(104px + env(safe-area-inset-bottom));min-height:100dvh;background:#12082b;overflow-x:hidden}
+body.light{background:#e9e4ff}
+/* aurora background */
+.aurora{position:fixed;inset:-20%;z-index:-2;pointer-events:none;
+ background:
+  radial-gradient(42% 34% at 18% 22%,rgba(139,92,246,.75),transparent 70%),
+  radial-gradient(38% 32% at 84% 14%,rgba(6,182,212,.65),transparent 70%),
+  radial-gradient(40% 36% at 78% 82%,rgba(236,72,153,.6),transparent 70%),
+  radial-gradient(34% 30% at 14% 88%,rgba(245,158,11,.5),transparent 70%),
+  linear-gradient(150deg,#1b0b45,#12082b 55%,#0a1a3d);
+ animation:auroraMove 22s ease-in-out infinite alternate}
+body.light .aurora{opacity:.55}
+.orb{position:fixed;border-radius:50%;filter:blur(56px);z-index:-1;pointer-events:none;opacity:.75}
+.orb.a{width:260px;height:260px;background:#8b5cf6;top:-70px;left:-60px;animation:float1 13s ease-in-out infinite alternate}
+.orb.b{width:220px;height:220px;background:#06b6d4;top:24%;right:-90px;animation:float2 16s ease-in-out infinite alternate}
+.orb.c{width:240px;height:240px;background:#ec4899;bottom:-60px;left:16%;animation:float1 18s ease-in-out infinite alternate-reverse}
+.orb.d{width:150px;height:150px;background:#f59e0b;bottom:20%;right:8%;animation:float2 12s ease-in-out infinite alternate-reverse}
+@keyframes auroraMove{from{transform:rotate(0deg) scale(1)}to{transform:rotate(7deg) scale(1.14)}}
+@keyframes float1{from{transform:translate(0,0)}to{transform:translate(56px,74px)}}
+@keyframes float2{from{transform:translate(0,0)}to{transform:translate(-64px,48px)}}
+@media(prefers-reduced-motion:reduce){.aurora,.orb{animation:none}}
+.wrap{max-width:580px;margin:auto}
+header{display:flex;align-items:center;gap:14px;margin:2px 2px 16px}
+.logo{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;font-size:28px;flex:none;
+ background:var(--grad);box-shadow:0 12px 30px rgba(236,72,153,.45),inset 0 1px 0 rgba(255,255,255,.5)}
+header h1{font-size:26px;margin:0;font-weight:900;letter-spacing:.01em;
+ background:linear-gradient(92deg,#c4b5fd,#f9a8d4 48%,#fcd34d);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.light header h1{background:linear-gradient(92deg,#6d28d9,#db2777 52%,#d97706);-webkit-background-clip:text;background-clip:text}
 header p{margin:3px 0 0;color:var(--muted);font-size:13.5px;line-height:1.5}
-.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:17px;margin-bottom:14px;box-shadow:0 14px 34px rgba(0,0,0,.32)}
-.label{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.08em;margin-bottom:9px}
-.mailbox{background:rgba(0,0,0,.32);border:1px dashed rgba(250,204,21,.45);border-radius:14px;padding:14px}
-.mail{font-size:18px;font-weight:800;word-break:break-all;line-height:1.45}
-.mail .dom{color:var(--gold)}
+/* category tabs */
+.tabs{display:flex;gap:7px;padding:6px;border-radius:18px;background:var(--glass);border:1px solid var(--line);
+ backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);margin-bottom:14px;box-shadow:var(--shadow)}
+.tabs button{flex:1;border:0;background:transparent;color:var(--muted);font-family:inherit;font-size:13.5px;
+ font-weight:800;padding:11px 2px;border-radius:13px;cursor:pointer;position:relative;white-space:nowrap}
+.tabs button.on{background:var(--grad2);color:#fff;box-shadow:0 8px 20px rgba(139,92,246,.45)}
+.nbadge{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:99px;
+ background:var(--gold);color:#2a1602;font-size:11px;font-weight:900;margin-left:4px;vertical-align:1px}
+.view{display:none}
+.view.on{display:block}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:14px;
+ backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%);box-shadow:var(--shadow)}
+.label{font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.07em;margin-bottom:10px}
+.mailbox{background:var(--inner);border:1.5px dashed rgba(255,209,102,.55);border-radius:16px;padding:15px}
+.mail{font-size:18.5px;font-weight:900;word-break:break-all;line-height:1.45}
+.mail .dom{background:linear-gradient(92deg,#67e8f9,#c4b5fd,#f9a8d4);-webkit-background-clip:text;background-clip:text;color:transparent}
 .row{display:flex;gap:10px;margin-top:13px}
-button{border:0;border-radius:13px;padding:14px 16px;font-size:15.5px;font-weight:800;cursor:pointer;font-family:inherit;transition:transform .08s,filter .15s}
-button:active{transform:scale(.975)}
-.btn-main{background:linear-gradient(145deg,var(--gold),var(--gold2));color:#171106;flex:1.25;box-shadow:0 8px 20px rgba(250,204,21,.22)}
-.btn-ghost{background:#262f42;color:var(--text);flex:1;border:1px solid var(--line)}
+button{font-family:inherit}
+.btn{border:0;border-radius:14px;padding:15px 16px;font-size:15.5px;font-weight:900;cursor:pointer;
+ transition:transform .08s,filter .15s;color:#fff}
+.btn:active{transform:scale(.975)}
+.btn-main{background:var(--grad);flex:1.25;box-shadow:0 10px 24px rgba(236,72,153,.4),inset 0 1px 0 rgba(255,255,255,.45)}
+.btn-ghost{background:var(--glass2);color:var(--text);flex:1;border:1px solid var(--line);backdrop-filter:blur(12px)}
 .steps{display:flex;gap:8px;margin-top:14px;color:var(--muted);font-size:12.5px;line-height:1.45}
-.steps div{flex:1;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.05);border-radius:11px;padding:9px 10px}
+.steps div{flex:1;background:var(--glass);border:1px solid var(--line);border-radius:13px;padding:10px}
 .steps b{color:var(--gold);display:block;font-size:13px;margin-bottom:2px}
 .sec-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
-.sec-head h2{font-size:17px;margin:0}
-.sec-sub{color:var(--muted);font-size:13px;line-height:1.55;margin:0 0 12px}
-.custom{display:flex;align-items:stretch;background:rgba(0,0,0,.32);border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
-.custom:focus-within{border-color:var(--gold)}
-.custom input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--text);font-size:16.5px;font-weight:700;padding:15px 6px 15px 15px;font-family:inherit}
-.custom input::placeholder{color:#5f6b80;font-weight:500}
-.custom .suffix{display:flex;align-items:center;color:var(--gold);font-weight:700;font-size:14.5px;padding-right:14px;white-space:nowrap}
+.sec-head h2{font-size:17.5px;margin:0;font-weight:900}
+.sec-sub{color:var(--muted);font-size:13.5px;line-height:1.6;margin:0 0 12px}
+.custom{display:flex;align-items:stretch;background:var(--inner);border:1.5px solid var(--line);border-radius:15px;overflow:hidden}
+.custom:focus-within{border-color:#ec4899;box-shadow:0 0 0 3px rgba(236,72,153,.25)}
+.custom input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--text);font-size:16.5px;font-weight:800;padding:15px 6px 15px 15px;font-family:inherit}
+.custom input::placeholder{color:var(--faint);font-weight:500}
+.custom .suffix{display:flex;align-items:center;color:#f9a8d4;font-weight:800;font-size:14px;padding-right:13px;white-space:nowrap}
+body.light .custom .suffix{color:#be185d}
 .custom-btn{width:100%;margin-top:11px}
-.hint{font-size:12.5px;color:var(--muted);line-height:1.6;margin-top:10px}
-.hint.warn{color:#fbbf24}
-.err{display:none;color:var(--bad);font-size:13.5px;font-weight:700;margin-top:10px;line-height:1.55}
+.hint{font-size:12.5px;color:var(--muted);line-height:1.65;margin-top:10px}
+.hint.warn{color:var(--gold)}
+body.light .hint.warn{color:#b45309}
+.err{display:none;color:var(--bad);font-size:13.5px;font-weight:800;margin-top:10px;line-height:1.55}
 .err.show{display:block}
-.addr{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:rgba(0,0,0,.25);border:1.5px solid var(--line);color:var(--text);border-radius:15px;padding:13px 14px;margin-bottom:9px;font-weight:600}
-.addr .dot{width:11px;height:11px;border-radius:50%;background:#3b465c;flex:none}
+/* saved address chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--glass);color:var(--text);border-radius:999px;
+ padding:9px 14px;font-size:13.5px;font-weight:800;cursor:pointer;backdrop-filter:blur(10px);max-width:100%;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip.on{background:var(--grad2);color:#fff;border-color:transparent;box-shadow:0 7px 18px rgba(139,92,246,.45)}
+.addr{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:var(--inner);
+ border:1.5px solid var(--line);color:var(--text);border-radius:16px;padding:13px 14px;margin-bottom:9px;cursor:pointer}
+.addr .dot{width:11px;height:11px;border-radius:50%;background:var(--faint);flex:none}
 .addr .a-text{flex:1;min-width:0}
-.addr .a-name{display:block;font-size:15.5px;font-weight:800;word-break:break-all;line-height:1.4}
+.addr .a-name{display:block;font-size:15.5px;font-weight:900;word-break:break-all;line-height:1.4}
 .addr .a-dom{display:block;color:var(--muted);font-size:11.5px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.addr .a-state{flex:none;font-size:12px;font-weight:800;color:var(--muted);white-space:nowrap}
-.addr.on{border-color:var(--gold);background:rgba(250,204,21,.09)}
-.addr.on .dot{background:var(--ok);box-shadow:0 0 0 4px rgba(52,211,153,.16)}
-.addr.on .a-state{color:var(--gold)}
-.addr .del{flex:none;background:none;border:0;color:#7c879c;font-size:17px;padding:8px 4px 8px 10px;font-weight:400}
-.refresh{background:#262f42;color:var(--gold);border:1px solid var(--line);padding:10px 15px;font-size:14px;border-radius:11px;flex:none}
-.status{color:var(--muted);font-size:12.5px;margin:2px 0 12px;line-height:1.5}
+.addr .a-state{flex:none;font-size:12px;font-weight:900;color:var(--muted);white-space:nowrap}
+.addr.on{border-color:rgba(61,220,151,.65);background:rgba(61,220,151,.1)}
+.addr.on .dot{background:var(--ok);box-shadow:0 0 0 4px rgba(61,220,151,.18)}
+.addr.on .a-state{color:var(--ok)}
+.addr .del{flex:none;background:none;border:0;color:var(--faint);font-size:17px;padding:8px 4px 8px 10px;cursor:pointer}
+.refresh{background:var(--glass2);color:var(--text);border:1px solid var(--line);padding:10px 15px;
+ font-size:14px;font-weight:800;border-radius:12px;flex:none;cursor:pointer}
+.status{color:var(--muted);font-size:12.5px;margin:2px 0 12px;line-height:1.55}
 .status b{color:var(--text);word-break:break-all}
-.empty{color:var(--muted);font-size:14.5px;text-align:center;padding:30px 12px;line-height:1.8}
-.empty .big{font-size:40px;display:block;margin-bottom:6px}
-.msg{display:flex;gap:12px;width:100%;text-align:left;background:rgba(0,0,0,.25);border:1.5px solid var(--line);color:var(--text);border-radius:15px;padding:14px;margin-bottom:9px;font-weight:400;align-items:flex-start}
-.msg .ava{width:42px;height:42px;border-radius:13px;flex:none;display:grid;place-items:center;font-size:17px;font-weight:900;color:#171106;background:linear-gradient(145deg,#93c5fd,#3b82f6)}
+.empty{color:var(--muted);font-size:14.5px;text-align:center;padding:30px 12px;line-height:1.85}
+.empty .big{font-size:42px;display:block;margin-bottom:6px}
+.msg{display:flex;gap:12px;width:100%;text-align:left;background:var(--inner);border:1.5px solid var(--line);
+ color:var(--text);border-radius:16px;padding:14px;margin-bottom:9px;align-items:flex-start;cursor:pointer}
+.msg .ava{width:43px;height:43px;border-radius:14px;flex:none;display:grid;place-items:center;font-size:17px;font-weight:900;color:#fff;
+ background:var(--grad2);box-shadow:0 7px 16px rgba(6,182,212,.35)}
+.msg:nth-child(3n+2) .ava{background:var(--grad)}
 .msg .m-body{flex:1;min-width:0}
 .msg .m-top{display:flex;gap:8px;align-items:baseline}
 .msg .m-from{flex:1;min-width:0;font-size:13.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.msg .m-time{flex:none;font-size:12px;color:#748198}
+.msg .m-time{flex:none;font-size:12px;color:var(--faint)}
 .msg .m-subj{display:block;font-size:15.5px;font-weight:700;margin-top:3px;line-height:1.5;word-break:break-word}
-.msg.unread{border-color:rgba(250,204,21,.55);background:rgba(250,204,21,.06)}
+.msg.unread{border-color:rgba(255,209,102,.6);background:rgba(255,209,102,.07)}
 .msg.unread .m-subj{font-weight:900}
-.badge{display:inline-block;background:var(--gold);color:#171106;font-size:11px;font-weight:900;border-radius:999px;padding:2px 8px;margin-left:7px;vertical-align:2px}
-.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(16px);background:var(--gold);color:#171106;font-weight:800;padding:12px 21px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;font-size:14.5px;white-space:nowrap;z-index:30;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.badge{display:inline-block;background:var(--grad);color:#fff;font-size:11px;font-weight:900;border-radius:999px;padding:2px 8px;margin-left:7px;vertical-align:2px}
+/* settings */
+.set-row{display:flex;align-items:center;gap:13px;padding:15px 2px;border-bottom:1px solid var(--line)}
+.set-row:last-child{border-bottom:0}
+.set-ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:20px;flex:none;
+ background:var(--glass2);border:1px solid var(--line)}
+.set-tx{flex:1;min-width:0}
+.set-tx b{display:block;font-size:15.5px}
+.set-tx span{color:var(--muted);font-size:12.5px;line-height:1.5;display:block;margin-top:2px}
+.switch{flex:none;width:56px;height:32px;border-radius:99px;border:1px solid var(--line);background:var(--inner);
+ position:relative;cursor:pointer;transition:.2s;padding:0}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;
+ background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.35);transition:.2s}
+.switch.on{background:var(--grad2);border-color:transparent}
+.switch.on::after{left:27px}
+.danger{width:100%;margin-top:6px;background:rgba(255,122,147,.13);color:var(--bad);
+ border:1px solid rgba(255,122,147,.4);border-radius:14px;padding:14px;font-size:14.5px;font-weight:900;cursor:pointer}
+/* bottom nav */
+.bottomnav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));
+ width:min(560px,calc(100% - 22px));display:flex;gap:5px;padding:7px;border-radius:22px;z-index:25;
+ background:rgba(24,12,56,.62);border:1px solid var(--line);backdrop-filter:blur(22px) saturate(160%);
+ -webkit-backdrop-filter:blur(22px) saturate(160%);box-shadow:0 20px 44px rgba(5,2,24,.55)}
+body.light .bottomnav{background:rgba(255,255,255,.72)}
+.bottomnav button{flex:1;border:0;background:transparent;color:var(--muted);font-family:inherit;cursor:pointer;
+ border-radius:16px;padding:8px 2px 7px;font-size:12px;font-weight:800;position:relative;line-height:1.35}
+.bottomnav .ic{display:block;font-size:21px;line-height:1.25}
+.bottomnav button.on{background:var(--grad);color:#fff;box-shadow:0 9px 22px rgba(236,72,153,.45)}
+.bottomnav .nbadge{position:absolute;top:4px;right:calc(50% - 26px);margin:0}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(16px);
+ background:var(--grad);color:#fff;font-weight:900;padding:12px 21px;border-radius:999px;opacity:0;pointer-events:none;
+ transition:.25s;font-size:14.5px;white-space:nowrap;z-index:40;box-shadow:0 14px 32px rgba(236,72,153,.45)}
 .toast.show{opacity:1;transform:translateX(-50%)}
-.overlay{position:fixed;inset:0;background:rgba(4,6,10,.72);backdrop-filter:blur(3px);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.overlay{position:fixed;inset:0;background:rgba(8,4,28,.66);backdrop-filter:blur(6px);display:none;align-items:flex-end;justify-content:center;z-index:30}
 .overlay.open{display:flex}
-.sheet{background:linear-gradient(180deg,#1e2636,#141926);width:100%;max-width:620px;height:92dvh;overflow:auto;border-radius:24px 24px 0 0;padding:14px 19px calc(20px + env(safe-area-inset-bottom));border:1px solid var(--line);border-bottom:0}
-.grab{width:46px;height:5px;border-radius:99px;background:#3b465c;margin:2px auto 15px}
+.sheet{background:rgba(30,18,66,.88);width:100%;max-width:640px;height:92dvh;overflow:auto;border-radius:26px 26px 0 0;
+ padding:14px 19px calc(20px + env(safe-area-inset-bottom));border:1px solid var(--line);border-bottom:0;
+ backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+body.light .sheet{background:rgba(250,248,255,.94)}
+.grab{width:46px;height:5px;border-radius:99px;background:var(--faint);margin:2px auto 15px}
 .sheet h3{margin:0 0 8px;font-size:19px;line-height:1.5;word-break:break-word}
 .sheet .from{color:var(--muted);font-size:13.5px;line-height:1.65;margin-bottom:16px;word-break:break-all}
-.sheet pre{white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:15px;line-height:1.8;color:#e8ecf4;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.05);border-radius:14px;padding:15px}
-.sheet a{color:var(--gold);word-break:break-all}
-.linkbtn{display:block;text-align:center;background:linear-gradient(145deg,var(--gold),var(--gold2));color:#171106!important;text-decoration:none;font-weight:900;font-size:15.5px;border-radius:13px;padding:15px;margin:0 0 10px;word-break:break-word}
-.close{width:100%;background:#262f42;color:var(--text);border:1px solid var(--line);margin-top:14px;position:sticky;bottom:0}
-footer{color:#66738a;font-size:12.5px;text-align:center;line-height:1.7;padding:6px 16px 0}
+.sheet pre{white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:15px;line-height:1.8;
+ background:var(--inner);border:1px solid var(--line);border-radius:15px;padding:15px}
+.sheet a{color:#f9a8d4;word-break:break-all}
+body.light .sheet a{color:#be185d}
+.linkbtn{display:block;text-align:center;background:var(--grad);color:#fff!important;text-decoration:none;
+ font-weight:900;font-size:15.5px;border-radius:14px;padding:15px;margin:0 0 10px;word-break:break-word}
+.sheet-btns{display:flex;gap:10px;margin-top:14px;position:sticky;bottom:0}
+.close{flex:1.3;background:var(--glass2);color:var(--text);border:1px solid var(--line);border-radius:14px;
+ padding:15px;font-size:15px;font-weight:900;cursor:pointer;backdrop-filter:blur(14px)}
+.savebtn{flex:1;background:var(--grad2);color:#fff;border:0;border-radius:14px;padding:15px;font-size:15px;font-weight:900;cursor:pointer}
+footer{color:var(--faint);font-size:12.5px;text-align:center;line-height:1.75;padding:6px 16px 0}
 @media(min-width:900px){
- .wrap{max-width:1020px}
- .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
- .grid .card{margin-bottom:14px}
- .sheet{height:auto;max-height:88dvh;border-radius:24px;margin-bottom:4vh}
+ .wrap{max-width:760px}
+ .sheet{height:auto;max-height:88dvh;border-radius:26px;margin-bottom:4vh}
  .overlay{align-items:center}
 }
-</style></head><body><div class="wrap">
+</style></head><body>
+<div class="aurora"></div><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div><div class="orb d"></div>
+<div class="wrap">
 <header><div class="logo">📬</div><div><h1>Temp Mail</h1><p>Mail ထုတ် → Copy ကူး → ဒီနေရာမှာပဲ ဖတ်</p></div></header>
 
-<div class="grid"><div>
-<div class="card">
+<nav class="tabs" id="tabs">
+ <button data-view="mail" class="on" onclick="showView('mail')">📧 Mail</button>
+ <button data-view="inbox" onclick="showView('inbox')">📥 Inbox<span class="nbadge" id="tabBadge" hidden>0</span></button>
+ <button data-view="saved" onclick="showView('saved')">🔖 သိမ်းထား</button>
+ <button data-view="settings" onclick="showView('settings')">⚙️ Setting</button>
+</nav>
+
+<!-- MAIL -->
+<section class="view on" id="view-mail">
+ <div class="card">
   <div class="label">✅ အခု သုံးနေတဲ့ MAIL</div>
   <div class="mailbox"><div class="mail" id="mail">…</div></div>
   <div class="row">
-    <button class="btn-main" onclick="copyMail()">📋 Copy ကူးမယ်</button>
-    <button class="btn-ghost" onclick="gen()">🎲 အသစ်ထုတ်</button>
+   <button class="btn btn-main" onclick="copyMail()">📋 Copy ကူးမယ်</button>
+   <button class="btn btn-ghost" onclick="gen()">🎲 အသစ်ထုတ်</button>
   </div>
   <div class="steps">
-    <div><b>၁။ Copy ကူး</b>အပေါ်က mail ကို ကူးပါ</div>
-    <div><b>၂။ Signup လုပ်</b>လိုတဲ့နေရာမှာ ထည့်ပါ</div>
-    <div><b>၃။ ဒီမှာဖတ်</b>အောက်က Inbox မှာ ပေါ်လာမယ်</div>
+   <div><b>၁။ Copy ကူး</b>အပေါ်က mail ကို ကူးပါ</div>
+   <div><b>၂။ Signup လုပ်</b>လိုတဲ့နေရာမှာ ထည့်ပါ</div>
+   <div><b>၃။ ဒီမှာဖတ်</b>Inbox မှာ ပေါ်လာမယ်</div>
   </div>
-</div>
+ </div>
 
-<div class="card">
+ <div class="card">
   <div class="sec-head"><h2>✏️ ကိုယ်ကြိုက် နာမည်နဲ့ ထုတ်မယ်</h2></div>
-  <p class="sec-sub">ကိုယ်လိုချင်တဲ့ နာမည်ကို ရိုက်ထည့်ပါ။ ဥပမာ — <b>yumm</b> လို့ ရိုက်ရင် yumm@inbox.nemxyumm.qqc.me ရမယ်။</p>
+  <p class="sec-sub">ကိုယ်လိုချင်တဲ့ နာမည်ကို ရိုက်ထည့်ပါ။ ဥပမာ — <b>yumm4821</b> လို့ ရိုက်ရင် yumm4821@inbox.nemxyumm.qqc.me ရမယ်။</p>
   <div class="custom">
-    <input id="customName" type="text" inputmode="email" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="နာမည် ရိုက်ပါ" maxlength="30" onkeydown="if(event.key==='Enter')makeCustom()">
-    <span class="suffix">@inbox.nemxyumm.qqc.me</span>
+   <input id="customName" type="text" inputmode="email" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="နာမည် ရိုက်ပါ" maxlength="30" onkeydown="if(event.key==='Enter')makeCustom()">
+   <span class="suffix">@inbox.nemxyumm.qqc.me</span>
   </div>
   <div class="err" id="customErr"></div>
-  <button class="btn-main custom-btn" onclick="makeCustom()">✅ ဒီ mail ကို သုံးမယ်</button>
+  <button class="btn btn-main custom-btn" onclick="makeCustom()">✅ ဒီ mail ကို သုံးမယ်</button>
   <div class="hint">အင်္ဂလိပ် စာလုံး၊ ဂဏန်း၊ . _ - သုံးလို့ရတယ် (၃ လုံးကနေ ၃၀ လုံးထိ)။</div>
-  <div class="hint warn">⚠️ နာမည်က ခန့်မှန်းရလွယ်ရင် (ဥပမာ yumm) တခြားသူလည်း ဒီ inbox ကို ဖတ်နိုင်တယ်။ အရေးကြီး account တွေအတွက် မသုံးပါနဲ့ — ဂဏန်းလေး ထည့်ထားတာ ပိုလုံခြုံတယ်။ ဥပမာ yumm4821</div>
-</div>
+  <div class="hint warn">⚠️ နာမည်က ခန့်မှန်းရလွယ်ရင် (ဥပမာ yumm) တခြားသူလည်း ဒီ inbox ကို ဖတ်နိုင်တယ်။ အရေးကြီး account တွေအတွက် မသုံးပါနဲ့ — ဂဏန်းလေး ထည့်ထားတာ ပိုလုံခြုံတယ်။</div>
+ </div>
 
-<div class="card">
+ <div class="card">
   <div class="sec-head"><h2>🔀 Mail ပြောင်းသုံးမယ်</h2></div>
   <p class="sec-sub">သုံးချင်တဲ့ mail ကို <b>တစ်ချက် နှိပ်</b>လိုက်ရုံပဲ။ Inbox က အဲ့ mail ရဲ့ စာတွေကို ပြောင်းပြပေးမယ်။</p>
+  <div class="chips" id="chips" style="margin-bottom:13px"></div>
   <div id="hist"></div>
-</div>
-</div><div>
+ </div>
+</section>
 
-<div class="card" id="inboxCard">
+<!-- INBOX -->
+<section class="view" id="view-inbox">
+ <div class="card" id="inboxCard">
   <div class="sec-head"><h2>📥 Inbox</h2><button class="refresh" onclick="poll(true)">↻ Refresh</button></div>
   <div class="status" id="status">စောင့်နေတယ်…</div>
   <div id="inbox" class="empty"><span class="big">📭</span>Mail စောင့်နေတယ်…</div>
-</div>
-</div></div>
-<footer>ကိုယ်ပိုင် သုံးဖို့သာ ဖြစ်ပါတယ်။ အရေးကြီး account တွေအတွက် မသုံးပါနဲ့။<br>Mail တွေကို ရက် ၃၀ ထိ သိမ်းထားပေးတယ်။</footer>
+ </div>
+</section>
+
+<!-- SAVED -->
+<section class="view" id="view-saved">
+ <div class="card">
+  <div class="sec-head"><h2>🔖 သိမ်းထားတဲ့ စာတွေ</h2></div>
+  <p class="sec-sub">စာဖွင့်ပြီး <b>🔖 သိမ်းမယ်</b> နှိပ်ထားတဲ့ စာတွေ ဒီမှာ ရှိမယ်။ နှိပ်ရင် ပြန်ဖွင့်ဖတ်လို့ရတယ်။</p>
+  <div id="savedMsgs"></div>
+ </div>
+ <div class="card">
+  <div class="sec-head"><h2>📧 သိမ်းထားတဲ့ Mail တွေ</h2></div>
+  <p class="sec-sub">နှိပ်လိုက်ရင် အဲ့ mail ကို ပြောင်းသုံးပြီး Inbox ကို သွားပေးမယ်။</p>
+  <div id="savedAddrs"></div>
+ </div>
+</section>
+
+<!-- SETTINGS -->
+<section class="view" id="view-settings">
+ <div class="card">
+  <div class="sec-head"><h2>⚙️ Setting</h2></div>
+  <div class="set-row">
+   <div class="set-ic">🔔</div>
+   <div class="set-tx"><b>Mail အသစ် အသိပေးမယ်</b><span>စာအသစ် ရောက်ရင် ဖုန်းမှာ အသိပေးမယ် (ဒီ page ဖွင့်ထားတုန်းပဲ)</span></div>
+   <button class="switch" id="swNotify" aria-label="အသိပေးချက်" onclick="toggleSetting('notify')"></button>
+  </div>
+  <div class="set-row">
+   <div class="set-ic">🌙</div>
+   <div class="set-tx"><b>Dark Mode</b><span>ပိတ်ရင် အလင်းရောင် ပုံစံ ဖြစ်သွားမယ်</span></div>
+   <button class="switch" id="swDark" aria-label="Dark mode" onclick="toggleSetting('dark')"></button>
+  </div>
+  <div class="set-row">
+   <div class="set-ic">↻</div>
+   <div class="set-tx"><b>Auto Refresh</b><span>၁၀ စက္ကန့်တိုင်း Inbox ကို အလိုလို စစ်ပေးမယ်</span></div>
+   <button class="switch" id="swAuto" aria-label="Auto refresh" onclick="toggleSetting('auto')"></button>
+  </div>
+ </div>
+ <div class="card">
+  <div class="sec-head"><h2>ℹ️ သိထားရန်</h2></div>
+  <p class="sec-sub" style="margin:0">ကိုယ်ပိုင် သုံးဖို့သာ ဖြစ်ပါတယ်။ အရေးကြီး account တွေအတွက် မသုံးပါနဲ့။<br>Mail တွေကို ရက် ၃၀ ထိ သိမ်းထားပေးတယ်။</p>
+  <button class="danger" onclick="clearSaved()">🗑️ သိမ်းထားတဲ့ စာတွေ အကုန် ဖျက်မယ်</button>
+ </div>
+</section>
+
+<footer>Temp Mail · nemxyumm.qqc.me</footer>
 </div>
 
+<nav class="bottomnav" id="bottomnav">
+ <button data-view="mail" class="on" onclick="showView('mail')"><span class="ic">📧</span>Mail</button>
+ <button data-view="inbox" onclick="showView('inbox')"><span class="ic">📥</span>Inbox<span class="nbadge" id="navBadge" hidden>0</span></button>
+ <button data-view="saved" onclick="showView('saved')"><span class="ic">🔖</span>သိမ်းထား</button>
+ <button data-view="settings" onclick="showView('settings')"><span class="ic">⚙️</span>Setting</button>
+</nav>
+
 <div class="overlay" id="overlay" onclick="if(event.target===this)closeMsg()">
-  <div class="sheet"><div class="grab"></div><div id="msgview"></div>
-  <button class="close" onclick="closeMsg()">⬅️ Inbox ကို ပြန်သွားမယ်</button></div>
+ <div class="sheet"><div class="grab"></div><div id="msgview"></div>
+ <div class="sheet-btns">
+  <button class="close" onclick="closeMsg()">⬅️ ပြန်သွားမယ်</button>
+  <button class="savebtn" id="saveBtn" onclick="toggleSaveMsg()">🔖 သိမ်းမယ်</button>
+ </div></div>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -148,32 +307,47 @@ hist=hist.filter(x=>typeof x==='string'&&x.endsWith('@'+domain));
 let cur=localStorage.getItem('cur')||'';
 let seen={};
 try{seen=JSON.parse(localStorage.getItem('seen')||'{}')}catch(e){seen={}}
-let lastItems=[];
+let savedMsgs=[];
+try{savedMsgs=JSON.parse(localStorage.getItem('savedMsgs')||'[]')}catch(e){savedMsgs=[]}
+let settings={notify:false,dark:true,auto:true};
+try{settings=Object.assign(settings,JSON.parse(localStorage.getItem('tm_settings')||'{}'))}catch(e){}
+let lastItems=[],knownIds=null,curMsg=null,curView='mail';
 function name(){const a=['blue','swift','quiet','happy','bright','calm','lucky','smart'];const b=['tiger','river','star','moon','fox','bird','wave','stone'];return a[Math.floor(Math.random()*a.length)]+b[Math.floor(Math.random()*b.length)]+Math.floor(1000+Math.random()*9000)}
 function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),1900)}
 function escapeHtml(x){return String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function saveHist(){localStorage.setItem('hist',JSON.stringify(hist))}
+function showView(v){
+ curView=v;
+ document.querySelectorAll('.view').forEach(el=>el.classList.toggle('on',el.id==='view-'+v));
+ document.querySelectorAll('#tabs button,#bottomnav button').forEach(b=>b.classList.toggle('on',b.dataset.view===v));
+ if(v==='saved')renderSaved();
+ if(v==='inbox')poll();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
 function renderMail(){
  const p=cur.split('@')[0];
  document.getElementById('mail').innerHTML=escapeHtml(p)+'<span class="dom">@'+domain+'</span>';
 }
+function addrRow(x){
+ const p=x.split('@')[0],on=x===cur;
+ return '<button class="addr'+(on?' on':'')+'" onclick="selectMail(\''+x+'\',true)">'
+  +'<span class="dot"></span><span class="a-text"><span class="a-name">'+escapeHtml(p)+'</span>'
+  +'<span class="a-dom">@'+domain+'</span></span>'
+  +'<span class="a-state">'+(on?'✅ သုံးနေတယ်':'နှိပ်ပြီး ပြောင်း')+'</span>'
+  +'<span class="del" title="ဖျက်မယ်" onclick="event.stopPropagation();delMail(\''+x+'\')">✕</span></button>';
+}
 function renderHist(){
- const box=document.getElementById('hist');
- if(!hist.length){box.innerHTML='<div class="empty">Mail မရှိသေးဘူး</div>';return}
- box.innerHTML=hist.map(x=>{
-  const p=x.split('@')[0],on=x===cur;
-  return '<button class="addr'+(on?' on':'')+'" onclick="selectMail(\''+x+'\',true)">'
-   +'<span class="dot"></span><span class="a-text"><span class="a-name">'+escapeHtml(p)+'</span>'
-   +'<span class="a-dom">@'+domain+'</span></span>'
-   +'<span class="a-state">'+(on?'✅ သုံးနေတယ်':'နှိပ်ပြီး ပြောင်း')+'</span>'
-   +'<span class="del" title="ဖျက်မယ်" onclick="event.stopPropagation();delMail(\''+x+'\')">✕</span></button>';
- }).join('');
+ const box=document.getElementById('hist'),chips=document.getElementById('chips');
+ if(!hist.length){box.innerHTML='<div class="empty">Mail မရှိသေးဘူး</div>';chips.innerHTML='';return}
+ chips.innerHTML=hist.map(x=>'<button class="chip'+(x===cur?' on':'')+'" onclick="selectMail(\''+x+'\',true)">'
+  +(x===cur?'✅ ':'')+escapeHtml(x.split('@')[0])+'</button>').join('');
+ box.innerHTML=hist.map(addrRow).join('');
 }
 function selectMail(m,announce){
- cur=m;localStorage.setItem('cur',m);renderMail();renderHist();
+ cur=m;localStorage.setItem('cur',m);knownIds=null;renderMail();renderHist();renderSaved();
  document.getElementById('status').innerHTML='<b>'+escapeHtml(m)+'</b> ရဲ့ mail တွေ ပြနေတယ်';
  poll();
- if(announce){toast('Mail ပြောင်းပြီးပြီ ✅');document.getElementById('inboxCard').scrollIntoView({behavior:'smooth',block:'start'})}
+ if(announce){toast('Mail ပြောင်းပြီးပြီ ✅');showView('inbox')}
 }
 function addMail(m){
  hist=[m,...hist.filter(x=>x!==m)].slice(0,30);saveHist();selectMail(m,false);
@@ -182,7 +356,7 @@ function gen(){addMail(name()+'@'+domain);toast('Mail အသစ် ထုတ်�
 function delMail(m){
  hist=hist.filter(x=>x!==m);saveHist();
  if(cur===m){ if(hist.length){selectMail(hist[0],false)}else{gen();return} }
- renderHist();toast('ဖျက်ပြီးပြီ 🗑️');
+ renderHist();renderSaved();toast('ဖျက်ပြီးပြီ 🗑️');
 }
 function customError(t){const e=document.getElementById('customErr');e.textContent=t;e.classList.toggle('show',!!t)}
 function makeCustom(){
@@ -198,7 +372,7 @@ function makeCustom(){
  const existed=hist.includes(m);
  addMail(m);input.value='';
  toast(existed?'ဒီ mail ကို ပြန်သုံးနေပြီ ✅':'Custom mail ရပြီ 🎉');
- document.getElementById('inboxCard').scrollIntoView({behavior:'smooth',block:'start'});
+ showView('inbox');
 }
 async function copyMail(){
  try{await navigator.clipboard.writeText(cur);toast('Copy ကူးပြီးပြီ ✅')}
@@ -229,24 +403,47 @@ function markSeen(id){
  seen[cur]=[...new Set([id,...(seen[cur]||[])])].slice(0,200);
  localStorage.setItem('seen',JSON.stringify(seen));
 }
+function updateBadges(){
+ const un=lastItems.filter(e=>!isSeen(e.id)).length;
+ ['tabBadge','navBadge'].forEach(id=>{
+  const el=document.getElementById(id);
+  el.hidden=!un;el.textContent=un>9?'9+':un;
+ });
+}
+function msgRow(e,extra){
+ const un=extra?false:!isSeen(e.id);
+ const from=String(e.from||'');
+ const initial=(from.replace(/^[^A-Za-z0-9]*/,'')[0]||'✉').toUpperCase();
+ return '<button class="msg'+(un?' unread':'')+'" onclick="openMsg(\''+e.id+'\')">'
+  +'<span class="ava">'+escapeHtml(initial)+'</span><span class="m-body">'
+  +'<span class="m-top"><span class="m-from">'+escapeHtml(from)+'</span><span class="m-time">'+escapeHtml(relTime(e.created_at))+'</span></span>'
+  +'<span class="m-subj">'+escapeHtml(e.subject||'(ခေါင်းစဉ် မရှိပါ)')+(un?'<span class="badge">အသစ်</span>':'')+'</span>'
+  +(extra?'<span class="m-from" style="display:block;margin-top:2px">'+escapeHtml(extra)+'</span>':'')
+  +'</span></button>';
+}
 function renderInbox(){
  const box=document.getElementById('inbox');
  if(!lastItems.length){
   box.className='empty';
   box.innerHTML='<span class="big">📭</span>ဒီ mail ကို စာ မရောက်သေးဘူး။<br>Signup လုပ်ပြီးရင် ဒီမှာ အလိုလို ပေါ်လာမယ်။';
-  return;
+ }else{
+  box.className='';
+  box.innerHTML=lastItems.map(e=>msgRow(e)).join('');
  }
- box.className='';
- box.innerHTML=lastItems.map(e=>{
-  const un=!isSeen(e.id);
-  const from=String(e.from||'');
-  const initial=(from.replace(/^[^A-Za-z0-9]*/,'')[0]||'✉').toUpperCase();
-  return '<button class="msg'+(un?' unread':'')+'" onclick="openMsg(\''+e.id+'\')">'
-   +'<span class="ava">'+escapeHtml(initial)+'</span><span class="m-body">'
-   +'<span class="m-top"><span class="m-from">'+escapeHtml(from)+'</span><span class="m-time">'+escapeHtml(relTime(e.created_at))+'</span></span>'
-   +'<span class="m-subj">'+escapeHtml(e.subject||'(ခေါင်းစဉ် မရှိပါ)')+(un?'<span class="badge">အသစ်</span>':'')+'</span>'
-   +'</span></button>';
- }).join('');
+ updateBadges();
+}
+function renderSaved(){
+ const sm=document.getElementById('savedMsgs'),sa=document.getElementById('savedAddrs');
+ if(!sm)return;
+ sm.innerHTML=savedMsgs.length?savedMsgs.map(e=>msgRow(e,e.address||'')).join('')
+  :'<div class="empty"><span class="big">🔖</span>သိမ်းထားတဲ့ စာ မရှိသေးဘူး။<br>စာဖွင့်ပြီး 🔖 သိမ်းမယ် နှိပ်ပါ။</div>';
+ sa.innerHTML=hist.length?hist.map(addrRow).join(''):'<div class="empty">Mail မရှိသေးဘူး</div>';
+}
+function notifyNew(items){
+ if(!settings.notify||!('Notification' in window)||Notification.permission!=='granted')return;
+ items.slice(0,3).forEach(e=>{
+  try{new Notification('📥 Mail အသစ် ရောက်ပြီ',{body:(e.subject||'(ခေါင်းစဉ် မရှိပါ)')+' — '+(e.from||'')})}catch(_){}
+ });
 }
 async function poll(manual){
  if(!cur)return;
@@ -256,6 +453,11 @@ async function poll(manual){
   const d=await r.json();
   if(forMail!==cur)return;
   lastItems=(d.items||[]).slice().sort((a,b)=>String(b.created_at||'').localeCompare(String(a.created_at||'')));
+  if(knownIds!==null){
+   const fresh=lastItems.filter(e=>!knownIds.has(e.id)&&!isSeen(e.id));
+   if(fresh.length){notifyNew(fresh);if(curView!=='inbox')toast('📥 Mail အသစ် '+fresh.length+' စောင် ရောက်ပြီ')}
+  }
+  knownIds=new Set(lastItems.map(e=>e.id));
   renderInbox();
   const t=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
   const un=lastItems.filter(e=>!isSeen(e.id)).length;
@@ -267,14 +469,35 @@ async function poll(manual){
   box.innerHTML='<span class="big">⚠️</span>Inbox ချိတ်မရသေးဘူး။<br>ခဏနေမှ Refresh နှိပ်ပါ။';
  }
 }
+function syncSaveBtn(){
+ const b=document.getElementById('saveBtn');
+ const on=curMsg&&savedMsgs.some(x=>x.id===curMsg.id);
+ b.textContent=on?'✅ သိမ်းထားပြီ (ဖြုတ်မယ်)':'🔖 သိမ်းမယ်';
+}
+function toggleSaveMsg(){
+ if(!curMsg)return;
+ if(savedMsgs.some(x=>x.id===curMsg.id)){
+  savedMsgs=savedMsgs.filter(x=>x.id!==curMsg.id);toast('သိမ်းထားတာ ဖြုတ်ပြီးပြီ');
+ }else{
+  savedMsgs=[{id:curMsg.id,subject:curMsg.subject||'',from:curMsg.from||'',created_at:curMsg.created_at||'',address:cur},...savedMsgs].slice(0,100);
+  toast('သိမ်းထားပြီးပြီ 🔖');
+ }
+ localStorage.setItem('savedMsgs',JSON.stringify(savedMsgs));
+ syncSaveBtn();renderSaved();
+}
+function clearSaved(){
+ savedMsgs=[];localStorage.setItem('savedMsgs','[]');renderSaved();toast('ဖျက်ပြီးပြီ 🗑️');
+}
 async function openMsg(id){
  const view=document.getElementById('msgview');
+ curMsg=null;syncSaveBtn();
  view.innerHTML='<div class="empty"><span class="big">⏳</span>ဖွင့်နေတယ်…</div>';
  document.getElementById('overlay').classList.add('open');
  document.body.style.overflow='hidden';
  try{
   const r=await fetch(API_BASE+'/api/message/'+id,{headers:{'x-app-token':APP_TOKEN}});
   const d=await r.json();
+  curMsg=Object.assign({id:id},d);syncSaveBtn();
   markSeen(id);renderInbox();
   let links=[];
   if(d.html){const doc=new DOMParser().parseFromString(d.html,'text/html');
@@ -290,6 +513,27 @@ async function openMsg(id){
 }
 function closeMsg(){document.getElementById('overlay').classList.remove('open');document.body.style.overflow=''}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMsg()});
+/* settings */
+function applySettings(){
+ document.body.classList.toggle('light',!settings.dark);
+ document.getElementById('swNotify').classList.toggle('on',!!settings.notify);
+ document.getElementById('swDark').classList.toggle('on',!!settings.dark);
+ document.getElementById('swAuto').classList.toggle('on',!!settings.auto);
+}
+async function toggleSetting(k){
+ if(k==='notify'&&!settings.notify){
+  if(!('Notification' in window)){toast('ဒီ browser မှာ အသိပေးလို့ မရဘူး');return}
+  const p=await Notification.requestPermission();
+  if(p!=='granted'){toast('အသိပေးခွင့် မရဘူး — browser setting မှာ ဖွင့်ပေးပါ');return}
+ }
+ settings[k]=!settings[k];
+ localStorage.setItem('tm_settings',JSON.stringify(settings));
+ applySettings();
+ toast(settings[k]?'ဖွင့်ပြီးပြီ ✅':'ပိတ်ပြီးပြီ');
+ if(k==='auto'&&settings.auto)poll();
+}
+applySettings();
 if(cur&&hist.includes(cur)){selectMail(cur,false)}else if(hist.length){selectMail(hist[0],false)}else{gen()}
-setInterval(()=>{if(!document.hidden)poll()},10000);
+renderSaved();
+setInterval(()=>{if(settings.auto&&!document.hidden)poll()},10000);
 </script></body></html>

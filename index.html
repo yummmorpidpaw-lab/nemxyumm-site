@@ -458,13 +458,44 @@ function makeCustom(){
  toast(existed?'ဒီ mail ကို ပြန်သုံးနေပြီ ✅':'Custom mail ရပြီ 🎉');
  showView('inbox');
 }
-async function copyMail(){
- try{await navigator.clipboard.writeText(cur);toast('Copy ကူးပြီးပြီ ✅')}
- catch(e){
-  const ta=document.createElement('textarea');ta.value=cur;document.body.appendChild(ta);
-  ta.select();try{document.execCommand('copy');toast('Copy ကူးပြီးပြီ ✅')}catch(_){toast('Copy မရဘူး — mail ကို ဖိပြီး ကူးပါ')}
+function copyMail(){
+ const text=cur;
+ // 1) Native bridge (APK WebView) if present
+ try{
+  const b=window.AndroidClipboard||window.NemxMail||window.Android||window.AndroidBridge;
+  if(b&&(b.copyText||b.copy||b.setClipboard)){
+   (b.copyText||b.copy||b.setClipboard).call(b,text);
+   toast('Copy ကူးပြီးပြီ ✅');return;
+  }
+ }catch(_){}
+ // 2) Synchronous execCommand inside the tap gesture (WebView-safe).
+ //    Must run before any await, or Android WebView rejects the copy.
+ let ok=false;
+ try{
+  const ta=document.createElement('textarea');
+  ta.value=text;ta.setAttribute('readonly','');
+  ta.style.cssText='position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px';
+  document.body.appendChild(ta);
+  ta.focus({preventScroll:true});
+  ta.select();ta.setSelectionRange(0,text.length);
+  ok=document.execCommand('copy');
   ta.remove();
+ }catch(_){ok=false}
+ if(ok){toast('Copy ကူးပြီးပြီ ✅');return}
+ // 3) Async Clipboard API (modern browsers)
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(text)
+   .then(()=>toast('Copy ကူးပြီးပြီ ✅'))
+   .catch(()=>showCopyFallback(text));
+  return;
  }
+ showCopyFallback(text);
+}
+function showCopyFallback(text){
+ // Last resort: selectable prompt-style box the user can long-press copy.
+ const box=document.getElementById('mail');
+ if(box){box.focus&&box.focus();try{const r=document.createRange();r.selectNodeContents(box);const s=getSelection();s.removeAllRanges();s.addRange(r)}catch(_){}}
+ toast('Copy မရဘူး — mail ကို ဖိထားပြီး Copy နှိပ်ပါ');
 }
 function linkify(t){return escapeHtml(t).replace(/(https?:\/\/[^\s<>"']+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>')}
 function relTime(iso){

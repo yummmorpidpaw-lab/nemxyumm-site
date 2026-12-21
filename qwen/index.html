@@ -80,7 +80,7 @@ document.querySelector('[data-avatar-icon]').href = AVATAR;
 const chatEl = document.getElementById('chat');
 const inputEl = document.getElementById('input');
 const sendBtn = document.getElementById('send');
-let password=''; try{password=localStorage.getItem('qwen_pw')||sessionStorage.getItem('qwen_pw')||'';if(password)localStorage.setItem('qwen_pw',password)}catch(e){}
+let password=''; try{localStorage.removeItem('qwen_pw');sessionStorage.removeItem('qwen_pw')}catch(e){}
 let sessions=[]; try{sessions=JSON.parse(localStorage.getItem('qwen_sessions')||'[]')}catch(e){sessions=[]}
 if(!Array.isArray(sessions))sessions=[];
 let activeId=''; try{activeId=localStorage.getItem('qwen_active')||''}catch(e){}
@@ -247,7 +247,6 @@ document.getElementById('unlock').addEventListener('click', async () => {
     if(v.status===401){showGate('Password မှားနေတယ်');document.getElementById('pw').select();return}
     if(!v.ok){showGate('Server ချိတ်မရဘူး၊ ခဏနေမှ ထပ်စမ်းကြည့်ပါ');return}
     password=candidate;
-    try{localStorage.setItem('qwen_pw', password)}catch(e){}
     hideGate();applyServerData(v.data);
     inputEl.focus();
   }catch(e){
@@ -268,10 +267,7 @@ document.addEventListener('click',(e)=>{const d=document.getElementById('drawer'
 window.addEventListener('pagehide',()=>{if(password&&serverOk){try{fetch(API_BASE+'/api/sessions/save',{method:'POST',headers:{'content-type':'application/json'},keepalive:true,body:JSON.stringify({password,sessions:sessions.slice(0,50),activeId,deletedIds})})}catch(e){}}});
 renderSessions();
 renderUsage();
-if (password) {
-  showGate('စစ်နေတယ်…');
-  loadFromServer().then(ok=>{if(ok)hideGate();else if(password)showGate('Server ချိတ်မရဘူး၊ Password ပြန်ထည့်ပြီး ထပ်စမ်းကြည့်ပါ')});
-} else showGate();
+showGate();
 renderChat();
 </script>
 </body>

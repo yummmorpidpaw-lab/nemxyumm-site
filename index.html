@@ -11,13 +11,15 @@
  --inner:rgba(10,6,32,.38);--gold:#ffd166;--ok:#3ddc97;--bad:#ff7a93;
  --grad:linear-gradient(120deg,#8b5cf6,#ec4899 52%,#f59e0b);
  --grad2:linear-gradient(120deg,#06b6d4,#8b5cf6 60%,#ec4899);
- --radius:22px;--shadow:0 18px 44px rgba(5,2,24,.45)}
+ --radius:22px;--shadow:0 18px 44px rgba(5,2,24,.45);
+ /* bottom nav clearance: nav height (~74px) + 12px offset + breathing room */
+ --nav-clearance:calc(128px + env(safe-area-inset-bottom))}
 body.light{--text:#1d1440;--muted:rgba(45,32,96,.72);--faint:rgba(45,32,96,.5);
  --glass:rgba(255,255,255,.55);--glass2:rgba(255,255,255,.75);--line:rgba(90,60,180,.2);
  --inner:rgba(255,255,255,.55);--shadow:0 18px 40px rgba(90,60,180,.22)}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-bottom:var(--nav-clearance)}
 body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);margin:0;
- padding:20px 14px calc(104px + env(safe-area-inset-bottom));min-height:100dvh;background:#12082b;overflow-x:hidden}
+ padding:20px 14px var(--nav-clearance);min-height:100dvh;background:#12082b;overflow-x:hidden}
 body.light{background:#e9e4ff}
 /* aurora background */
 .aurora{position:fixed;inset:-20%;z-index:-2;pointer-events:none;
@@ -38,7 +40,7 @@ body.light .aurora{opacity:.55}
 @keyframes float1{from{transform:translate(0,0)}to{transform:translate(56px,74px)}}
 @keyframes float2{from{transform:translate(0,0)}to{transform:translate(-64px,48px)}}
 @media(prefers-reduced-motion:reduce){.aurora,.orb{animation:none}}
-.wrap{max-width:580px;margin:auto}
+.wrap{max-width:580px;margin:auto;padding-bottom:18px}
 header{display:flex;align-items:center;gap:14px;margin:2px 2px 16px}
 .logo{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;font-size:28px;flex:none;
  background:var(--grad);box-shadow:0 12px 30px rgba(236,72,153,.45),inset 0 1px 0 rgba(255,255,255,.5)}
@@ -150,7 +152,7 @@ body.light .bottomnav{background:rgba(255,255,255,.72)}
 .bottomnav .ic{display:block;font-size:21px;line-height:1.25}
 .bottomnav button.on{background:var(--grad);color:#fff;box-shadow:0 9px 22px rgba(236,72,153,.45)}
 .bottomnav .nbadge{position:absolute;top:4px;right:calc(50% - 26px);margin:0}
-.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(16px);
+.toast{position:fixed;left:50%;bottom:calc(var(--nav-clearance) + 10px);transform:translateX(-50%) translateY(16px);
  background:var(--grad);color:#fff;font-weight:900;padding:12px 21px;border-radius:999px;opacity:0;pointer-events:none;
  transition:.25s;font-size:14.5px;white-space:nowrap;z-index:40;box-shadow:0 14px 32px rgba(236,72,153,.45)}
 .toast.show{opacity:1;transform:translateX(-50%)}

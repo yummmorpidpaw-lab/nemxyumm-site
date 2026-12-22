@@ -265,6 +265,46 @@ html{scroll-behavior:auto}
 .msg,.addr{content-visibility:auto;contain-intrinsic-size:auto 72px}
 .view.on{contain:layout style}
 .btn,.switch,.switch::after,.toast{transition:none!important}
+
+/* ===== Redesign v2 (preview-v2): clean human + Neon origin ===== */
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#020604;color:#eafff5;padding:20px 16px var(--nav-clearance)}
+body.light{background:#f2fff8;color:#032417}
+.wrap{max-width:560px}
+header{gap:10px;margin:2px 2px 18px}
+.logo,.logo svg{width:40px;height:40px}
+.logo{border-radius:11px;overflow:hidden;border:1px solid rgba(0,255,140,.35)}
+header h1{font-size:19px;font-weight:700;letter-spacing:-.02em;color:#eafff5;-webkit-text-fill-color:#eafff5}
+body.light header h1{color:#032417;-webkit-text-fill-color:#032417}
+header p{font-size:12.5px;color:#7fae97;font-family:ui-monospace,monospace}
+.live{font-size:11.5px;color:#00ff8c;border:1px solid rgba(0,255,140,.35);border-radius:999px;padding:5px 10px;font-weight:600}
+.tabs{background:#04120a;border:1px solid rgba(0,255,140,.16);border-radius:14px;padding:5px}
+.tabs button{color:#7fae97;border-radius:10px;font-weight:600}
+.tabs button.on{background:rgba(0,255,140,.14);color:#00ff8c}
+.card{background:#04120a;border:1px solid rgba(0,255,140,.16);border-radius:16px;padding:18px}
+body.light .card,body.light .tabs{background:#fff;border-color:rgba(0,150,90,.2)}
+.label{color:#7fae97;font-weight:600}
+.mailbox{background:#020604;border:1px solid rgba(0,229,255,.25);border-radius:12px;padding:13px 14px}
+.mail{font-size:15px;font-weight:600}
+.mail .dom{color:#00e5ff;-webkit-text-fill-color:#00e5ff}
+.btn{border-radius:11px;padding:12px 14px;font-size:14px;font-weight:600}
+.btn-main{background:linear-gradient(90deg,#00ff8c,#00e5ff);color:#02120a;font-weight:700}
+.btn-ghost{background:transparent;border:1px solid rgba(0,255,140,.3);color:#eafff5}
+body.light .btn-ghost{color:#032417}
+.custom{background:#020604;border:1px solid rgba(0,255,140,.22);border-radius:11px}
+.custom input{font-size:15px;font-weight:500;padding:12px 6px 12px 14px}
+.hint{color:#7fae97}
+.addr,.msg{background:transparent;border:0;border-top:1px solid rgba(0,255,140,.1);border-radius:0;padding:14px 2px;margin-bottom:0}
+.addr.on,.msg.unread{background:rgba(0,255,140,.06);border-top-color:rgba(0,255,140,.25)}
+.msg .ava{width:38px;height:38px;border-radius:50%;background:rgba(0,229,255,.12);border:0;color:#00e5ff}
+.msg:nth-child(3n+2) .ava{background:rgba(0,255,140,.12);color:#00ff8c}
+.chip{border-radius:999px;border-color:rgba(0,255,140,.25);color:#9fc7b2}
+.chip.on{background:#00ff8c;color:#02120a}
+.bottomnav{background:rgba(2,6,4,.96);border:0;border-top:1px solid rgba(0,255,140,.18);border-radius:0;width:100%;left:0;transform:none;bottom:0;padding:10px 8px calc(10px + env(safe-area-inset-bottom))}
+.bottomnav button{color:#7fae97;border-radius:10px}
+.bottomnav button.on{background:transparent;color:#00ff8c}
+.sheet{background:#04120a;border-color:rgba(0,255,140,.2);border-radius:20px 20px 0 0}
+.toast{background:#00ff8c;color:#02120a;border-radius:999px}
+.steps div{background:transparent;border-color:rgba(0,255,140,.14);border-radius:12px}
 </style></head><body>
 <div class="aurora"></div><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div><div class="orb d"></div>
 <div class="wrap">
@@ -364,7 +404,7 @@ html{scroll-behavior:auto}
  </div>
 </section>
 
-<footer>NemxMail · nemxyumm.qqc.me · <span id="ver">html-mail v4</span></footer>
+<footer>NemxMail · nemxyumm.qqc.me · <span id="ver">design v5</span></footer>
 </div>
 
 <nav class="bottomnav" id="bottomnav">

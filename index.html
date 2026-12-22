@@ -364,7 +364,7 @@ html{scroll-behavior:auto}
  </div>
 </section>
 
-<footer>NemxMail · nemxyumm.qqc.me · <span id="ver">copy-fix v3</span></footer>
+<footer>NemxMail · nemxyumm.qqc.me · <span id="ver">html-mail v4</span></footer>
 </div>
 
 <nav class="bottomnav" id="bottomnav">
@@ -504,6 +504,20 @@ function showCopyFallback(text){
  toast('Copy မရဘူး — ပေါ်လာတဲ့ mail ကို ဖိထားပါ');
 }
 function linkify(t){return escapeHtml(t).replace(/(https?:\/\/[^\s<>"']+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>')}
+function htmlToText(html){
+ if(!html)return'';
+ const doc=new DOMParser().parseFromString(html,'text/html');
+ doc.querySelectorAll('script,style,head,title,noscript,svg').forEach(el=>el.remove());
+ doc.querySelectorAll('br').forEach(el=>el.replaceWith('\n'));
+ doc.querySelectorAll('p,div,tr,li,h1,h2,h3,h4,h5,h6,table,section,article,header,footer,blockquote').forEach(el=>el.append('\n'));
+ doc.querySelectorAll('td,th').forEach(el=>el.append(' '));
+ const raw=(doc.body?doc.body.textContent:'')||'';
+ return raw.split('\n').map(l=>l.replace(/\s+/g,' ').trim()).filter((l,i,a)=>l||(i>0&&a[i-1])).join('\n').trim();
+}
+function bodyText(d){
+ const t=String((d&&d.text)||'').trim();
+ return t||htmlToText(d&&d.html)||'(စာသား မရှိပါ)';
+}
 function relTime(iso){
  if(!iso)return'';
  const d=new Date(iso);if(isNaN(d))return'';
@@ -629,7 +643,7 @@ async function openMsg(id){
   const btns=links.map(x=>'<a class="linkbtn" href="'+escapeHtml(x.href)+'" target="_blank" rel="noopener">🔗 '+escapeHtml((x.label||'Link ဖွင့်မယ်').slice(0,60))+'</a>').join('');
   view.innerHTML='<h3>'+escapeHtml(d.subject||'(ခေါင်းစဉ် မရှိပါ)')+'</h3>'
    +'<div class="from">ပို့သူ — '+escapeHtml(d.from||'')+(d.created_at?'<br>အချိန် — '+escapeHtml(fullTime(d.created_at)):'')+'</div>'
-   +btns+'<pre>'+linkify(d.text||'(စာသား မရှိပါ)')+'</pre>';
+   +btns+'<pre>'+linkify(bodyText(d))+'</pre>';
  }catch(e){
   view.innerHTML='<div class="empty"><span class="big">⚠️</span>ဒီစာကို ဖွင့်မရသေးဘူး။<br>ခဏနေမှ ပြန်နှိပ်ပါ။</div>';
  }

@@ -351,6 +351,38 @@ header p{font-family:inherit;font-size:13px;letter-spacing:0}
 .langseg button.on{background:#00ff8c;color:#02120a;border-color:#00ff8c}
 body.light .langbtn{color:#00875a;border-color:rgba(0,150,90,.4)}
 @media(max-width:420px){.live{display:none}}
+
+/* ===== Design v8: phone text selection / copy fix ===== */
+/* Whole page is NOT selectable: long-press can no longer select everything. */
+body,button,nav,header,footer,.card,.tabs,.bottomnav,.sheet h3,.sheet .from,.grab,.toast,.chip,.addr,.msg,.steps,.label,.sec-head,.set-row,.hint,.status,.empty,.live,.langbtn{
+ -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* Selectable ONLY here: current address, message body, text inputs. */
+#mail,.sheet pre.msg-body,input,textarea{
+ -webkit-user-select:text!important;user-select:text!important;-webkit-touch-callout:default!important;cursor:text}
+#mail::selection,.sheet pre.msg-body::selection{background:rgba(0,255,140,.35);color:#eafff5}
+.sheet pre.msg-body{overflow-wrap:anywhere;word-break:break-word}
+.quickcopy{margin:0 0 12px}
+.quickcopy .qc-label{font-size:11px;font-weight:600;letter-spacing:.12em;color:#7fae97;margin-bottom:8px;display:flex;align-items:center;gap:7px}
+.quickcopy .qc-label .ic-svg{color:#00ff8c;width:14px;height:14px}
+.qc-row{display:flex;flex-wrap:wrap;gap:8px}
+.qc-btn{display:inline-flex;align-items:center;gap:8px;background:rgba(0,255,140,.08);border:1px solid rgba(0,255,140,.4);
+ color:#eafff5;border-radius:999px;padding:10px 14px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;
+ -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;max-width:100%}
+.qc-btn:active{background:rgba(0,255,140,.2)}
+.qc-btn .ic-svg{width:15px;height:15px;color:#00ff8c;flex:none}
+.qc-btn .qc-val{font-weight:700;letter-spacing:.04em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qc-btn.qc-code{border-color:rgba(0,229,255,.55);background:rgba(0,229,255,.08)}
+.qc-btn.qc-code .ic-svg{color:#00e5ff}
+.qc-btn.qc-code .qc-val{font-size:16px}
+.linkrow{display:flex;gap:8px;margin:0 0 10px}
+.linkrow .linkbtn{flex:1;margin:0;min-width:0}
+.linkcopy{flex:none;display:inline-flex;align-items:center;gap:6px;background:transparent;border:1px solid rgba(0,229,255,.5);
+ color:#00e5ff;border-radius:11px;padding:0 14px;font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit;
+ -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.linkcopy:active{background:rgba(0,229,255,.14)}
+.linkcopy .ic-svg{width:15px;height:15px}
+body.light .qc-btn{color:#032417}
+body.light .quickcopy .qc-label{color:#3d6b55}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol><symbol id="i-inbox" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.3a2 2 0 0 0-1.8 1.1Z"/></symbol><symbol id="i-bookmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h9M18 6h3M3 12h3M12 12h9M3 18h11M20 18h1"/><circle cx="15" cy="6" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="17" cy="18" r="2.2"/></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol><symbol id="i-shuffle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18h4l10-12h4"/><path d="m18 2 4 4-4 4"/><path d="M2 6h4l2.5 3"/><path d="M13.5 15 16 18h4"/><path d="m18 14 4 4-4 4"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol><symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></symbol><symbol id="i-repeat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol><symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></symbol><symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol><symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="m19 6-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></symbol><symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></symbol><symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol><symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></symbol><symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></symbol><symbol id="i-loader" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.2-8.6"/></symbol></defs></svg>
 
@@ -369,7 +401,7 @@ body.light .langbtn{color:#00875a;border-color:rgba(0,150,90,.4)}
 <section class="view on" id="view-mail">
  <div class="card">
   <div class="label"><svg class="ic-svg" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="currentMail">အခု သုံးနေတဲ့ MAIL</span></div>
-  <div class="mailbox"><div class="mail" id="mail" title="Copy" onclick="copyMail()">…</div></div>
+  <div class="mailbox"><div class="mail" id="mail">…</div></div>
   <div class="row">
    <button class="btn btn-main" onclick="copyMail()"><svg class="ic-svg" aria-hidden="true"><use href="#i-copy"/></svg><span data-i18n="copy">Copy ကူးမယ်</span></button>
    <button class="btn btn-ghost" onclick="gen()"><svg class="ic-svg" aria-hidden="true"><use href="#i-shuffle"/></svg><span data-i18n="newMail">အသစ်ထုတ်</span></button>
@@ -457,7 +489,7 @@ body.light .langbtn{color:#00875a;border-color:rgba(0,150,90,.4)}
  </div>
 </section>
 
-<footer>NemxMail · nemxyumm.qqc.me · <span id="ver">design v7</span></footer>
+<footer>NemxMail · nemxyumm.qqc.me · <span id="ver">design v8</span></footer>
 </div>
 
 <nav class="bottomnav" id="bottomnav">
@@ -530,7 +562,7 @@ savedRemove:'သိမ်းထားပြီ (ဖြုတ်မယ်)',unsav
 opening:'ဖွင့်နေတယ်…',openLink:'Link ဖွင့်မယ်',from:'ပို့သူ — ',time:'အချိန် — ',
 openError:'ဒီစာကို ဖွင့်မရသေးဘူး။<br>ခဏနေမှ ပြန်နှိပ်ပါ။',
 notifyUnsupported:'ဒီ browser မှာ အသိပေးလို့ မရဘူး',notifyDenied:'အသိပေးခွင့် မရဘူး — browser setting မှာ ဖွင့်ပေးပါ',
-on:'ဖွင့်ပြီးပြီ',off:'ပိတ်ပြီးပြီ'},
+on:'ဖွင့်ပြီးပြီ',off:'ပိတ်ပြီးပြီ',quickCopy:'အမြန် COPY',copyCode:'Code ကူးမယ်',copyLink:'Link ကူးမယ်'},
 en:{tagline:'Create a mail · Copy it · Read it here',saved:'Saved',settings:'Settings',
 currentMail:'CURRENT MAIL',copy:'Copy',newMail:'New mail',
 step1t:'1. Copy',step1:'Copy the mail above',step2t:'2. Sign up',step2:'Paste it where needed',step3t:'3. Read here',step3:'It appears in Inbox',
@@ -568,7 +600,7 @@ savedRemove:'Saved (tap to remove)',unsaved:'Removed from saved',savedOk:'Saved'
 opening:'Opening…',openLink:'Open link',from:'From — ',time:'Time — ',
 openError:'Cannot open this message yet.<br>Tap again in a moment.',
 notifyUnsupported:'Notifications are not supported in this browser',notifyDenied:'Notification permission denied — enable it in browser settings',
-on:'Turned on',off:'Turned off'}};
+on:'Turned on',off:'Turned off',quickCopy:'QUICK COPY',copyCode:'Copy code',copyLink:'Copy link'}};
 let lang=localStorage.getItem('nemx_lang')==='en'?'en':'my';
 function t(k,n){let v=(STR[lang]&&STR[lang][k])||STR.my[k]||k;return n==null?v:v.replace('{n}',n)}
 function applyLang(){
@@ -582,6 +614,7 @@ function applyLang(){
 }
 function setLang(l){lang=l==='en'?'en':'my';localStorage.setItem('nemx_lang',lang);applyLang();
  lastSig='';renderHist();renderInbox();renderSaved();syncSaveBtn();
+ if(curMsg&&document.getElementById('overlay').classList.contains('open'))renderMsg(curMsg,curMsg.id);
  if(cur)document.getElementById('status').innerHTML='<b>'+escapeHtml(cur)+'</b>'+t('showingMail');}
 function toggleLang(){setLang(lang==='my'?'en':'my')}
 
@@ -647,8 +680,8 @@ function makeCustom(){
  toast(existed?t('customBack'):t('customOk'));
  showView('inbox');
 }
-function copyMail(){
- const text=cur;
+function copyMail(){copyText(cur)}
+function copyText(text){
  // 1) Native bridge (APK WebView) if present
  try{
   const b=window.AndroidClipboard||window.NemxMail||window.Android||window.AndroidBridge;
@@ -812,6 +845,48 @@ function toggleSaveMsg(){
 function clearSaved(){
  savedMsgs=[];localStorage.setItem('savedMsgs','[]');renderSaved();toast(t('deleted'));
 }
+
+function extractCodes(subject,body){
+ const text=(subject||'')+'\n'+(body||'');
+ const found=[],seenC=new Set();
+ const add=v=>{v=String(v||'').trim();const k=v.toLowerCase();
+  if(v.length>=4&&v.length<=12&&/\d/.test(v)&&!seenC.has(k)&&found.length<4){seenC.add(k);found.push(v)}};
+ // Codes stated near a keyword (EN + Burmese)
+ const kw=/(?:verification code|security code|confirmation code|one[- ]time (?:code|password)|passcode|otp|pin|code|ကုဒ်|အတည်ပြုရန်)[^\dA-Za-z]{0,24}([A-Za-z0-9]{4,10}(?:-[A-Za-z0-9]{2,6})?)/gi;
+ let m;while((m=kw.exec(text))!==null)add(m[1]);
+ // Standalone digit codes, only when the mail is clearly about a code
+ if(/code|otp|verif|pin|ကုဒ်/i.test(text)){
+  const digits=text.match(/\b\d{4,8}\b/g)||[];
+  digits.forEach(d=>{if(!/^(19|20)\d\d$/.test(d))add(d)});
+ }
+ return found;
+}
+function extractTextLinks(body){
+ const urls=(String(body||'').match(/https?:\/\/[^\s<>"']+/g)||[])
+  .map(u=>u.replace(/[),.;]+$/,''));
+ return [...new Set(urls)];
+}
+function quickCopyHtml(codes){
+ if(!codes.length)return'';
+ return '<div class="quickcopy"><div class="qc-label"><svg class="ic-svg" aria-hidden="true"><use href="#i-copy"/></svg>'+t('quickCopy')+'</div>'
+  +'<div class="qc-row">'+codes.map(c=>'<button class="qc-btn qc-code" onclick="copyText(\''+escapeHtml(c)+'\')" aria-label="'+t('copyCode')+'">'
+   +'<svg class="ic-svg" aria-hidden="true"><use href="#i-copy"/></svg><span>'+t('copyCode')+'</span>'
+   +'<span class="qc-val">'+escapeHtml(c)+'</span></button>').join('')+'</div></div>';
+}
+function renderMsg(d,id){
+ const view=document.getElementById('msgview');
+ let links=[];
+ if(d.html){const doc=new DOMParser().parseFromString(d.html,'text/html');
+  links=[...doc.querySelectorAll('a[href]')].map(a=>({href:a.href,label:(a.textContent||'').trim()})).filter(x=>/^https?:/.test(x.href))}
+ const body=bodyText(d);
+ extractTextLinks(body).forEach(u=>{if(!links.some(x=>x.href===u))links.push({href:u,label:''})});
+ const seenL=new Set();links=links.filter(x=>!seenL.has(x.href)&&seenL.add(x.href)).slice(0,6);
+ const btns=links.map(x=>'<div class="linkrow"><a class="linkbtn" href="'+escapeHtml(x.href)+'" target="_blank" rel="noopener"><svg class="ic-svg" aria-hidden="true"><use href="#i-link"/></svg>'+escapeHtml((x.label||t('openLink')).slice(0,60))+'</a>'
+  +'<button class="linkcopy" onclick="copyText(\''+escapeHtml(x.href)+'\')" aria-label="'+t('copyLink')+'"><svg class="ic-svg" aria-hidden="true"><use href="#i-copy"/></svg>'+t('copy')+'</button></div>').join('');
+ view.innerHTML='<h3>'+escapeHtml(d.subject||t('noSubject'))+'</h3>'
+  +'<div class="from">'+t('from')+escapeHtml(d.from||'')+(d.created_at?'<br>'+t('time')+escapeHtml(fullTime(d.created_at)):'')+'</div>'
+  +quickCopyHtml(extractCodes(d.subject,body))+btns+'<pre class="msg-body">'+linkify(body)+'</pre>';
+}
 async function openMsg(id){
  const view=document.getElementById('msgview');
  curMsg=null;syncSaveBtn();
@@ -823,14 +898,7 @@ async function openMsg(id){
   const d=await r.json();
   curMsg=Object.assign({id:id},d);syncSaveBtn();
   markSeen(id);renderInbox();
-  let links=[];
-  if(d.html){const doc=new DOMParser().parseFromString(d.html,'text/html');
-   links=[...doc.querySelectorAll('a[href]')].map(a=>({href:a.href,label:(a.textContent||'').trim()})).filter(x=>/^https?:/.test(x.href))}
-  const seenL=new Set();links=links.filter(x=>!seenL.has(x.href)&&seenL.add(x.href)).slice(0,6);
-  const btns=links.map(x=>'<a class="linkbtn" href="'+escapeHtml(x.href)+'" target="_blank" rel="noopener"><svg class="ic-svg" aria-hidden="true"><use href="#i-link"/></svg>'+escapeHtml((x.label||t('openLink')).slice(0,60))+'</a>').join('');
-  view.innerHTML='<h3>'+escapeHtml(d.subject||t('noSubject'))+'</h3>'
-   +'<div class="from">'+t('from')+escapeHtml(d.from||'')+(d.created_at?'<br>'+t('time')+escapeHtml(fullTime(d.created_at)):'')+'</div>'
-   +btns+'<pre>'+linkify(bodyText(d))+'</pre>';
+  renderMsg(d,id);
  }catch(e){
   view.innerHTML='<div class="empty"><span class="big"><svg class="ic-svg" aria-hidden="true"><use href="#i-alert"/></svg></span>'+t('openError')+'</div>';
  }

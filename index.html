@@ -340,52 +340,63 @@ header p{font-family:inherit;font-size:13px;letter-spacing:0}
 .mail{font-size:14.5px;word-break:break-all}
 .live{display:inline-flex;align-items:center;gap:6px}
 .live i{width:7px;height:7px;border-radius:50%;background:#00ff8c;display:block}
+/* ===== Design v7: EN/MY language toggle ===== */
+.langbtn{margin-left:auto;flex:none;background:transparent;border:1px solid rgba(0,255,140,.35);color:#00ff8c;
+ border-radius:999px;padding:5px 12px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit}
+.langbtn:active{background:rgba(0,255,140,.14)}
+.live{margin-left:0}
+.langseg{display:flex;gap:6px;flex:none}
+.langseg button{background:transparent;border:1px solid rgba(0,255,140,.3);color:#7fae97;border-radius:999px;
+ padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+.langseg button.on{background:#00ff8c;color:#02120a;border-color:#00ff8c}
+body.light .langbtn{color:#00875a;border-color:rgba(0,150,90,.4)}
+@media(max-width:420px){.live{display:none}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol><symbol id="i-inbox" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.3a2 2 0 0 0-1.8 1.1Z"/></symbol><symbol id="i-bookmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h9M18 6h3M3 12h3M12 12h9M3 18h11M20 18h1"/><circle cx="15" cy="6" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="17" cy="18" r="2.2"/></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol><symbol id="i-shuffle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18h4l10-12h4"/><path d="m18 2 4 4-4 4"/><path d="M2 6h4l2.5 3"/><path d="M13.5 15 16 18h4"/><path d="m18 14 4 4-4 4"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol><symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></symbol><symbol id="i-repeat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol><symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></symbol><symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol><symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="m19 6-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></symbol><symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></symbol><symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol><symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></symbol><symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></symbol><symbol id="i-loader" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.2-8.6"/></symbol></defs></svg>
 
 <div class="aurora"></div><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div><div class="orb d"></div>
 <div class="wrap">
-<header><div class="logo"><svg role="img" aria-label="NemxMail logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="neon" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#00ff8c"/><stop offset=".55" stop-color="#00ffc8"/><stop offset="1" stop-color="#00e5ff"/></linearGradient><linearGradient id="tile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#03130b"/><stop offset=".55" stop-color="#020604"/><stop offset="1" stop-color="#02141a"/></linearGradient><pattern id="scan" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="3" fill="#00ff8c" opacity=".07"/></pattern><filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><clipPath id="clip"><rect x="14" y="14" width="484" height="484" rx="76"/></clipPath></defs><rect x="14" y="14" width="484" height="484" rx="76" fill="url(#tile)"/><g clip-path="url(#clip)"><rect x="14" y="14" width="484" height="484" fill="url(#scan)"/><g stroke="#00ff8c" stroke-width="1" opacity=".10"><path d="M114 14V498M214 14V498M314 14V498M414 14V498"/><path d="M14 114H498M14 214H498M14 314H498M14 414H498"/></g><ellipse cx="256" cy="470" rx="300" ry="120" fill="#00ff8c" opacity=".08"/></g><rect x="14" y="14" width="484" height="484" rx="76" fill="none" stroke="url(#neon)" stroke-width="6" opacity=".9"/><g fill="none" stroke="#00e5ff" stroke-width="10" stroke-linecap="square" opacity=".95"><path d="M52 108V52h56"/><path d="M404 52h56v56"/><path d="M460 404v56h-56"/><path d="M108 460H52v-56"/></g><g transform="rotate(-18 256 256)"><ellipse cx="256" cy="256" rx="196" ry="86" fill="none" stroke="url(#neon)" stroke-width="13" stroke-linecap="round" stroke-dasharray="760 190"/><ellipse cx="256" cy="256" rx="196" ry="86" fill="none" stroke="#00e5ff" stroke-width="3" opacity=".55"/></g><circle cx="414" cy="166" r="27" fill="#00e5ff"/><circle cx="414" cy="166" r="11" fill="#eafff5"/><g fill="none" stroke="#00e5ff" stroke-width="11" stroke-linejoin="round" opacity=".8"><rect x="106" y="150" width="300" height="216" rx="14"/></g><g fill="none" stroke-linecap="square" stroke-linejoin="miter"><path d="M176 356V156" stroke="#00ff8c" stroke-width="46"/><path d="M336 356V156" stroke="#00ff8c" stroke-width="46"/><path d="M176 156l160 200" stroke="url(#neon)" stroke-width="46"/><path d="M176 356V156M336 356V156" stroke="#eafff5" stroke-width="7" opacity=".85"/><path d="M176 156l160 200" stroke="#eafff5" stroke-width="7" opacity=".7"/></g><path d="M106 162l150 104 150-104" fill="none" stroke="#00e5ff" stroke-width="10" stroke-linejoin="round" opacity=".92"/><g fill="none" stroke="#00ff8c" stroke-width="11" stroke-linecap="square"><path d="M196 428l30 24-30 24"/><path d="M244 476h72"/></g></svg></div><div><h1>NemxMail</h1><p>Mail ထုတ် · Copy ကူး · ဒီနေရာမှာပဲ ဖတ်</p></div><div class="live"><i></i>Live</div></header>
+<header><div class="logo"><svg role="img" aria-label="NemxMail logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="neon" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#00ff8c"/><stop offset=".55" stop-color="#00ffc8"/><stop offset="1" stop-color="#00e5ff"/></linearGradient><linearGradient id="tile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#03130b"/><stop offset=".55" stop-color="#020604"/><stop offset="1" stop-color="#02141a"/></linearGradient><pattern id="scan" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="3" fill="#00ff8c" opacity=".07"/></pattern><filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><clipPath id="clip"><rect x="14" y="14" width="484" height="484" rx="76"/></clipPath></defs><rect x="14" y="14" width="484" height="484" rx="76" fill="url(#tile)"/><g clip-path="url(#clip)"><rect x="14" y="14" width="484" height="484" fill="url(#scan)"/><g stroke="#00ff8c" stroke-width="1" opacity=".10"><path d="M114 14V498M214 14V498M314 14V498M414 14V498"/><path d="M14 114H498M14 214H498M14 314H498M14 414H498"/></g><ellipse cx="256" cy="470" rx="300" ry="120" fill="#00ff8c" opacity=".08"/></g><rect x="14" y="14" width="484" height="484" rx="76" fill="none" stroke="url(#neon)" stroke-width="6" opacity=".9"/><g fill="none" stroke="#00e5ff" stroke-width="10" stroke-linecap="square" opacity=".95"><path d="M52 108V52h56"/><path d="M404 52h56v56"/><path d="M460 404v56h-56"/><path d="M108 460H52v-56"/></g><g transform="rotate(-18 256 256)"><ellipse cx="256" cy="256" rx="196" ry="86" fill="none" stroke="url(#neon)" stroke-width="13" stroke-linecap="round" stroke-dasharray="760 190"/><ellipse cx="256" cy="256" rx="196" ry="86" fill="none" stroke="#00e5ff" stroke-width="3" opacity=".55"/></g><circle cx="414" cy="166" r="27" fill="#00e5ff"/><circle cx="414" cy="166" r="11" fill="#eafff5"/><g fill="none" stroke="#00e5ff" stroke-width="11" stroke-linejoin="round" opacity=".8"><rect x="106" y="150" width="300" height="216" rx="14"/></g><g fill="none" stroke-linecap="square" stroke-linejoin="miter"><path d="M176 356V156" stroke="#00ff8c" stroke-width="46"/><path d="M336 356V156" stroke="#00ff8c" stroke-width="46"/><path d="M176 156l160 200" stroke="url(#neon)" stroke-width="46"/><path d="M176 356V156M336 356V156" stroke="#eafff5" stroke-width="7" opacity=".85"/><path d="M176 156l160 200" stroke="#eafff5" stroke-width="7" opacity=".7"/></g><path d="M106 162l150 104 150-104" fill="none" stroke="#00e5ff" stroke-width="10" stroke-linejoin="round" opacity=".92"/><g fill="none" stroke="#00ff8c" stroke-width="11" stroke-linecap="square"><path d="M196 428l30 24-30 24"/><path d="M244 476h72"/></g></svg></div><div><h1>NemxMail</h1><p data-i18n="tagline">Mail ထုတ် · Copy ကူး · ဒီနေရာမှာပဲ ဖတ်</p></div><button class="langbtn" id="langBtn" onclick="toggleLang()" aria-label="Language">EN</button><div class="live"><i></i>Live</div></header>
 
 <nav class="tabs" id="tabs">
  <button data-view="mail" class="on" onclick="showView('mail')"><svg class="ic-svg" aria-hidden="true"><use href="#i-mail"/></svg>Mail</button>
  <button data-view="inbox" onclick="showView('inbox')"><svg class="ic-svg" aria-hidden="true"><use href="#i-inbox"/></svg>Inbox<span class="nbadge" id="tabBadge" hidden>0</span></button>
- <button data-view="saved" onclick="showView('saved')"><svg class="ic-svg" aria-hidden="true"><use href="#i-bookmark"/></svg>သိမ်းထား</button>
- <button data-view="settings" onclick="showView('settings')"><svg class="ic-svg" aria-hidden="true"><use href="#i-sliders"/></svg>Setting</button>
+ <button data-view="saved" onclick="showView('saved')"><svg class="ic-svg" aria-hidden="true"><use href="#i-bookmark"/></svg><span data-i18n="saved">သိမ်းထား</span></button>
+ <button data-view="settings" onclick="showView('settings')"><svg class="ic-svg" aria-hidden="true"><use href="#i-sliders"/></svg><span data-i18n="settings">Setting</span></button>
 </nav>
 
 <!-- MAIL -->
 <section class="view on" id="view-mail">
  <div class="card">
-  <div class="label"><svg class="ic-svg" aria-hidden="true"><use href="#i-check"/></svg>အခု သုံးနေတဲ့ MAIL</div>
+  <div class="label"><svg class="ic-svg" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="currentMail">အခု သုံးနေတဲ့ MAIL</span></div>
   <div class="mailbox"><div class="mail" id="mail" title="Copy" onclick="copyMail()">…</div></div>
   <div class="row">
-   <button class="btn btn-main" onclick="copyMail()"><svg class="ic-svg" aria-hidden="true"><use href="#i-copy"/></svg>Copy ကူးမယ်</button>
-   <button class="btn btn-ghost" onclick="gen()"><svg class="ic-svg" aria-hidden="true"><use href="#i-shuffle"/></svg>အသစ်ထုတ်</button>
+   <button class="btn btn-main" onclick="copyMail()"><svg class="ic-svg" aria-hidden="true"><use href="#i-copy"/></svg><span data-i18n="copy">Copy ကူးမယ်</span></button>
+   <button class="btn btn-ghost" onclick="gen()"><svg class="ic-svg" aria-hidden="true"><use href="#i-shuffle"/></svg><span data-i18n="newMail">အသစ်ထုတ်</span></button>
   </div>
   <div class="steps">
-   <div><b>၁။ Copy ကူး</b>အပေါ်က mail ကို ကူးပါ</div>
-   <div><b>၂။ Signup လုပ်</b>လိုတဲ့နေရာမှာ ထည့်ပါ</div>
-   <div><b>၃။ ဒီမှာဖတ်</b>Inbox မှာ ပေါ်လာမယ်</div>
+   <div><b data-i18n="step1t">၁။ Copy ကူး</b><span data-i18n="step1">အပေါ်က mail ကို ကူးပါ</span></div>
+   <div><b data-i18n="step2t">၂။ Signup လုပ်</b><span data-i18n="step2">လိုတဲ့နေရာမှာ ထည့်ပါ</span></div>
+   <div><b data-i18n="step3t">၃။ ဒီမှာဖတ်</b><span data-i18n="step3">Inbox မှာ ပေါ်လာမယ်</span></div>
   </div>
  </div>
 
  <div class="card">
-  <div class="sec-head"><h2><svg class="ic-svg" aria-hidden="true"><use href="#i-pen"/></svg>ကိုယ်ကြိုက် နာမည်နဲ့ ထုတ်မယ်</h2></div>
-  <p class="sec-sub">ကိုယ်လိုချင်တဲ့ နာမည်ကို ရိုက်ထည့်ပါ။ ဥပမာ — <b>yumm4821</b> လို့ ရိုက်ရင် yumm4821@inbox.nemxyumm.qqc.me ရမယ်။</p>
+  <div class="sec-head"><h2><svg class="ic-svg" aria-hidden="true"><use href="#i-pen"/></svg><span data-i18n="customTitle">ကိုယ်ကြိုက် နာမည်နဲ့ ထုတ်မယ်</span></h2></div>
+  <p class="sec-sub" data-i18n-html="customSub">ကိုယ်လိုချင်တဲ့ နာမည်ကို ရိုက်ထည့်ပါ။ ဥပမာ — <b>yumm4821</b> လို့ ရိုက်ရင် yumm4821@inbox.nemxyumm.qqc.me ရမယ်။</p>
   <div class="custom">
-   <input id="customName" type="text" inputmode="email" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="နာမည် ရိုက်ပါ" maxlength="30" onkeydown="if(event.key==='Enter')makeCustom()">
+   <input id="customName" type="text" inputmode="email" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="နာမည် ရိုက်ပါ" data-i18n-ph="customPh" maxlength="30" onkeydown="if(event.key==='Enter')makeCustom()">
    <span class="suffix">@inbox.nemxyumm.qqc.me</span>
   </div>
   <div class="err" id="customErr"></div>
-  <button class="btn btn-main custom-btn" onclick="makeCustom()"><svg class="ic-svg" aria-hidden="true"><use href="#i-check"/></svg>ဒီ mail ကို သုံးမယ်</button>
-  <div class="hint">အင်္ဂလိပ် စာလုံး၊ ဂဏန်း၊ . _ - သုံးလို့ရတယ် (၃ လုံးကနေ ၃၀ လုံးထိ)။</div>
-  <div class="hint warn"><svg class="ic-svg" aria-hidden="true"><use href="#i-alert"/></svg><span>နာမည်က ခန့်မှန်းရလွယ်ရင် (ဥပမာ yumm) တခြားသူလည်း ဒီ inbox ကို ဖတ်နိုင်တယ်။ အရေးကြီး account တွေအတွက် မသုံးပါနဲ့ — ဂဏန်းလေး ထည့်ထားတာ ပိုလုံခြုံတယ်။</span></div>
+  <button class="btn btn-main custom-btn" onclick="makeCustom()"><svg class="ic-svg" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="useMail">ဒီ mail ကို သုံးမယ်</span></button>
+  <div class="hint" data-i18n="customHint">အင်္ဂလိပ် စာလုံး၊ ဂဏန်း၊ . _ - သုံးလို့ရတယ် (၃ လုံးကနေ ၃၀ လုံးထိ)။</div>
+  <div class="hint warn"><svg class="ic-svg" aria-hidden="true"><use href="#i-alert"/></svg><span data-i18n="customWarn">နာမည်က ခန့်မှန်းရလွယ်ရင် (ဥပမာ yumm) တခြားသူလည်း ဒီ inbox ကို ဖတ်နိုင်တယ်။ အရေးကြီး account တွေအတွက် မသုံးပါနဲ့ — ဂဏန်းလေး ထည့်ထားတာ ပိုလုံခြုံတယ်။</span></div>
  </div>
 
  <div class="card">
-  <div class="sec-head"><h2><svg class="ic-svg" aria-hidden="true"><use href="#i-repeat"/></svg>Mail ပြောင်းသုံးမယ်</h2></div>
-  <p class="sec-sub">သုံးချင်တဲ့ mail ကို <b>တစ်ချက် နှိပ်</b>လိုက်ရုံပဲ။ Inbox က အဲ့ mail ရဲ့ စာတွေကို ပြောင်းပြပေးမယ်။</p>
+  <div class="sec-head"><h2><svg class="ic-svg" aria-hidden="true"><use href="#i-repeat"/></svg><span data-i18n="switchTitle">Mail ပြောင်းသုံးမယ်</span></h2></div>
+  <p class="sec-sub" data-i18n-html="switchSub">သုံးချင်တဲ့ mail ကို <b>တစ်ချက် နှိပ်</b>လိုက်ရုံပဲ။ Inbox က အဲ့ mail ရဲ့ စာတွေကို ပြောင်းပြပေးမယ်။</p>
   <div class="chips" id="chips" style="margin-bottom:13px"></div>
   <div id="hist"></div>
  </div>
@@ -395,21 +406,21 @@ header p{font-family:inherit;font-size:13px;letter-spacing:0}
 <section class="view" id="view-inbox">
  <div class="card" id="inboxCard">
   <div class="sec-head"><h2><svg class="ic-svg" aria-hidden="true"><use href="#i-inbox"/></svg>Inbox</h2><button class="refresh" onclick="poll(true)"><svg class="ic-svg" aria-hidden="true"><use href="#i-refresh"/></svg>Refresh</button></div>
-  <div class="status" id="status">စောင့်နေတယ်…</div>
-  <div id="inbox" class="empty"><span class="big"><svg class="ic-svg" aria-hidden="true"><use href="#i-inbox"/></svg></span>Mail စောင့်နေတယ်…</div>
+  <div class="status" id="status" data-i18n="waiting">စောင့်နေတယ်…</div>
+  <div id="inbox" class="empty"><span class="big"><svg class="ic-svg" aria-hidden="true"><use href="#i-inbox"/></svg></span><span data-i18n="waitingMail">Mail စောင့်နေတယ်…</span></div>
  </div>
 </section>
 
 <!-- SAVED -->
 <section class="view" id="view-saved">
  <div class="card">
-  <div class="sec-head"><h2><svg class="ic-svg" aria-hidden="true"><use href="#i-bookmark"/></svg>သိမ်းထားတဲ့ စာတွေ</h2></div>
-  <p class="sec-sub">စာဖွင့်ပြီး <b>သိမ်းမယ်</b> နှိပ်ထားတဲ့ စာတွေ ဒီမှာ ရှိမယ်။ နှိပ်ရင် ပြန်ဖွင့်ဖတ်လို့ရတယ်။</p>
+  <div class="sec-head"><h2><svg class="ic-svg" aria-hidden="true"><use href="#i-bookmark"/></svg><span data-i18n="savedMsgsTitle">သိမ်းထားတဲ့ စာတွေ</span></h2></div>
+  <p class="sec-sub" data-i18n-html="savedMsgsSub">စာဖွင့်ပြီး <b>သိမ်းမယ်</b> နှိပ်ထားတဲ့ စာတွေ ဒီမှာ ရှိမယ်။ နှိပ်ရင် ပြန်ဖွင့်ဖတ်လို့ရတယ်။</p>
   <div id="savedMsgs"></div>
  </div>
  <div class="card">
-  <div class="sec-head"><h2><svg class="ic-svg" aria-hidden="true"><use href="#i-mail"/></svg>သိမ်းထားတဲ့ Mail တွေ</h2></div>
-  <p class="sec-sub">နှိပ်လိုက်ရင် အဲ့ mail ကို ပြောင်းသုံးပြီး Inbox ကို သွားပေးမယ်။</p>
+  <div class="sec-head"><h2><svg class="ic-svg" aria-hidden="true"><use href="#i-mail"/></svg><span data-i18n="savedAddrsTitle">သိမ်းထားတဲ့ Mail တွေ</span></h2></div>
+  <p class="sec-sub" data-i18n="savedAddrsSub">နှိပ်လိုက်ရင် အဲ့ mail ကို ပြောင်းသုံးပြီး Inbox ကို သွားပေးမယ်။</p>
   <div id="savedAddrs"></div>
  </div>
 </section>
@@ -417,45 +428,50 @@ header p{font-family:inherit;font-size:13px;letter-spacing:0}
 <!-- SETTINGS -->
 <section class="view" id="view-settings">
  <div class="card">
-  <div class="sec-head"><h2><svg class="ic-svg" aria-hidden="true"><use href="#i-sliders"/></svg>Setting</h2></div>
+  <div class="sec-head"><h2><svg class="ic-svg" aria-hidden="true"><use href="#i-sliders"/></svg><span data-i18n="settings">Setting</span></h2></div>
   <div class="set-row">
    <div class="set-ic"><svg class="ic-svg" aria-hidden="true"><use href="#i-bell"/></svg></div>
-   <div class="set-tx"><b>Mail အသစ် အသိပေးမယ်</b><span>စာအသစ် ရောက်ရင် ဖုန်းမှာ အသိပေးမယ် (ဒီ page ဖွင့်ထားတုန်းပဲ)</span></div>
+   <div class="set-tx"><b data-i18n="notifyTitle">Mail အသစ် အသိပေးမယ်</b><span data-i18n="notifySub">စာအသစ် ရောက်ရင် ဖုန်းမှာ အသိပေးမယ် (ဒီ page ဖွင့်ထားတုန်းပဲ)</span></div>
    <button class="switch" id="swNotify" aria-label="အသိပေးချက်" onclick="toggleSetting('notify')"></button>
   </div>
   <div class="set-row">
    <div class="set-ic"><svg class="ic-svg" aria-hidden="true"><use href="#i-moon"/></svg></div>
-   <div class="set-tx"><b>Dark Mode</b><span>ပိတ်ရင် အလင်းရောင် ပုံစံ ဖြစ်သွားမယ်</span></div>
+   <div class="set-tx"><b>Dark Mode</b><span data-i18n="darkSub">ပိတ်ရင် အလင်းရောင် ပုံစံ ဖြစ်သွားမယ်</span></div>
    <button class="switch" id="swDark" aria-label="Dark mode" onclick="toggleSetting('dark')"></button>
   </div>
   <div class="set-row">
    <div class="set-ic"><svg class="ic-svg" aria-hidden="true"><use href="#i-refresh"/></svg></div>
-   <div class="set-tx"><b>Auto Refresh</b><span>၂၀ စက္ကန့်တိုင်း Inbox ကို အလိုလို စစ်ပေးမယ်</span></div>
+   <div class="set-tx"><b>Auto Refresh</b><span data-i18n="autoSub">၂၀ စက္ကန့်တိုင်း Inbox ကို အလိုလို စစ်ပေးမယ်</span></div>
    <button class="switch" id="swAuto" aria-label="Auto refresh" onclick="toggleSetting('auto')"></button>
+  </div>
+  <div class="set-row">
+   <div class="set-ic"><svg class="ic-svg" aria-hidden="true"><use href="#i-info"/></svg></div>
+   <div class="set-tx"><b data-i18n="langTitle">ဘာသာစကား</b><span data-i18n="langSub">မြန်မာ / English ရွေးပါ</span></div>
+   <div class="langseg"><button id="langMy" onclick="setLang('my')">မြန်မာ</button><button id="langEn" onclick="setLang('en')">EN</button></div>
   </div>
  </div>
  <div class="card">
-  <div class="sec-head"><h2><svg class="ic-svg" aria-hidden="true"><use href="#i-info"/></svg>သိထားရန်</h2></div>
-  <p class="sec-sub" style="margin:0">ကိုယ်ပိုင် သုံးဖို့သာ ဖြစ်ပါတယ်။ အရေးကြီး account တွေအတွက် မသုံးပါနဲ့။<br>Mail တွေကို အမြဲတမ်း သိမ်းထားပေးတယ် — ရက် ၃၀ ကျော်လည်း မပျောက်ဘူး။</p>
-  <button class="danger" onclick="clearSaved()"><svg class="ic-svg" aria-hidden="true"><use href="#i-trash"/></svg>သိမ်းထားတဲ့ စာတွေ အကုန် ဖျက်မယ်</button>
+  <div class="sec-head"><h2><svg class="ic-svg" aria-hidden="true"><use href="#i-info"/></svg><span data-i18n="knowTitle">သိထားရန်</span></h2></div>
+  <p class="sec-sub" style="margin:0" data-i18n-html="knowSub">ကိုယ်ပိုင် သုံးဖို့သာ ဖြစ်ပါတယ်။ အရေးကြီး account တွေအတွက် မသုံးပါနဲ့။<br>Mail တွေကို အမြဲတမ်း သိမ်းထားပေးတယ် — ရက် ၃၀ ကျော်လည်း မပျောက်ဘူး။</p>
+  <button class="danger" onclick="clearSaved()"><svg class="ic-svg" aria-hidden="true"><use href="#i-trash"/></svg><span data-i18n="clearSaved">သိမ်းထားတဲ့ စာတွေ အကုန် ဖျက်မယ်</span></button>
  </div>
 </section>
 
-<footer>NemxMail · nemxyumm.qqc.me · <span id="ver">design v6</span></footer>
+<footer>NemxMail · nemxyumm.qqc.me · <span id="ver">design v7</span></footer>
 </div>
 
 <nav class="bottomnav" id="bottomnav">
  <button data-view="mail" class="on" onclick="showView('mail')"><span class="ic"><svg class="ic-svg" aria-hidden="true"><use href="#i-mail"/></svg></span>Mail</button>
  <button data-view="inbox" onclick="showView('inbox')"><span class="ic"><svg class="ic-svg" aria-hidden="true"><use href="#i-inbox"/></svg></span>Inbox<span class="nbadge" id="navBadge" hidden>0</span></button>
- <button data-view="saved" onclick="showView('saved')"><span class="ic"><svg class="ic-svg" aria-hidden="true"><use href="#i-bookmark"/></svg></span>သိမ်းထား</button>
- <button data-view="settings" onclick="showView('settings')"><span class="ic"><svg class="ic-svg" aria-hidden="true"><use href="#i-sliders"/></svg></span>Setting</button>
+ <button data-view="saved" onclick="showView('saved')"><span class="ic"><svg class="ic-svg" aria-hidden="true"><use href="#i-bookmark"/></svg></span><span data-i18n="saved">သိမ်းထား</span></button>
+ <button data-view="settings" onclick="showView('settings')"><span class="ic"><svg class="ic-svg" aria-hidden="true"><use href="#i-sliders"/></svg></span><span data-i18n="settings">Setting</span></button>
 </nav>
 
 <div class="overlay" id="overlay" onclick="if(event.target===this)closeMsg()">
  <div class="sheet"><div class="grab"></div><div id="msgview"></div>
  <div class="sheet-btns">
-  <button class="close" onclick="closeMsg()"><svg class="ic-svg" aria-hidden="true"><use href="#i-back"/></svg>ပြန်သွားမယ်</button>
-  <button class="savebtn" id="saveBtn" onclick="toggleSaveMsg()"><svg class="ic-svg" aria-hidden="true"><use href="#i-bookmark"/></svg>သိမ်းမယ်</button>
+  <button class="close" onclick="closeMsg()"><svg class="ic-svg" aria-hidden="true"><use href="#i-back"/></svg><span data-i18n="back">ပြန်သွားမယ်</span></button>
+  <button class="savebtn" id="saveBtn" onclick="toggleSaveMsg()"><svg class="ic-svg" aria-hidden="true"><use href="#i-bookmark"/></svg><span data-i18n="save">သိမ်းမယ်</span></button>
  </div></div>
 </div>
 <div class="toast" id="toast"></div>
@@ -475,6 +491,100 @@ try{savedMsgs=JSON.parse(localStorage.getItem('savedMsgs')||'[]')}catch(e){saved
 let settings={notify:false,dark:true,auto:true};
 try{settings=Object.assign(settings,JSON.parse(localStorage.getItem('tm_settings')||'{}'))}catch(e){}
 let lastItems=[],knownIds=null,curMsg=null,curView='mail';
+/* ===== i18n EN/MY (design v7) ===== */
+const STR={
+my:{tagline:'Mail ထုတ် · Copy ကူး · ဒီနေရာမှာပဲ ဖတ်',saved:'သိမ်းထား',settings:'Setting',
+currentMail:'အခု သုံးနေတဲ့ MAIL',copy:'Copy ကူးမယ်',newMail:'အသစ်ထုတ်',
+step1t:'၁။ Copy ကူး',step1:'အပေါ်က mail ကို ကူးပါ',step2t:'၂။ Signup လုပ်',step2:'လိုတဲ့နေရာမှာ ထည့်ပါ',step3t:'၃။ ဒီမှာဖတ်',step3:'Inbox မှာ ပေါ်လာမယ်',
+customTitle:'ကိုယ်ကြိုက် နာမည်နဲ့ ထုတ်မယ်',
+customSub:'ကိုယ်လိုချင်တဲ့ နာမည်ကို ရိုက်ထည့်ပါ။ ဥပမာ — <b>yumm4821</b> လို့ ရိုက်ရင် yumm4821@inbox.nemxyumm.qqc.me ရမယ်။',
+customPh:'နာမည် ရိုက်ပါ',useMail:'ဒီ mail ကို သုံးမယ်',
+customHint:'အင်္ဂလိပ် စာလုံး၊ ဂဏန်း၊ . _ - သုံးလို့ရတယ် (၃ လုံးကနေ ၃၀ လုံးထိ)။',
+customWarn:'နာမည်က ခန့်မှန်းရလွယ်ရင် (ဥပမာ yumm) တခြားသူလည်း ဒီ inbox ကို ဖတ်နိုင်တယ်။ အရေးကြီး account တွေအတွက် မသုံးပါနဲ့ — ဂဏန်းလေး ထည့်ထားတာ ပိုလုံခြုံတယ်။',
+switchTitle:'Mail ပြောင်းသုံးမယ်',
+switchSub:'သုံးချင်တဲ့ mail ကို <b>တစ်ချက် နှိပ်</b>လိုက်ရုံပဲ။ Inbox က အဲ့ mail ရဲ့ စာတွေကို ပြောင်းပြပေးမယ်။',
+waiting:'စောင့်နေတယ်…',waitingMail:'Mail စောင့်နေတယ်…',
+savedMsgsTitle:'သိမ်းထားတဲ့ စာတွေ',
+savedMsgsSub:'စာဖွင့်ပြီး <b>သိမ်းမယ်</b> နှိပ်ထားတဲ့ စာတွေ ဒီမှာ ရှိမယ်။ နှိပ်ရင် ပြန်ဖွင့်ဖတ်လို့ရတယ်။',
+savedAddrsTitle:'သိမ်းထားတဲ့ Mail တွေ',savedAddrsSub:'နှိပ်လိုက်ရင် အဲ့ mail ကို ပြောင်းသုံးပြီး Inbox ကို သွားပေးမယ်။',
+notifyTitle:'Mail အသစ် အသိပေးမယ်',notifySub:'စာအသစ် ရောက်ရင် ဖုန်းမှာ အသိပေးမယ် (ဒီ page ဖွင့်ထားတုန်းပဲ)',
+darkSub:'ပိတ်ရင် အလင်းရောင် ပုံစံ ဖြစ်သွားမယ်',autoSub:'၂၀ စက္ကန့်တိုင်း Inbox ကို အလိုလို စစ်ပေးမယ်',
+langTitle:'ဘာသာစကား',langSub:'မြန်မာ / English ရွေးပါ',knowTitle:'သိထားရန်',
+knowSub:'ကိုယ်ပိုင် သုံးဖို့သာ ဖြစ်ပါတယ်။ အရေးကြီး account တွေအတွက် မသုံးပါနဲ့။<br>Mail တွေကို အမြဲတမ်း သိမ်းထားပေးတယ် — ရက် ၃၀ ကျော်လည်း မပျောက်ဘူး။',
+clearSaved:'သိမ်းထားတဲ့ စာတွေ အကုန် ဖျက်မယ်',back:'ပြန်သွားမယ်',save:'သိမ်းမယ်',
+inUse:'သုံးနေတယ်',tapSwitch:'နှိပ်ပြီး ပြောင်း',del:'ဖျက်မယ်',noMail:'Mail မရှိသေးဘူး',
+showingMail:' ရဲ့ mail တွေ ပြနေတယ်',switched:'Mail ပြောင်းပြီးပြီ',generated:'Mail အသစ် ထုတ်ပြီးပြီ',deleted:'ဖျက်ပြီးပြီ',
+errEmpty:'နာမည် အရင် ရိုက်ထည့်ပါ။',errShort:'နာမည်က အနည်းဆုံး ၃ လုံး ရှိရမယ်။',
+errChars:'အင်္ဂလိပ် စာလုံး၊ ဂဏန်း၊ . _ - ပဲ သုံးလို့ရတယ်။ အစနဲ့အဆုံးမှာ စာလုံး/ဂဏန်း ဖြစ်ရမယ်။',
+customBack:'ဒီ mail ကို ပြန်သုံးနေပြီ',customOk:'Custom mail ရပြီ',copied:'Copy ကူးပြီးပြီ',
+copyFallback:'Mail ကို ဖိထားပြီး <b>Copy</b> နှိပ်ပါ',close:'ပိတ်မယ်',copyFail:'Copy မရဘူး — ပေါ်လာတဲ့ mail ကို ဖိထားပါ',
+noText:'(စာသား မရှိပါ)',justNow:'ခုနက',minAgo:' မိနစ်က',hourAgo:' နာရီက',dayAgo:' ရက်က',
+noSubject:'(ခေါင်းစဉ် မရှိပါ)',newBadge:'အသစ်',
+inboxEmpty:'ဒီ mail ကို စာ မရောက်သေးဘူး။<br>Signup လုပ်ပြီးရင် ဒီမှာ အလိုလို ပေါ်လာမယ်။',
+savedEmpty:'သိမ်းထားတဲ့ စာ မရှိသေးဘူး။<br>စာဖွင့်ပြီး သိမ်းမယ် နှိပ်ပါ။',
+notifyNewTitle:'Mail အသစ် ရောက်ပြီ',newArrived:'Mail အသစ် {n} စောင် ရောက်ပြီ',
+statusCount:'စာ {n} စောင်',statusNew:' · အသစ် {n} စောင်',statusChecked:' · နောက်ဆုံး စစ်ချိန် ',
+inboxUpdated:'Inbox update ပြီးပြီ',noNewMail:'Mail အသစ် မရှိသေးဘူး',
+inboxError:'Inbox ချိတ်မရသေးဘူး။<br>ခဏနေမှ Refresh နှိပ်ပါ။',
+savedRemove:'သိမ်းထားပြီ (ဖြုတ်မယ်)',unsaved:'သိမ်းထားတာ ဖြုတ်ပြီးပြီ',savedOk:'သိမ်းထားပြီးပြီ',
+opening:'ဖွင့်နေတယ်…',openLink:'Link ဖွင့်မယ်',from:'ပို့သူ — ',time:'အချိန် — ',
+openError:'ဒီစာကို ဖွင့်မရသေးဘူး။<br>ခဏနေမှ ပြန်နှိပ်ပါ။',
+notifyUnsupported:'ဒီ browser မှာ အသိပေးလို့ မရဘူး',notifyDenied:'အသိပေးခွင့် မရဘူး — browser setting မှာ ဖွင့်ပေးပါ',
+on:'ဖွင့်ပြီးပြီ',off:'ပိတ်ပြီးပြီ'},
+en:{tagline:'Create a mail · Copy it · Read it here',saved:'Saved',settings:'Settings',
+currentMail:'CURRENT MAIL',copy:'Copy',newMail:'New mail',
+step1t:'1. Copy',step1:'Copy the mail above',step2t:'2. Sign up',step2:'Paste it where needed',step3t:'3. Read here',step3:'It appears in Inbox',
+customTitle:'Create with your own name',
+customSub:'Type the name you want. Example — type <b>yumm4821</b> and you get yumm4821@inbox.nemxyumm.qqc.me.',
+customPh:'Type a name',useMail:'Use this mail',
+customHint:'Letters, numbers, . _ - allowed (3 to 30 characters).',
+customWarn:'If the name is easy to guess (e.g. yumm), others can read this inbox too. Do not use it for important accounts — adding numbers is safer.',
+switchTitle:'Switch mail',
+switchSub:'Just <b>tap once</b> on the mail you want. Inbox will show that mail\u2019s messages.',
+waiting:'Waiting…',waitingMail:'Waiting for mail…',
+savedMsgsTitle:'Saved messages',
+savedMsgsSub:'Messages you saved with the <b>Save</b> button live here. Tap to read again.',
+savedAddrsTitle:'Saved mails',savedAddrsSub:'Tap to switch to that mail and go to Inbox.',
+notifyTitle:'Notify new mail',notifySub:'Get a phone notification when mail arrives (while this page is open)',
+darkSub:'Turn off for light mode',autoSub:'Check Inbox automatically every 20 seconds',
+langTitle:'Language',langSub:'Choose Myanmar / English',knowTitle:'Good to know',
+knowSub:'For personal use only. Do not use for important accounts.<br>Mail is kept forever — it does not disappear after 30 days.',
+clearSaved:'Delete all saved messages',back:'Back',save:'Save',
+inUse:'In use',tapSwitch:'Tap to switch',del:'Delete',noMail:'No mail yet',
+showingMail:' — showing its mail',switched:'Mail switched',generated:'New mail created',deleted:'Deleted',
+errEmpty:'Type a name first.',errShort:'Name must be at least 3 characters.',
+errChars:'Only letters, numbers, . _ - allowed. Must start and end with a letter or number.',
+customBack:'Using this mail again',customOk:'Custom mail ready',copied:'Copied',
+copyFallback:'Long-press the mail and tap <b>Copy</b>',close:'Close',copyFail:'Copy failed — long-press the mail shown',
+noText:'(no text)',justNow:'just now',minAgo:' min ago',hourAgo:' hr ago',dayAgo:' days ago',
+noSubject:'(no subject)',newBadge:'New',
+inboxEmpty:'No mail for this address yet.<br>After sign-up it will appear here automatically.',
+savedEmpty:'No saved messages yet.<br>Open a message and tap Save.',
+notifyNewTitle:'New mail arrived',newArrived:'{n} new mail arrived',
+statusCount:'{n} messages',statusNew:' · {n} new',statusChecked:' · last checked ',
+inboxUpdated:'Inbox updated',noNewMail:'No new mail yet',
+inboxError:'Cannot reach Inbox yet.<br>Tap Refresh in a moment.',
+savedRemove:'Saved (tap to remove)',unsaved:'Removed from saved',savedOk:'Saved',
+opening:'Opening…',openLink:'Open link',from:'From — ',time:'Time — ',
+openError:'Cannot open this message yet.<br>Tap again in a moment.',
+notifyUnsupported:'Notifications are not supported in this browser',notifyDenied:'Notification permission denied — enable it in browser settings',
+on:'Turned on',off:'Turned off'}};
+let lang=localStorage.getItem('nemx_lang')==='en'?'en':'my';
+function t(k,n){let v=(STR[lang]&&STR[lang][k])||STR.my[k]||k;return n==null?v:v.replace('{n}',n)}
+function applyLang(){
+ document.documentElement.lang=lang;
+ document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n)});
+ document.querySelectorAll('[data-i18n-html]').forEach(el=>{el.innerHTML=t(el.dataset.i18nHtml)});
+ document.querySelectorAll('[data-i18n-ph]').forEach(el=>{el.placeholder=t(el.dataset.i18nPh)});
+ const lb=document.getElementById('langBtn');if(lb)lb.textContent=lang==='my'?'EN':'မြန်မာ';
+ const lm=document.getElementById('langMy'),le=document.getElementById('langEn');
+ if(lm)lm.classList.toggle('on',lang==='my');if(le)le.classList.toggle('on',lang==='en');
+}
+function setLang(l){lang=l==='en'?'en':'my';localStorage.setItem('nemx_lang',lang);applyLang();
+ lastSig='';renderHist();renderInbox();renderSaved();syncSaveBtn();
+ if(cur)document.getElementById('status').innerHTML='<b>'+escapeHtml(cur)+'</b>'+t('showingMail');}
+function toggleLang(){setLang(lang==='my'?'en':'my')}
+
 function name(){const a=['blue','swift','quiet','happy','bright','calm','lucky','smart'];const b=['tiger','river','star','moon','fox','bird','wave','stone'];return a[Math.floor(Math.random()*a.length)]+b[Math.floor(Math.random()*b.length)]+Math.floor(1000+Math.random()*9000)}
 function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),1900)}
 function escapeHtml(x){return String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -496,30 +606,30 @@ function addrRow(x){
  return '<button class="addr'+(on?' on':'')+'" onclick="selectMail(\''+x+'\',true)">'
   +'<span class="dot"></span><span class="a-text"><span class="a-name">'+escapeHtml(p)+'</span>'
   +'<span class="a-dom">@'+domain+'</span></span>'
-  +'<span class="a-state">'+(on?'<svg class="ic-svg" aria-hidden="true"><use href="#i-check"/></svg>သုံးနေတယ်':'နှိပ်ပြီး ပြောင်း')+'</span>'
-  +'<span class="del" title="ဖျက်မယ်" onclick="event.stopPropagation();delMail(\''+x+'\')"><svg class="ic-svg" aria-hidden="true"><use href="#i-x"/></svg></span></button>';
+  +'<span class="a-state">'+(on?'<svg class="ic-svg" aria-hidden="true"><use href="#i-check"/></svg>'+t('inUse'):t('tapSwitch'))+'</span>'
+  +'<span class="del" title="'+t('del')+'" onclick="event.stopPropagation();delMail(\''+x+'\')"><svg class="ic-svg" aria-hidden="true"><use href="#i-x"/></svg></span></button>';
 }
 function renderHist(){
  const box=document.getElementById('hist'),chips=document.getElementById('chips');
- if(!hist.length){box.innerHTML='<div class="empty">Mail မရှိသေးဘူး</div>';chips.innerHTML='';return}
+ if(!hist.length){box.innerHTML='<div class="empty">'+t('noMail')+'</div>';chips.innerHTML='';return}
  chips.innerHTML=hist.slice(0,30).map(x=>'<button class="chip'+(x===cur?' on':'')+'" onclick="selectMail(\''+x+'\',true)">'
   +(x===cur?'<svg class="ic-svg" aria-hidden="true"><use href="#i-check"/></svg>':'')+escapeHtml(x.split('@')[0])+'</button>').join('');
  box.innerHTML=hist.slice(0,30).map(addrRow).join('');
 }
 function selectMail(m,announce){
  cur=m;localStorage.setItem('cur',m);knownIds=null;renderMail();renderHist();renderSaved();
- document.getElementById('status').innerHTML='<b>'+escapeHtml(m)+'</b> ရဲ့ mail တွေ ပြနေတယ်';
+ document.getElementById('status').innerHTML='<b>'+escapeHtml(m)+'</b>'+t('showingMail');
  poll();
- if(announce){toast('Mail ပြောင်းပြီးပြီ');showView('inbox')}
+ if(announce){toast(t('switched'));showView('inbox')}
 }
 function addMail(m){
  hist=[m,...hist.filter(x=>x!==m)].slice(0,500);saveHist();selectMail(m,false);
 }
-function gen(){addMail(name()+'@'+domain);toast('Mail အသစ် ထုတ်ပြီးပြီ')}
+function gen(){addMail(name()+'@'+domain);toast(t('generated'))}
 function delMail(m){
  hist=hist.filter(x=>x!==m);saveHist();
  if(cur===m){ if(hist.length){selectMail(hist[0],false)}else{gen();return} }
- renderHist();renderSaved();toast('ဖျက်ပြီးပြီ');
+ renderHist();renderSaved();toast(t('deleted'));
 }
 function customError(t){const e=document.getElementById('customErr');e.textContent=t;e.classList.toggle('show',!!t)}
 function makeCustom(){
@@ -527,14 +637,14 @@ function makeCustom(){
  let v=input.value.trim().toLowerCase();
  if(v.includes('@'))v=v.split('@')[0];
  customError('');
- if(!v){customError('နာမည် အရင် ရိုက်ထည့်ပါ။');input.focus();return}
- if(v.length<3){customError('နာမည်က အနည်းဆုံး ၃ လုံး ရှိရမယ်။');input.focus();return}
+ if(!v){customError(t('errEmpty'));input.focus();return}
+ if(v.length<3){customError(t('errShort'));input.focus();return}
  if(!/^[a-z0-9][a-z0-9._-]*[a-z0-9]$/.test(v)||v.includes('..')){
-  customError('အင်္ဂလိပ် စာလုံး၊ ဂဏန်း၊ . _ - ပဲ သုံးလို့ရတယ်။ အစနဲ့အဆုံးမှာ စာလုံး/ဂဏန်း ဖြစ်ရမယ်။');input.focus();return}
+  customError(t('errChars'));input.focus();return}
  const m=v+'@'+domain;
  const existed=hist.includes(m);
  addMail(m);input.value='';
- toast(existed?'ဒီ mail ကို ပြန်သုံးနေပြီ':'Custom mail ရပြီ');
+ toast(existed?t('customBack'):t('customOk'));
  showView('inbox');
 }
 function copyMail(){
@@ -544,7 +654,7 @@ function copyMail(){
   const b=window.AndroidClipboard||window.NemxMail||window.Android||window.AndroidBridge;
   if(b&&(b.copyText||b.copy||b.setClipboard)){
    (b.copyText||b.copy||b.setClipboard).call(b,text);
-   toast('Copy ကူးပြီးပြီ');return;
+   toast(t('copied'));return;
   }
  }catch(_){}
  // 2) Synchronous execCommand inside the tap gesture (WebView-safe).
@@ -560,11 +670,11 @@ function copyMail(){
   ok=document.execCommand('copy');
   ta.remove();
  }catch(_){ok=false}
- if(ok){toast('Copy ကူးပြီးပြီ');return}
+ if(ok){toast(t('copied'));return}
  // 3) Async Clipboard API (modern browsers)
  if(navigator.clipboard&&navigator.clipboard.writeText){
   navigator.clipboard.writeText(text)
-   .then(()=>toast('Copy ကူးပြီးပြီ'))
+   .then(()=>toast(t('copied')))
    .catch(()=>showCopyFallback(text));
   return;
  }
@@ -574,11 +684,11 @@ function showCopyFallback(text){
  let d=document.getElementById('copybox');
  if(!d){d=document.createElement('div');d.id='copybox';
   d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px';
-  d.innerHTML='<div style="background:#03130b;border:1px solid #00ff8c;border-radius:14px;padding:18px;width:100%;max-width:420px;color:#eafff5"><p style="margin:0 0 10px">Mail ကို ဖိထားပြီး <b>Copy</b> နှိပ်ပါ</p><input id="copyinput" readonly style="width:100%;padding:13px;font-size:16px;background:#020604;color:#00ff8c;border:1px solid #00e5ff;border-radius:9px;-webkit-user-select:text;user-select:text"><button onclick="document.getElementById(\'copybox\').remove()" style="margin-top:12px;width:100%;padding:12px;border:0;border-radius:9px;background:#00ff8c;color:#021;font-weight:700">ပိတ်မယ်</button></div>';
+  d.innerHTML='<div style="background:#03130b;border:1px solid #00ff8c;border-radius:14px;padding:18px;width:100%;max-width:420px;color:#eafff5"><p style="margin:0 0 10px">'+t('copyFallback')+'</p><input id="copyinput" readonly style="width:100%;padding:13px;font-size:16px;background:#020604;color:#00ff8c;border:1px solid #00e5ff;border-radius:9px;-webkit-user-select:text;user-select:text"><button onclick="document.getElementById(\'copybox\').remove()" style="margin-top:12px;width:100%;padding:12px;border:0;border-radius:9px;background:#00ff8c;color:#021;font-weight:700">'+t('close')+'</button></div>';
   document.body.appendChild(d);}
  const i=document.getElementById('copyinput');i.value=text;d.style.display='flex';
  setTimeout(()=>{i.focus();i.select();i.setSelectionRange(0,text.length)},50);
- toast('Copy မရဘူး — ပေါ်လာတဲ့ mail ကို ဖိထားပါ');
+ toast(t('copyFail'));
 }
 function linkify(t){return escapeHtml(t).replace(/(https?:\/\/[^\s<>"']+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>')}
 function htmlToText(html){
@@ -592,17 +702,17 @@ function htmlToText(html){
  return raw.split('\n').map(l=>l.replace(/\s+/g,' ').trim()).filter((l,i,a)=>l||(i>0&&a[i-1])).join('\n').trim();
 }
 function bodyText(d){
- const t=String((d&&d.text)||'').trim();
- return t||htmlToText(d&&d.html)||'(စာသား မရှိပါ)';
+ const txt=String((d&&d.text)||'').trim();
+ return txt||htmlToText(d&&d.html)||t('noText');
 }
 function relTime(iso){
  if(!iso)return'';
  const d=new Date(iso);if(isNaN(d))return'';
  const s=(Date.now()-d.getTime())/1000;
- if(s<90)return'ခုနက';
- if(s<3600)return Math.floor(s/60)+' မိနစ်က';
- if(s<86400)return Math.floor(s/3600)+' နာရီက';
- if(s<86400*7)return Math.floor(s/86400)+' ရက်က';
+ if(s<90)return t('justNow');
+ if(s<3600)return Math.floor(s/60)+t('minAgo');
+ if(s<86400)return Math.floor(s/3600)+t('hourAgo');
+ if(s<86400*7)return Math.floor(s/86400)+t('dayAgo');
  return d.toLocaleDateString('en-GB');
 }
 function fullTime(iso){
@@ -629,7 +739,7 @@ function msgRow(e,extra){
  return '<button class="msg'+(un?' unread':'')+'" onclick="openMsg(\''+e.id+'\')">'
   +'<span class="ava">'+escapeHtml(initial)+'</span><span class="m-body">'
   +'<span class="m-top"><span class="m-from">'+escapeHtml(from)+'</span><span class="m-time">'+escapeHtml(relTime(e.created_at))+'</span></span>'
-  +'<span class="m-subj">'+escapeHtml(e.subject||'(ခေါင်းစဉ် မရှိပါ)')+(un?'<span class="badge">အသစ်</span>':'')+'</span>'
+  +'<span class="m-subj">'+escapeHtml(e.subject||t('noSubject'))+(un?'<span class="badge">'+t('newBadge')+'</span>':'')+'</span>'
   +(extra?'<span class="m-from" style="display:block;margin-top:2px">'+escapeHtml(extra)+'</span>':'')
   +'</span></button>';
 }
@@ -637,7 +747,7 @@ function renderInbox(){
  const box=document.getElementById('inbox');
  if(!lastItems.length){
   box.className='empty';
-  box.innerHTML='<span class="big"><svg class="ic-svg" aria-hidden="true"><use href="#i-inbox"/></svg></span>ဒီ mail ကို စာ မရောက်သေးဘူး။<br>Signup လုပ်ပြီးရင် ဒီမှာ အလိုလို ပေါ်လာမယ်။';
+  box.innerHTML='<span class="big"><svg class="ic-svg" aria-hidden="true"><use href="#i-inbox"/></svg></span>'+t('inboxEmpty');
  }else{
   box.className='';
   box.innerHTML=lastItems.map(e=>msgRow(e)).join('');
@@ -648,13 +758,13 @@ function renderSaved(){
  const sm=document.getElementById('savedMsgs'),sa=document.getElementById('savedAddrs');
  if(!sm)return;
  sm.innerHTML=savedMsgs.length?savedMsgs.map(e=>msgRow(e,e.address||'')).join('')
-  :'<div class="empty"><span class="big"><svg class="ic-svg" aria-hidden="true"><use href="#i-bookmark"/></svg></span>သိမ်းထားတဲ့ စာ မရှိသေးဘူး။<br>စာဖွင့်ပြီး သိမ်းမယ် နှိပ်ပါ။</div>';
- sa.innerHTML=hist.length?hist.slice(0,30).map(addrRow).join(''):'<div class="empty">Mail မရှိသေးဘူး</div>';
+  :'<div class="empty"><span class="big"><svg class="ic-svg" aria-hidden="true"><use href="#i-bookmark"/></svg></span>'+t('savedEmpty')+'</div>';
+ sa.innerHTML=hist.length?hist.slice(0,30).map(addrRow).join(''):'<div class="empty">'+t('noMail')+'</div>';
 }
 function notifyNew(items){
  if(!settings.notify||!('Notification' in window)||Notification.permission!=='granted')return;
  items.slice(0,3).forEach(e=>{
-  try{new Notification('Mail အသစ် ရောက်ပြီ',{body:(e.subject||'(ခေါင်းစဉ် မရှိပါ)')+' — '+(e.from||'')})}catch(_){}
+  try{new Notification(t('notifyNewTitle'),{body:(e.subject||t('noSubject'))+' — '+(e.from||'')})}catch(_){}
  });
 }
 let pollBusy=false,lastSig='';
@@ -668,44 +778,44 @@ async function poll(manual){
   lastItems=(d.items||[]).slice().sort((a,b)=>String(b.created_at||'').localeCompare(String(a.created_at||'')));
   if(knownIds!==null){
    const fresh=lastItems.filter(e=>!knownIds.has(e.id)&&!isSeen(e.id));
-   if(fresh.length){notifyNew(fresh);if(curView!=='inbox')toast('Mail အသစ် '+fresh.length+' စောင် ရောက်ပြီ')}
+   if(fresh.length){notifyNew(fresh);if(curView!=='inbox')toast(t('newArrived',fresh.length))}
   }
   knownIds=new Set(lastItems.map(e=>e.id));
   const sig=cur+'|'+lastItems.map(e=>e.id+(isSeen(e.id)?'1':'0')).join(',');
   if(sig!==lastSig){lastSig=sig;renderInbox()}else{updateBadges()}
-  const t=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+  const tm=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
   const un=lastItems.filter(e=>!isSeen(e.id)).length;
-  document.getElementById('status').innerHTML='<b>'+escapeHtml(cur)+'</b><br>စာ '+lastItems.length+' စောင်'+(un?' · အသစ် '+un+' စောင်':'')+' · နောက်ဆုံး စစ်ချိန် '+t;
-  if(manual)toast(lastItems.length?'Inbox update ပြီးပြီ':'Mail အသစ် မရှိသေးဘူး');
+  document.getElementById('status').innerHTML='<b>'+escapeHtml(cur)+'</b><br>'+t('statusCount',lastItems.length)+(un?t('statusNew',un):'')+t('statusChecked')+tm;
+  if(manual)toast(lastItems.length?t('inboxUpdated'):t('noNewMail'));
  }catch(e){
   if(forMail!==cur)return;
   const box=document.getElementById('inbox');box.className='empty';
-  box.innerHTML='<span class="big"><svg class="ic-svg" aria-hidden="true"><use href="#i-alert"/></svg></span>Inbox ချိတ်မရသေးဘူး။<br>ခဏနေမှ Refresh နှိပ်ပါ။';
+  box.innerHTML='<span class="big"><svg class="ic-svg" aria-hidden="true"><use href="#i-alert"/></svg></span>'+t('inboxError');
  }finally{pollBusy=false}
 }
 function syncSaveBtn(){
  const b=document.getElementById('saveBtn');
  const on=curMsg&&savedMsgs.some(x=>x.id===curMsg.id);
- b.innerHTML=on?'<svg class="ic-svg" aria-hidden="true"><use href="#i-check"/></svg>သိမ်းထားပြီ (ဖြုတ်မယ်)':'<svg class="ic-svg" aria-hidden="true"><use href="#i-bookmark"/></svg>သိမ်းမယ်';
+ b.innerHTML=on?'<svg class="ic-svg" aria-hidden="true"><use href="#i-check"/></svg>'+t('savedRemove'):'<svg class="ic-svg" aria-hidden="true"><use href="#i-bookmark"/></svg>'+t('save');
 }
 function toggleSaveMsg(){
  if(!curMsg)return;
  if(savedMsgs.some(x=>x.id===curMsg.id)){
-  savedMsgs=savedMsgs.filter(x=>x.id!==curMsg.id);toast('သိမ်းထားတာ ဖြုတ်ပြီးပြီ');
+  savedMsgs=savedMsgs.filter(x=>x.id!==curMsg.id);toast(t('unsaved'));
  }else{
   savedMsgs=[{id:curMsg.id,subject:curMsg.subject||'',from:curMsg.from||'',created_at:curMsg.created_at||'',address:cur},...savedMsgs].slice(0,100);
-  toast('သိမ်းထားပြီးပြီ');
+  toast(t('savedOk'));
  }
  localStorage.setItem('savedMsgs',JSON.stringify(savedMsgs));
  syncSaveBtn();renderSaved();
 }
 function clearSaved(){
- savedMsgs=[];localStorage.setItem('savedMsgs','[]');renderSaved();toast('ဖျက်ပြီးပြီ');
+ savedMsgs=[];localStorage.setItem('savedMsgs','[]');renderSaved();toast(t('deleted'));
 }
 async function openMsg(id){
  const view=document.getElementById('msgview');
  curMsg=null;syncSaveBtn();
- view.innerHTML='<div class="empty"><span class="big"><svg class="ic-svg" aria-hidden="true"><use href="#i-loader"/></svg></span>ဖွင့်နေတယ်…</div>';
+ view.innerHTML='<div class="empty"><span class="big"><svg class="ic-svg" aria-hidden="true"><use href="#i-loader"/></svg></span>'+t('opening')+'</div>';
  document.getElementById('overlay').classList.add('open');
  document.body.style.overflow='hidden';
  try{
@@ -717,12 +827,12 @@ async function openMsg(id){
   if(d.html){const doc=new DOMParser().parseFromString(d.html,'text/html');
    links=[...doc.querySelectorAll('a[href]')].map(a=>({href:a.href,label:(a.textContent||'').trim()})).filter(x=>/^https?:/.test(x.href))}
   const seenL=new Set();links=links.filter(x=>!seenL.has(x.href)&&seenL.add(x.href)).slice(0,6);
-  const btns=links.map(x=>'<a class="linkbtn" href="'+escapeHtml(x.href)+'" target="_blank" rel="noopener"><svg class="ic-svg" aria-hidden="true"><use href="#i-link"/></svg>'+escapeHtml((x.label||'Link ဖွင့်မယ်').slice(0,60))+'</a>').join('');
-  view.innerHTML='<h3>'+escapeHtml(d.subject||'(ခေါင်းစဉ် မရှိပါ)')+'</h3>'
-   +'<div class="from">ပို့သူ — '+escapeHtml(d.from||'')+(d.created_at?'<br>အချိန် — '+escapeHtml(fullTime(d.created_at)):'')+'</div>'
+  const btns=links.map(x=>'<a class="linkbtn" href="'+escapeHtml(x.href)+'" target="_blank" rel="noopener"><svg class="ic-svg" aria-hidden="true"><use href="#i-link"/></svg>'+escapeHtml((x.label||t('openLink')).slice(0,60))+'</a>').join('');
+  view.innerHTML='<h3>'+escapeHtml(d.subject||t('noSubject'))+'</h3>'
+   +'<div class="from">'+t('from')+escapeHtml(d.from||'')+(d.created_at?'<br>'+t('time')+escapeHtml(fullTime(d.created_at)):'')+'</div>'
    +btns+'<pre>'+linkify(bodyText(d))+'</pre>';
  }catch(e){
-  view.innerHTML='<div class="empty"><span class="big"><svg class="ic-svg" aria-hidden="true"><use href="#i-alert"/></svg></span>ဒီစာကို ဖွင့်မရသေးဘူး။<br>ခဏနေမှ ပြန်နှိပ်ပါ။</div>';
+  view.innerHTML='<div class="empty"><span class="big"><svg class="ic-svg" aria-hidden="true"><use href="#i-alert"/></svg></span>'+t('openError')+'</div>';
  }
 }
 function closeMsg(){document.getElementById('overlay').classList.remove('open');document.body.style.overflow=''}
@@ -736,17 +846,17 @@ function applySettings(){
 }
 async function toggleSetting(k){
  if(k==='notify'&&!settings.notify){
-  if(!('Notification' in window)){toast('ဒီ browser မှာ အသိပေးလို့ မရဘူး');return}
+  if(!('Notification' in window)){toast(t('notifyUnsupported'));return}
   const p=await Notification.requestPermission();
-  if(p!=='granted'){toast('အသိပေးခွင့် မရဘူး — browser setting မှာ ဖွင့်ပေးပါ');return}
+  if(p!=='granted'){toast(t('notifyDenied'));return}
  }
  settings[k]=!settings[k];
  localStorage.setItem('tm_settings',JSON.stringify(settings));
  applySettings();
- toast(settings[k]?'ဖွင့်ပြီးပြီ':'ပိတ်ပြီးပြီ');
+ toast(settings[k]?t('on'):t('off'));
  if(k==='auto'&&settings.auto)poll();
 }
-applySettings();
+applySettings();applyLang();
 if(cur&&hist.includes(cur)){selectMail(cur,false)}else if(hist.length){selectMail(hist[0],false)}else{gen()}
 renderSaved();
 setInterval(()=>{if(settings.auto&&!document.hidden&&(curView==='inbox'||settings.notify))poll()},20000);

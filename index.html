@@ -390,12 +390,6 @@ body.light .quickcopy .qc-label{color:#3d6b55}
 <div class="wrap">
 <header><div class="logo"><svg role="img" aria-label="NemxMail logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="neon" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#00ff8c"/><stop offset=".55" stop-color="#00ffc8"/><stop offset="1" stop-color="#00e5ff"/></linearGradient><linearGradient id="tile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#03130b"/><stop offset=".55" stop-color="#020604"/><stop offset="1" stop-color="#02141a"/></linearGradient><pattern id="scan" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="3" fill="#00ff8c" opacity=".07"/></pattern><filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><filter id="soft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><clipPath id="clip"><rect x="14" y="14" width="484" height="484" rx="76"/></clipPath></defs><rect x="14" y="14" width="484" height="484" rx="76" fill="url(#tile)"/><g clip-path="url(#clip)"><rect x="14" y="14" width="484" height="484" fill="url(#scan)"/><g stroke="#00ff8c" stroke-width="1" opacity=".10"><path d="M114 14V498M214 14V498M314 14V498M414 14V498"/><path d="M14 114H498M14 214H498M14 314H498M14 414H498"/></g><ellipse cx="256" cy="470" rx="300" ry="120" fill="#00ff8c" opacity=".08"/></g><rect x="14" y="14" width="484" height="484" rx="76" fill="none" stroke="url(#neon)" stroke-width="6" opacity=".9"/><g fill="none" stroke="#00e5ff" stroke-width="10" stroke-linecap="square" opacity=".95"><path d="M52 108V52h56"/><path d="M404 52h56v56"/><path d="M460 404v56h-56"/><path d="M108 460H52v-56"/></g><g transform="rotate(-18 256 256)"><ellipse cx="256" cy="256" rx="196" ry="86" fill="none" stroke="url(#neon)" stroke-width="13" stroke-linecap="round" stroke-dasharray="760 190"/><ellipse cx="256" cy="256" rx="196" ry="86" fill="none" stroke="#00e5ff" stroke-width="3" opacity=".55"/></g><circle cx="414" cy="166" r="27" fill="#00e5ff"/><circle cx="414" cy="166" r="11" fill="#eafff5"/><g fill="none" stroke="#00e5ff" stroke-width="11" stroke-linejoin="round" opacity=".8"><rect x="106" y="150" width="300" height="216" rx="14"/></g><g fill="none" stroke-linecap="square" stroke-linejoin="miter"><path d="M176 356V156" stroke="#00ff8c" stroke-width="46"/><path d="M336 356V156" stroke="#00ff8c" stroke-width="46"/><path d="M176 156l160 200" stroke="url(#neon)" stroke-width="46"/><path d="M176 356V156M336 356V156" stroke="#eafff5" stroke-width="7" opacity=".85"/><path d="M176 156l160 200" stroke="#eafff5" stroke-width="7" opacity=".7"/></g><path d="M106 162l150 104 150-104" fill="none" stroke="#00e5ff" stroke-width="10" stroke-linejoin="round" opacity=".92"/><g fill="none" stroke="#00ff8c" stroke-width="11" stroke-linecap="square"><path d="M196 428l30 24-30 24"/><path d="M244 476h72"/></g></svg></div><div><h1>NemxMail</h1><p data-i18n="tagline">Mail ထုတ် · Copy ကူး · ဒီနေရာမှာပဲ ဖတ်</p></div><button class="langbtn" id="langBtn" onclick="toggleLang()" aria-label="Language">EN</button><div class="live"><i></i>Live</div></header>
 
-<nav class="tabs" id="tabs">
- <button data-view="mail" class="on" onclick="showView('mail')"><svg class="ic-svg" aria-hidden="true"><use href="#i-mail"/></svg>Mail</button>
- <button data-view="inbox" onclick="showView('inbox')"><svg class="ic-svg" aria-hidden="true"><use href="#i-inbox"/></svg>Inbox<span class="nbadge" id="tabBadge" hidden>0</span></button>
- <button data-view="saved" onclick="showView('saved')"><svg class="ic-svg" aria-hidden="true"><use href="#i-bookmark"/></svg><span data-i18n="saved">သိမ်းထား</span></button>
- <button data-view="settings" onclick="showView('settings')"><svg class="ic-svg" aria-hidden="true"><use href="#i-sliders"/></svg><span data-i18n="settings">Setting</span></button>
-</nav>
 
 <!-- MAIL -->
 <section class="view on" id="view-mail">
@@ -489,7 +483,7 @@ body.light .quickcopy .qc-label{color:#3d6b55}
  </div>
 </section>
 
-<footer>NemxMail · nemxyumm.qqc.me · <span id="ver">design v9</span></footer>
+<footer>NemxMail · nemxyumm.qqc.me · <span id="ver">design v10</span></footer>
 </div>
 
 <nav class="bottomnav" id="bottomnav">
@@ -625,7 +619,7 @@ function saveHist(){localStorage.setItem('hist',JSON.stringify(hist))}
 function showView(v){
  curView=v;
  document.querySelectorAll('.view').forEach(el=>el.classList.toggle('on',el.id==='view-'+v));
- document.querySelectorAll('#tabs button,#bottomnav button').forEach(b=>b.classList.toggle('on',b.dataset.view===v));
+ document.querySelectorAll('#bottomnav button').forEach(b=>b.classList.toggle('on',b.dataset.view===v));
  if(v==='saved')renderSaved();
  if(v==='inbox')poll();
  window.scrollTo(0,0);
@@ -768,7 +762,7 @@ function markSeen(id){
 }
 function updateBadges(){
  const un=lastItems.filter(e=>!isSeen(e.id)).length;
- ['tabBadge','navBadge'].forEach(id=>{
+ ['navBadge'].forEach(id=>{
   const el=document.getElementById(id);
   el.hidden=!un;el.textContent=un>9?'9+':un;
  });

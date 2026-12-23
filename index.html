@@ -236,7 +236,7 @@ body.light .custom{background:#fff}body.light .custom .suffix{color:#0077b6}
 .msg .ava{background:rgba(0,255,140,.08);border:1px solid #00ff8c;border-radius:8px;color:#00ff8c;box-shadow:none}
 .msg:nth-child(3n+2) .ava{background:rgba(0,229,255,.08);border-color:#00e5ff;color:#00e5ff}
 .badge,.nbadge{background:#00ff8c;color:#02120a;border-radius:4px}
-.refresh{border-radius:8px;color:#00e5ff;border-color:rgba(0,229,255,.6);background:transparent}
+.refresh.busy{opacity:.55;pointer-events:none}.refresh.busy svg{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.refresh{border-radius:8px;color:#00e5ff;border-color:rgba(0,229,255,.6);background:transparent}
 .set-ic{border-radius:8px;background:rgba(0,255,140,.08)}
 .switch.on{background:#00ff8c}
 .bottomnav{background:rgba(2,18,10,.94);border:1px solid rgba(0,255,140,.6);border-radius:12px;backdrop-filter:none}
@@ -437,7 +437,7 @@ body.light .quickcopy .qc-label{color:#3d6b55}
 <!-- INBOX -->
 <section class="view" id="view-inbox">
  <div class="card" id="inboxCard">
-  <div class="sec-head"><h2><svg class="ic-svg" aria-hidden="true"><use href="#i-inbox"/></svg>Inbox</h2><button class="refresh" onclick="poll(true)"><svg class="ic-svg" aria-hidden="true"><use href="#i-refresh"/></svg>Refresh</button></div>
+  <div class="sec-head"><h2><svg class="ic-svg" aria-hidden="true"><use href="#i-inbox"/></svg>Inbox</h2><button class="refresh" id="refreshBtn" onclick="poll(true)"><svg class="ic-svg" aria-hidden="true"><use href="#i-refresh"/></svg>Refresh</button></div>
   <div class="status" id="status" data-i18n="waiting">စောင့်နေတယ်…</div>
   <div id="inbox" class="empty"><span class="big"><svg class="ic-svg" aria-hidden="true"><use href="#i-inbox"/></svg></span><span data-i18n="waitingMail">Mail စောင့်နေတယ်…</span></div>
  </div>
@@ -489,7 +489,7 @@ body.light .quickcopy .qc-label{color:#3d6b55}
  </div>
 </section>
 
-<footer>NemxMail · nemxyumm.qqc.me · <span id="ver">design v8</span></footer>
+<footer>NemxMail · nemxyumm.qqc.me · <span id="ver">design v9</span></footer>
 </div>
 
 <nav class="bottomnav" id="bottomnav">
@@ -556,7 +556,7 @@ inboxEmpty:'ဒီ mail ကို စာ မရောက်သေးဘူး။
 savedEmpty:'သိမ်းထားတဲ့ စာ မရှိသေးဘူး။<br>စာဖွင့်ပြီး သိမ်းမယ် နှိပ်ပါ။',
 notifyNewTitle:'Mail အသစ် ရောက်ပြီ',newArrived:'Mail အသစ် {n} စောင် ရောက်ပြီ',
 statusCount:'စာ {n} စောင်',statusNew:' · အသစ် {n} စောင်',statusChecked:' · နောက်ဆုံး စစ်ချိန် ',
-inboxUpdated:'Inbox update ပြီးပြီ',noNewMail:'Mail အသစ် မရှိသေးဘူး',
+inboxUpdated:'Inbox update ပြီးပြီ',noNewMail:'Mail အသစ် မရှိသေးဘူး',checking:'စစ်နေတယ်…',refreshFail:'Refresh မရဘူး — connection စစ်ပြီး ပြန်နှိပ်ပါ',
 inboxError:'Inbox ချိတ်မရသေးဘူး။<br>ခဏနေမှ Refresh နှိပ်ပါ။',
 savedRemove:'သိမ်းထားပြီ (ဖြုတ်မယ်)',unsaved:'သိမ်းထားတာ ဖြုတ်ပြီးပြီ',savedOk:'သိမ်းထားပြီးပြီ',
 opening:'ဖွင့်နေတယ်…',openLink:'Link ဖွင့်မယ်',from:'ပို့သူ — ',time:'အချိန် — ',
@@ -594,7 +594,7 @@ inboxEmpty:'No mail for this address yet.<br>After sign-up it will appear here a
 savedEmpty:'No saved messages yet.<br>Open a message and tap Save.',
 notifyNewTitle:'New mail arrived',newArrived:'{n} new mail arrived',
 statusCount:'{n} messages',statusNew:' · {n} new',statusChecked:' · last checked ',
-inboxUpdated:'Inbox updated',noNewMail:'No new mail yet',
+inboxUpdated:'Inbox updated',noNewMail:'No new mail yet',checking:'Checking…',refreshFail:'Refresh failed — check connection and tap again',
 inboxError:'Cannot reach Inbox yet.<br>Tap Refresh in a moment.',
 savedRemove:'Saved (tap to remove)',unsaved:'Removed from saved',savedOk:'Saved',
 opening:'Opening…',openLink:'Open link',from:'From — ',time:'Time — ',
@@ -736,7 +736,15 @@ function htmlToText(html){
 }
 function bodyText(d){
  const txt=String((d&&d.text)||'').trim();
- return txt||htmlToText(d&&d.html)||t('noText');
+ const fromHtml=htmlToText(d&&d.html);
+ if(!txt)return fromHtml||t('noText');
+ if(!fromHtml||fromHtml===txt)return txt;
+ // Some senders (e.g. verification mail) put the code only in the HTML part
+ // while the text part is a short stub. Show both, HTML-only lines appended,
+ // so the code can never be hidden by a non-empty text part.
+ const seen=new Set(txt.split('\n').map(l=>l.trim()).filter(Boolean));
+ const extra=fromHtml.split('\n').filter(l=>l.trim()&&!seen.has(l.trim()));
+ return extra.length?txt+'\n\n'+extra.join('\n'):txt;
 }
 function relTime(iso){
  if(!iso)return'';
@@ -800,12 +808,20 @@ function notifyNew(items){
   try{new Notification(t('notifyNewTitle'),{body:(e.subject||t('noSubject'))+' — '+(e.from||'')})}catch(_){}
  });
 }
-let pollBusy=false,lastSig='';
+let pollBusy=false,lastSig='',pollQueued=false;
 async function poll(manual){
- if(!cur||pollBusy)return;pollBusy=true;
+ if(!cur)return;
+ if(pollBusy){if(manual){pollQueued=true;toast(t('checking'))}return}
+ pollBusy=true;
+ const btn=document.getElementById('refreshBtn');
+ if(btn)btn.classList.add('busy');
  const forMail=cur;
+ const ctrl=('AbortController' in window)?new AbortController():null;
+ const timer=ctrl?setTimeout(()=>ctrl.abort(),15000):null;
  try{
-  const r=await fetch(API_BASE+'/api/inbox?address='+encodeURIComponent(forMail),{headers:{'x-app-token':APP_TOKEN}});
+  const r=await fetch(API_BASE+'/api/inbox?address='+encodeURIComponent(forMail)+'&_='+Date.now(),
+   {headers:{'x-app-token':APP_TOKEN},cache:'no-store',signal:ctrl?ctrl.signal:undefined});
+  if(!r.ok)throw new Error('http '+r.status);
   const d=await r.json();
   if(forMail!==cur)return;
   lastItems=(d.items||[]).slice().sort((a,b)=>String(b.created_at||'').localeCompare(String(a.created_at||'')));
@@ -822,9 +838,18 @@ async function poll(manual){
   if(manual)toast(lastItems.length?t('inboxUpdated'):t('noNewMail'));
  }catch(e){
   if(forMail!==cur)return;
-  const box=document.getElementById('inbox');box.className='empty';
-  box.innerHTML='<span class="big"><svg class="ic-svg" aria-hidden="true"><use href="#i-alert"/></svg></span>'+t('inboxError');
- }finally{pollBusy=false}
+  // Keep whatever mail is already shown; only replace an empty inbox.
+  if(!lastItems.length){
+   const box=document.getElementById('inbox');box.className='empty';
+   box.innerHTML='<span class="big"><svg class="ic-svg" aria-hidden="true"><use href="#i-alert"/></svg></span>'+t('inboxError');
+  }
+  if(manual)toast(t('refreshFail'));
+ }finally{
+  if(timer)clearTimeout(timer);
+  pollBusy=false;
+  if(btn)btn.classList.remove('busy');
+  if(pollQueued){pollQueued=false;poll(true)}
+ }
 }
 function syncSaveBtn(){
  const b=document.getElementById('saveBtn');
@@ -894,7 +919,8 @@ async function openMsg(id){
  document.getElementById('overlay').classList.add('open');
  document.body.style.overflow='hidden';
  try{
-  const r=await fetch(API_BASE+'/api/message/'+id,{headers:{'x-app-token':APP_TOKEN}});
+  const r=await fetch(API_BASE+'/api/message/'+id+'?_='+Date.now(),{headers:{'x-app-token':APP_TOKEN},cache:'no-store'});
+  if(!r.ok)throw new Error('http '+r.status);
   const d=await r.json();
   curMsg=Object.assign({id:id},d);syncSaveBtn();
   markSeen(id);renderInbox();
@@ -928,4 +954,5 @@ applySettings();applyLang();
 if(cur&&hist.includes(cur)){selectMail(cur,false)}else if(hist.length){selectMail(hist[0],false)}else{gen()}
 renderSaved();
 setInterval(()=>{if(settings.auto&&!document.hidden&&(curView==='inbox'||settings.notify))poll()},20000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&curView==='inbox')poll()});
 </script></body></html>
